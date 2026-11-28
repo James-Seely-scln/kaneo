@@ -1,4 +1,3 @@
-import { Separator } from "@/components/ui/separator";
 import type { RuntimePlugin } from "@/lib/plugins/runtime/select-contributions";
 import { PluginBoundary } from "../plugin-boundary";
 import { PluginLoading } from "../plugin-loading";
@@ -23,7 +22,7 @@ export function PluginSettingsPanel({
 
   return (
     <>
-      <Separator />
+      <div className="mx-1.5 h-2.5 w-px bg-border" />
       <PluginBoundary scope={scope} resetKey={workspaceId}>
         <Panel workspaceId={workspaceId} />
       </PluginBoundary>

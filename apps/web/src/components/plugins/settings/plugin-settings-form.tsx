@@ -1,7 +1,6 @@
 import { type FormEvent, Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
+import { Button } from "@blueprintjs/core";
 import { useUpdatePluginWorkspace } from "@/hooks/mutations/plugin/use-update-plugin-workspace";
 import { PluginApiError } from "@/lib/plugins/plugin-api-error";
 import {
@@ -85,7 +84,7 @@ export function PluginSettingsForm({
     <form className="space-y-4" noValidate onSubmit={handleSubmit}>
       {Object.entries(plugin.settings).map(([key, field], index) => (
         <Fragment key={key}>
-          {index > 0 ? <Separator /> : null}
+          {index > 0 ? <div className="h-2.5 w-px bg-border" /> : null}
           <PluginSettingField
             field={field}
             value={values[key]}
@@ -104,7 +103,7 @@ export function PluginSettingsForm({
       <div className="flex justify-end">
         <Button
           type="submit"
-          size="sm"
+          size="small"
           disabled={!canEdit || !isDirty}
           loading={isPending}
         >

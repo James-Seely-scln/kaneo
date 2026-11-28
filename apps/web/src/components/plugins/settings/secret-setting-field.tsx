@@ -1,7 +1,6 @@
 import type { SecretSetting } from "@kaneo/plugin-sdk";
 import { useTranslation } from "react-i18next";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Tag, Button } from "@blueprintjs/core";
 import {
   Field,
   FieldDescription,
@@ -57,8 +56,8 @@ export function SecretSettingField({
           />
           {configured ? (
             <Button
-              variant="ghost"
-              size="sm"
+              variant="minimal"
+              size="small"
               disabled={disabled}
               onClick={() => onChange({ mode: "keep" })}
             >
@@ -69,9 +68,9 @@ export function SecretSettingField({
       ) : (
         <div className="flex w-full flex-wrap items-center gap-2">
           {value.mode === "keep" ? (
-            <Badge variant="success">
+            <Tag intent="success">
               {t("settings:workspacePlugins.form.secretConfigured")}
-            </Badge>
+            </Tag>
           ) : (
             <span className="text-xs text-muted-foreground">
               {t("settings:workspacePlugins.form.secretWillClear")}
@@ -81,16 +80,16 @@ export function SecretSettingField({
             {value.mode === "keep" ? (
               <>
                 <Button
-                  variant="outline"
-                  size="sm"
+                  variant="outlined"
+                  size="small"
                   disabled={disabled}
                   onClick={() => onChange({ mode: "replace", value: "" })}
                 >
                   {t("settings:workspacePlugins.form.secretReplace")}
                 </Button>
                 <Button
-                  variant="ghost"
-                  size="sm"
+                  variant="minimal"
+                  size="small"
                   disabled={disabled}
                   onClick={() => onChange({ mode: "clear" })}
                 >
@@ -99,8 +98,8 @@ export function SecretSettingField({
               </>
             ) : (
               <Button
-                variant="ghost"
-                size="sm"
+                variant="minimal"
+                size="small"
                 disabled={disabled}
                 onClick={() => onChange({ mode: "keep" })}
               >

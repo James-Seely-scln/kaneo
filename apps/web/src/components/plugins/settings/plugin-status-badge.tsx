@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Badge } from "@/components/ui/badge";
+import { Tag } from "@blueprintjs/core";
 import type { PluginLoadState } from "@/store/plugin-runtime";
 
 type PluginStatusBadgeProps = {
@@ -11,23 +11,23 @@ export function PluginStatusBadge({ state }: PluginStatusBadgeProps) {
 
   if (state.status === "failed") {
     return (
-      <Badge variant="error">
+      <Tag intent="danger">
         {t("settings:workspacePlugins.status.failed")}
-      </Badge>
+      </Tag>
     );
   }
 
   if (state.status === "loaded") {
     return (
-      <Badge variant="success">
+      <Tag intent="success">
         {t("settings:workspacePlugins.status.loaded")}
-      </Badge>
+      </Tag>
     );
   }
 
   return (
-    <Badge variant="secondary">
+    <Tag intent="primary">
       {t("settings:workspacePlugins.status.loading")}
-    </Badge>
+    </Tag>
   );
 }

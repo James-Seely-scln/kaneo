@@ -1,4 +1,4 @@
-import { TriangleAlert } from "lucide-react";
+import { IconNext } from "@blueprintjs/core";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cn";
 
@@ -17,7 +17,7 @@ export function PluginFailedMessage({ className }: PluginFailedMessageProps) {
         className,
       )}
     >
-      <TriangleAlert className="size-3.5 shrink-0 text-warning-foreground" />
+      <IconNext icon="triangle-exclamation" intent="warning" />
       {t("common:plugins.failedToLoad")}
     </p>
   );

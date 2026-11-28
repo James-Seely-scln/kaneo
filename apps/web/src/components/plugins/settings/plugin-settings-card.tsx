@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { Switch } from "@/components/ui/switch";
+import { Tag, Switch } from "@blueprintjs/core";
 import { useUpdatePluginWorkspace } from "@/hooks/mutations/plugin/use-update-plugin-workspace";
 import type { RuntimePlugin } from "@/lib/plugins/runtime/select-contributions";
 import { PluginApiError } from "@/lib/plugins/plugin-api-error";
@@ -76,11 +74,11 @@ export function PluginSettingsCard({
             <h2 id={headingId} className="text-md font-medium">
               {plugin.name}
             </h2>
-            <Badge variant="outline">{plugin.version}</Badge>
+            <Tag minimal>{plugin.version}</Tag>
             {plugin.official ? (
-              <Badge variant="info">
+              <Tag>
                 {t("settings:workspacePlugins.builtIn")}
-              </Badge>
+              </Tag>
             ) : null}
             {enabled && runtime ? (
               <PluginStatusBadge state={runtime.state} />
@@ -106,13 +104,13 @@ export function PluginSettingsCard({
           aria-label={t("settings:workspacePlugins.enable", {
             name: plugin.name,
           })}
-          onCheckedChange={(checked) => void handleEnabledChange(checked)}
+          onChange={(e) => void handleEnabledChange(e.target.checked)}
         />
       </div>
 
       {Object.keys(plugin.settings).length > 0 ? (
         <>
-          <Separator />
+          <div className="w-px bg-border" />
           <PluginSettingsForm
             key={formKey}
             plugin={plugin}

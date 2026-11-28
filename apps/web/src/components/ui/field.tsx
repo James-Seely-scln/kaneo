@@ -27,6 +27,19 @@ function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
   );
 }
 
+function FieldDescription({
+  className,
+  ...props
+}: FieldPrimitive.Description.Props) {
+  return (
+    <FieldPrimitive.Description
+      className={cn("text-muted-foreground text-xs", className)}
+      data-slot="field-description"
+      {...props}
+    />
+  );
+}
+
 function FieldError({ className, ...props }: FieldPrimitive.Error.Props) {
   return (
     <FieldPrimitive.Error
@@ -39,6 +52,7 @@ function FieldError({ className, ...props }: FieldPrimitive.Error.Props) {
 
 export {
   Field,
+  FieldDescription,
   FieldError,
   FieldLabel,
 };

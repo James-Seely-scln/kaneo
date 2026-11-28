@@ -1,6 +1,6 @@
 import type { SettingField } from "@kaneo/plugin-sdk";
 import { useTranslation } from "react-i18next";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox, Switch, TextArea } from "@blueprintjs/core";
 import {
   Field,
   FieldDescription,
@@ -17,8 +17,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
 import {
   isSecretFormValue,
   type SettingFormValue,
@@ -75,7 +73,7 @@ export function PluginSettingField({
               <Checkbox
                 checked={selected.includes(option.value)}
                 disabled={disabled}
-                onCheckedChange={(checked) =>
+                onChange={(checked) =>
                   onChange(
                     checked
                       ? [...selected, option.value]
@@ -112,7 +110,7 @@ export function PluginSettingField({
         <Switch
           checked={value === true}
           disabled={disabled}
-          onCheckedChange={(checked) => onChange(checked)}
+          onChange={(checked) => onChange(checked.target.checked)}
         />
       </Field>
     );
@@ -134,11 +132,11 @@ export function PluginSettingField({
             ...(required
               ? []
               : [
-                  {
-                    value: null,
-                    label: t("settings:workspacePlugins.form.none"),
-                  },
-                ]),
+                {
+                  value: null,
+                  label: t("settings:workspacePlugins.form.none"),
+                },
+              ]),
             ...field.options,
           ]}
           value={text === "" ? null : text}
@@ -179,7 +177,7 @@ export function PluginSettingField({
           onChange={(event) => onChange(event.target.value)}
         />
       ) : field.multiline ? (
-        <Textarea
+        <TextArea
           value={text}
           placeholder={field.placeholder}
           disabled={disabled}
