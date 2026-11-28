@@ -1,7 +1,7 @@
 import { type ReactNode, useId } from "react";
 import { SettingsRow } from "@/components/settings/settings-row";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 
 type SettingSwitchRowProps = {
   title: ReactNode;
@@ -30,7 +30,7 @@ export function SettingSwitchRow({
         id={id}
         checked={checked}
         disabled={disabled}
-        onCheckedChange={onCheckedChange}
+        onChange={(e) => onCheckedChange?.(e.currentTarget.checked)}
       />
     </SettingsRow>
   );

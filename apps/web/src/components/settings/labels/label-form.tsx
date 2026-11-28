@@ -126,7 +126,7 @@ export function LabelForm({ label, workspaceId, onClose }: LabelFormProps) {
         <LabelPreview name={name.trim()} color={color} />
       </DialogPanel>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="outlined" onClick={onClose}>
           {t("common:actions.cancel")}
         </Button>
         <Button type="submit" disabled={isPending}>

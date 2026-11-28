@@ -1,8 +1,7 @@
 import { Plus, X } from "lucide-react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@blueprintjs/core";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Button, Checkbox } from "@blueprintjs/core";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -122,8 +121,8 @@ export function LabelRuleEditor({
               {rule.labels.some((id) => !availableLabelIds.has(id)) && (
                 <Button
                   type="button"
-                  size="sm"
-                  variant="outline"
+                  size="small"
+                  variant="outlined"
                   onClick={() =>
                     onChange({
                       ...rule,
@@ -147,7 +146,7 @@ export function LabelRuleEditor({
                       rule.labels.length >= 50 &&
                       !rule.labels.includes(label.id)
                     }
-                    onCheckedChange={(checked) =>
+                    onChange={(checked) =>
                       onChange({
                         ...rule,
                         labels: checked
@@ -181,8 +180,8 @@ export function LabelRuleEditor({
                 />
                 <Button
                   type="button"
-                  size="icon"
-                  variant="outline"
+                  size="small"
+                  variant="outlined"
                   onClick={addLabel}
                   disabled={!labelName.trim() || rule.labels.length >= 50}
                   aria-label={t("settings:syncRules.addLabel")}
@@ -195,8 +194,8 @@ export function LabelRuleEditor({
                   <Button
                     key={name}
                     type="button"
-                    size="xs"
-                    variant="secondary"
+                    size="small"
+                    intent="primary"
                     onClick={() =>
                       onChange({
                         ...rule,

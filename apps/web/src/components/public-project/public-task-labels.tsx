@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import { Tag } from "@blueprintjs/core";
 import { resolveLabelColor } from "@/lib/label-color";
 
 type PublicTaskLabelsProps = {
@@ -11,9 +11,9 @@ export function PublicTaskLabels({ labels }: PublicTaskLabelsProps) {
   return (
     <div className="flex flex-wrap gap-1">
       {labels.map((label) => (
-        <Badge
+        <Tag
           key={label.id}
-          variant="outline"
+          minimal
           className="px-2 py-0.5 text-[10px] flex items-center"
         >
           <span
@@ -23,7 +23,7 @@ export function PublicTaskLabels({ labels }: PublicTaskLabelsProps) {
             }}
           />
           <span className="max-w-20 truncate">{label.name}</span>
-        </Badge>
+        </Tag>
       ))}
     </div>
   );

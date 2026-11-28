@@ -10,8 +10,7 @@ import { AuthFormSkeleton } from "@/components/auth/auth-form-skeleton";
 import { AuthPage } from "@/components/auth/auth-page";
 import { useSettledSession } from "@/components/auth/use-settled-session";
 import PageTitle from "@/components/page-title";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@blueprintjs/core";
+import { Tag, Button } from "@blueprintjs/core";
 import { useMcpAuthorizationDecision } from "@/hooks/mutations/mcp/use-authorization-decision";
 import { useMcpAuthorizationRequest } from "@/hooks/queries/mcp/use-authorization-request";
 
@@ -109,9 +108,9 @@ function McpAuthorizePage() {
                       {request.data?.clientName ||
                         t("auth:mcp.authorize.unknownClient")}
                     </span>
-                    <Badge variant="outline">
+                    <Tag minimal>
                       {t("auth:mcp.authorize.selfReported")}
-                    </Badge>
+                    </Tag>
                   </span>
                 ),
               },

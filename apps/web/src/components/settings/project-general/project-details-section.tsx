@@ -8,7 +8,7 @@ import { SettingsFormRow } from "@/components/settings/settings-form-row";
 import { SettingsRow } from "@/components/settings/settings-row";
 import { SettingsSection } from "@/components/settings/settings-section";
 import { Form, FormField } from "@/components/ui/form";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 import { Input } from "@/components/ui/input";
 import type { ProjectWithTasks } from "@/types/project";
 
@@ -39,7 +39,7 @@ export function ProjectDetailsSection({
                 <SettingsFormRow label={t("tasks:display.includeSubtasks")}>
                   <Switch
                     checked={field.value ?? true}
-                    onCheckedChange={field.onChange}
+                    onChange={field.onChange}
                     disabled={!canEdit}
                   />
                 </SettingsFormRow>

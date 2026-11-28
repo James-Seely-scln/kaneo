@@ -8,7 +8,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { AUDIT_LOG_CATEGORIES } from "@/components/admin/audit-log/audit-log-categories";
 import { RowActionsMenu } from "@/components/settings/row-actions-menu";
-import { Badge } from "@/components/ui/badge";
+import { Tag, Intent } from "@blueprintjs/core";
 import type { AdminWebhook } from "@/fetchers/admin/webhook-types";
 
 type Props = {
@@ -39,11 +39,11 @@ export function WebhookRow({
           <span className="truncate text-sm font-medium" title={webhook.url}>
             {webhook.url}
           </span>
-          <Badge variant={webhook.enabled ? "success" : "secondary"}>
+          <Tag intent={webhook.enabled ? "success" as Intent : "primary" as Intent}>
             {webhook.enabled
               ? t("settings:adminWebhooks.enabled")
               : t("settings:adminWebhooks.disabled")}
-          </Badge>
+          </Tag>
         </div>
         <div className="flex flex-wrap gap-1">
           {AUDIT_LOG_CATEGORIES.filter(
@@ -51,9 +51,9 @@ export function WebhookRow({
               category.value !== "" &&
               webhook.categories.includes(category.value),
           ).map((category) => (
-            <Badge key={category.value} variant="outline">
+            <Tag key={category.value} minimal>
               {t(category.labelKey)}
-            </Badge>
+            </Tag>
           ))}
         </div>
       </div>

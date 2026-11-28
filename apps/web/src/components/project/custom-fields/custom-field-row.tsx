@@ -10,7 +10,7 @@ import { DragHandle } from "@/components/project/sortable/drag-handle";
 import { useSortableRow } from "@/components/project/sortable/use-sortable-row";
 import { RowActionsMenu } from "@/components/settings/row-actions-menu";
 import { SettingsIconTile } from "@/components/settings/settings-icon-tile";
-import { Badge } from "@/components/ui/badge";
+import { Tag } from "@blueprintjs/core";
 import { cn } from "@/lib/cn";
 
 type CustomFieldRowProps = {
@@ -54,9 +54,9 @@ export function CustomFieldRow({
         <div className="flex min-w-0 items-center gap-2">
           <p className="truncate text-sm font-medium">{field.name}</p>
           {field.required ? (
-            <Badge variant="outline" className="text-muted-foreground">
+            <Tag minimal className="text-muted-foreground">
               {t("settings:customFields.required")}
-            </Badge>
+            </Tag>
           ) : null}
         </div>
         <p className="truncate text-xs text-muted-foreground">

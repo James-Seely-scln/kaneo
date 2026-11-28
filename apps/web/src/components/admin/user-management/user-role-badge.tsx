@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import { Tag } from "@blueprintjs/core";
 import { useInstanceRoleLabel } from "./use-instance-role-label";
 
 type UserRoleBadgeProps = {
@@ -9,12 +9,12 @@ export function UserRoleBadge({ role }: UserRoleBadgeProps) {
   const roleLabel = useInstanceRoleLabel();
 
   return role === "user" ? (
-    <Badge variant="secondary" className="px-1.5 text-muted-foreground">
+    <Tag intent="primary" className="px-1.5 text-muted-foreground">
       {roleLabel(role)}
-    </Badge>
+    </Tag>
   ) : (
-    <Badge variant="outline" className="max-w-full truncate px-1.5">
+    <Tag minimal className="max-w-full truncate px-1.5">
       {roleLabel(role)}
-    </Badge>
+    </Tag>
   );
 }

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { Tag } from "@blueprintjs/core";
 import { getInitials } from "@/lib/get-initials";
 
 type CurrentOwnerRowProps = {
@@ -24,9 +24,9 @@ export function CurrentOwnerRow({ name, email, image }: CurrentOwnerRowProps) {
         <p className="truncate text-sm font-medium">{name || email}</p>
         <p className="truncate text-xs text-muted-foreground">{email}</p>
       </div>
-      <Badge variant="outline" className="shrink-0">
+      <Tag minimal className="shrink-0">
         {t("team:roles.owner")}
-      </Badge>
+      </Tag>
     </div>
   );
 }

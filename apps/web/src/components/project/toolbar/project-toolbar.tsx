@@ -1,7 +1,6 @@
 import { type ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@blueprintjs/core";
-import { Switch } from "@/components/ui/switch";
+import { Button, Switch } from "@blueprintjs/core";
 import { DisplaySection } from "@/components/project/display/display-section";
 import { DisplayMenu } from "@/components/project/display/display-menu";
 import { FilterMenu } from "@/components/project/task-filters/filter-menu";
@@ -46,13 +45,13 @@ export function ProjectToolbar({
             <Switch
               id={includeSubtasksId}
               checked={view.filters.includeSubtasks}
-              onCheckedChange={view.filters.setIncludeSubtasks}
+              onChange={(event) => view.filters.setIncludeSubtasks(event.currentTarget.checked)}
             />
           </div>
           <Button
             type="button"
-            variant="ghost"
-            size="xs"
+            variant="minimal"
+            size="small"
             disabled={!view.filters.hasIncludeSubtasksOverride}
             onClick={() => view.filters.setIncludeSubtasks(null)}
           >

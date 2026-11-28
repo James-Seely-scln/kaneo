@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { ProgressBar } from "@blueprintjs/core";
 import type { ImportRunProgress } from "@/components/import/get-import-run-progress";
 import { ImportRunProjectRow } from "@/components/import/import-run-project-row";
 import { importRunMinutes } from "@/components/import/import-run-minutes";
@@ -10,7 +11,6 @@ import {
   sumImportCounts,
   TOTAL_COUNT_KEYS,
 } from "@/components/import/summarize-import-counts";
-import { Progress } from "@/components/ui/progress";
 import type { ImportRun } from "@/fetchers/import/get-import-run";
 import { cn } from "@/lib/cn";
 import { formatRelativeTime } from "@/lib/format";
@@ -43,8 +43,8 @@ export function ImportRunCard({ run, source, progress }: ImportRunCardProps) {
 
   const meta = running
     ? t("settings:workspaceImport.run.started", {
-        time: formatRelativeTime(run.createdAt),
-      })
+      time: formatRelativeTime(run.createdAt),
+    })
     : minutes === null
       ? null
       : minutes < 1
@@ -63,12 +63,12 @@ export function ImportRunCard({ run, source, progress }: ImportRunCardProps) {
           ) : null}
         </div>
         {running || finishing ? (
-          <Progress
-            value={finishing ? 100 : progress.percent}
+          <ProgressBar
+            value={(finishing ? 100 : progress.percent) / 100}
             aria-label={headline}
             className={cn(
               finishing &&
-                "opacity-0 transition-opacity delay-500 duration-200 ease-out",
+              "opacity-0 transition-opacity delay-500 duration-200 ease-out",
             )}
           />
         ) : null}

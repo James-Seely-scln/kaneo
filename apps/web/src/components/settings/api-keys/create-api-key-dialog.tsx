@@ -161,7 +161,7 @@ export function CreateApiKeyDialog({
             <DialogFooter>
               <Button
                 type="button"
-                variant="outline"
+                variant="outlined"
                 onClick={handleClose}
                 disabled={isPending}
               >

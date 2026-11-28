@@ -2,8 +2,7 @@ import { getWebhookErrorLabel } from "./get-webhook-error-label";
 import { useTranslation } from "react-i18next";
 import { DirectoryErrorRow } from "@/components/admin/directory/directory-error-row";
 import { getAuditActionLabel } from "@/components/admin/audit-log/get-audit-action-label";
-import { Button } from "@blueprintjs/core";
-import { Badge } from "@/components/ui/badge";
+import { Button, Tag, Intent } from "@blueprintjs/core";
 import {
   Dialog,
   DialogClose,
@@ -76,13 +75,13 @@ export function WebhookDeliveriesDialog({
                   </p>
                 </div>
                 <div className="flex flex-col items-end gap-1">
-                  <Badge
-                    variant={
+                  <Tag
+                    intent={
                       delivery.state === "succeeded"
-                        ? "success"
+                        ? "success" as Intent
                         : delivery.state === "failed"
-                          ? "error"
-                          : "secondary"
+                          ? "error" as Intent
+                          : "primary"
                     }
                   >
                     {delivery.state === "succeeded"
@@ -90,7 +89,7 @@ export function WebhookDeliveriesDialog({
                       : delivery.state === "failed"
                         ? t("settings:adminWebhooks.failed")
                         : t("settings:adminWebhooks.pending")}
-                  </Badge>
+                  </Tag>
                   {delivery.statusCode ? (
                     <span className="font-mono text-xs">
                       {t("settings:adminWebhooks.httpStatus", {

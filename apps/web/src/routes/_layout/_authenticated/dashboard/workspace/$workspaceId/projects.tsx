@@ -32,8 +32,7 @@ import { TrialExpiredCallout } from "@/components/billing/trial-expired-callout"
 import WorkspaceLayout from "@/components/common/workspace-layout";
 import PageTitle from "@/components/page-title";
 import CreateProjectModal from "@/components/shared/modals/create-project-modal";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@blueprintjs/core";
+import { Button, ProgressBar, Tag } from "@blueprintjs/core";
 import {
   Empty,
   EmptyContent,
@@ -42,7 +41,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -231,14 +229,12 @@ function RouteComponent() {
           headerActions={
             canCreate ? (
               <Button
-                variant="outline"
-                size="xs"
+                outlined
+                small
                 onClick={handleCreateProject}
-                className="gap-1"
-              >
-                <Plus className="w-3 h-3" />
-                {t("workspace:projects.createProject")}
-              </Button>
+                icon={<Plus className="w-3 h-3" />}
+                text={t("workspace:projects.createProject")}
+              />
             ) : null
           }
         >
@@ -295,14 +291,12 @@ function RouteComponent() {
           headerActions={
             canCreate ? (
               <Button
-                variant="outline"
-                size="xs"
+                outlined
+                small
                 onClick={handleCreateProject}
-                className="gap-1"
-              >
-                <Plus className="w-3 h-3" />
-                {t("workspace:projects.createProject")}
-              </Button>
+                icon={<Plus className="w-3 h-3" />}
+                text={t("workspace:projects.createProject")}
+              />
             ) : null
           }
         >
@@ -321,19 +315,20 @@ function RouteComponent() {
             </EmptyHeader>
             <EmptyContent className="flex-row flex-wrap justify-center">
               {canCreate && (
-                <Button onClick={handleCreateProject}>
-                  <Plus />
-                  {t("workspace:projects.createProject")}
-                </Button>
+                <Button
+                  onClick={handleCreateProject}
+                  icon={<Plus />}
+                  text={t("workspace:projects.createProject")}
+                />
               )}
               {canImport && (
-                <Button
-                  variant="outline"
-                  render={<Link to="/dashboard/settings/workspace/import" />}
-                >
-                  <Import />
-                  {t("settings:workspaceImport.entry.projectsEmpty")}
-                </Button>
+                <Link to="/dashboard/settings/workspace/import">
+                  <Button
+                    outlined
+                    icon={<Import />}
+                    text={t("settings:workspaceImport.entry.projectsEmpty")}
+                  />
+                </Link>
               )}
             </EmptyContent>
           </Empty>
@@ -355,14 +350,12 @@ function RouteComponent() {
         headerActions={
           canCreate ? (
             <Button
-              variant="outline"
-              size="xs"
+              outlined
+              small
               onClick={handleCreateProject}
-              className="gap-1"
-            >
-              <Plus className="w-3 h-3" />
-              {t("workspace:projects.createProject")}
-            </Button>
+              icon={<Plus className="w-3 h-3" />}
+              text={t("workspace:projects.createProject")}
+            />
           ) : null
         }
       >
@@ -411,11 +404,14 @@ function RouteComponent() {
                     return t("workspace:projects.projectStatus.inProgress");
                   };
 
-                  const getStatusVariant = () => {
-                    if (project.statistics.totalTasks === 0) return "secondary";
+                  const getStatusTagProps = (): React.ComponentProps<
+                    typeof Tag
+                  > => {
+                    if (project.statistics.totalTasks === 0)
+                      return { minimal: true };
                     if (project.statistics.completionPercentage === 100)
-                      return "default";
-                    return "outline";
+                      return { intent: "success" };
+                    return { minimal: true, intent: "primary" };
                   };
 
                   return (
@@ -433,8 +429,8 @@ function RouteComponent() {
                       </TableCell>
                       <TableCell className="py-3">
                         <div className="flex items-center gap-2">
-                          <Progress
-                            value={project.statistics.completionPercentage}
+                          <ProgressBar
+                            value={project.statistics.completionPercentage / 100}
                             className="w-16 h-2"
                           />
                           <span className="text-sm text-muted-foreground">
@@ -450,9 +446,7 @@ function RouteComponent() {
                         </span>
                       </TableCell>
                       <TableCell className="py-3">
-                        <Badge variant={getStatusVariant()}>
-                          {getStatusText()}
-                        </Badge>
+                        <Tag {...getStatusTagProps()}>{getStatusText()}</Tag>
                       </TableCell>
                     </SortableProjectRow>
                   );

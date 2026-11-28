@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 
 type DeliveryActiveRowProps = {
   title: string;
@@ -34,7 +34,7 @@ export function DeliveryActiveRow({
         aria-labelledby={titleId}
         checked={checked}
         disabled={disabled}
-        onCheckedChange={onCheckedChange}
+        onChange={(e) => onCheckedChange?.(e.currentTarget.checked)}
       />
     </div>
   );

@@ -306,7 +306,7 @@ export default function CommentCard({
         {isEditing && (
           <div className="flex items-center justify-end gap-2 border-border/70 border-t bg-card/60 px-3 py-2">
             <Button
-              variant="primary"
+              intent="primary"
               size="small"
               onClick={handleCancel}
               disabled={isPending}

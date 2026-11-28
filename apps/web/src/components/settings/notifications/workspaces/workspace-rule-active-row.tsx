@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 
 type WorkspaceRuleActiveRowProps = {
   checked: boolean;
@@ -31,7 +31,7 @@ export function WorkspaceRuleActiveRow({
         checked={checked}
         disabled={disabled}
         id={id}
-        onCheckedChange={onCheckedChange}
+        onChange={(e) => onCheckedChange?.(e.currentTarget.checked)}
       />
     </div>
   );

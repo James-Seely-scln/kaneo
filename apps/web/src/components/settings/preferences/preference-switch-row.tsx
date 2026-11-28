@@ -1,7 +1,7 @@
 import { type ReactNode, useId } from "react";
 import { SettingsRow } from "@/components/settings/settings-row";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 
 type PreferenceSwitchRowProps = {
   title: ReactNode;
@@ -24,7 +24,7 @@ export function PreferenceSwitchRow({
       title={<Label htmlFor={id}>{title}</Label>}
       description={description}
     >
-      <Switch id={id} checked={checked} onCheckedChange={onCheckedChange} />
+      <Switch id={id} checked={checked} onChange={(e) => onCheckedChange?.(e.currentTarget.checked)} />
     </SettingsRow>
   );
 }

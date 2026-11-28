@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { FieldDefaultInput } from "@/components/project/custom-fields/field-dialog/field-default-input";
 import type { FieldFormState } from "@/components/project/custom-fields/field-dialog/field-form";
 import { FieldSettingRow } from "@/components/project/custom-fields/field-dialog/field-setting-row";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 
 type FieldSettingsBoxProps = {
   form: FieldFormState;
@@ -31,7 +31,7 @@ export function FieldSettingsBox({
           {({ labelId, descriptionId }) => (
             <Switch
               checked={form.multiple}
-              onCheckedChange={onMultipleChange}
+              onChange={(e) => onMultipleChange?.(e.currentTarget.checked)}
               aria-labelledby={labelId}
               aria-describedby={descriptionId}
             />
@@ -45,7 +45,7 @@ export function FieldSettingsBox({
         {({ labelId, descriptionId }) => (
           <Switch
             checked={form.required}
-            onCheckedChange={onRequiredChange}
+            onChange={(e) => onRequiredChange?.(e.currentTarget.checked)}
             aria-labelledby={labelId}
             aria-describedby={descriptionId}
           />

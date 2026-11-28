@@ -2,7 +2,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   CheckCircle,
-  Loader2,
   Mail,
   X,
   UserXIcon,
@@ -12,9 +11,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/common/layout";
 import PageTitle from "@/components/page-title";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@blueprintjs/core";
-import { Separator } from "@/components/ui/separator";
+import { Button, Spinner, Tag } from "@blueprintjs/core";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
   Table,
@@ -116,7 +113,13 @@ function InvitationsPage() {
     }
   };
 
-  const getExpiryStatus = (expiresAt: string) => {
+  const getExpiryStatus = (
+    expiresAt: string,
+  ): {
+    label: string;
+    tagProps: { intent?: "danger"; minimal?: boolean } | null;
+    isUrgent: boolean;
+  } => {
     const expiryDate = new Date(expiresAt);
     const now = new Date();
     const daysDiff = Math.ceil(
@@ -128,20 +131,20 @@ function InvitationsPage() {
     if (daysDiff <= 1) {
       return {
         label: `${formattedDate}`,
-        variant: "destructive" as const,
+        tagProps: { intent: "danger" },
         isUrgent: true,
       };
     }
     if (daysDiff <= 3) {
       return {
         label: `${formattedDate}`,
-        variant: "secondary" as const,
+        tagProps: { minimal: true },
         isUrgent: true,
       };
     }
     return {
       label: formattedDate,
-      variant: null,
+      tagProps: null,
       isUrgent: false,
     };
   };
@@ -153,10 +156,7 @@ function InvitationsPage() {
         <Layout.Header>
           <div className="flex items-center gap-1 w-full">
             <SidebarTrigger className="-ml-1 h-6 w-6" />
-            <Separator
-              orientation="vertical"
-              className="mx-1.5 data-[orientation=vertical]:h-2.5"
-            />
+            <div className="mx-1.5 h-2.5 w-px bg-border" />
             <h1 className="text-xs text-card-foreground">
               {t("invitations:pendingInvitations")}
             </h1>
@@ -166,7 +166,7 @@ function InvitationsPage() {
           <div className="p-6 space-y-6">
             {isLoading ? (
               <div className="flex items-center justify-center py-20">
-                <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                <Spinner size={20} />
               </div>
             ) : invitations.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 text-center">
@@ -210,8 +210,7 @@ function InvitationsPage() {
                         <TableRow
                           key={invitation.id}
                           className={cn(
-                            expiryStatus.isUrgent &&
-                            expiryStatus.variant === "destructive" &&
+                            expiryStatus.tagProps?.intent === "danger" &&
                             "bg-destructive/5",
                           )}
                         >
@@ -222,13 +221,13 @@ function InvitationsPage() {
                             {invitation.inviterName}
                           </TableCell>
                           <TableCell>
-                            {expiryStatus.isUrgent && expiryStatus.variant ? (
-                              <Badge
-                                variant={expiryStatus.variant}
+                            {expiryStatus.isUrgent && expiryStatus.tagProps ? (
+                              <Tag
+                                {...expiryStatus.tagProps}
                                 className="text-xs font-normal"
                               >
                                 {expiryStatus.label}
-                              </Badge>
+                              </Tag>
                             ) : (
                               <span className="text-sm text-muted-foreground">
                                 {expiryStatus.label}
@@ -238,8 +237,10 @@ function InvitationsPage() {
                           <TableCell className="text-right">
                             <div className="flex items-center justify-end gap-1">
                               <Button
-                                variant="ghost"
-                                size="sm"
+                                minimal
+                                small
+                                loading={isAccepting}
+                                icon={<CheckCircle />}
                                 onClick={() =>
                                   handleAcceptInvitation(
                                     invitation.id,
@@ -248,28 +249,18 @@ function InvitationsPage() {
                                 }
                                 disabled={isProcessing}
                                 className="h-7 w-7 p-0"
-                              >
-                                {isAccepting ? (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
-                                ) : (
-                                  <CheckCircle className="h-3 w-3" />
-                                )}
-                              </Button>
+                              />
                               <Button
-                                variant="ghost"
-                                size="sm"
+                                minimal
+                                small
+                                loading={isRejecting}
+                                icon={<X />}
                                 onClick={() =>
                                   handleRejectInvitation(invitation.id)
                                 }
                                 disabled={isProcessing}
                                 className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive"
-                              >
-                                {isRejecting ? (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
-                                ) : (
-                                  <X className="h-3 w-3" />
-                                )}
-                              </Button>
+                              />
                             </div>
                           </TableCell>
                         </TableRow>

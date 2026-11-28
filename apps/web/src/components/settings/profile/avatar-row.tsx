@@ -92,8 +92,8 @@ export function AvatarRow({
         {canRemove ? (
           <Button
             type="button"
-            variant="ghost"
-            size="sm"
+            variant="minimal"
+            size="small"
             className="text-muted-foreground"
             disabled={isBusy}
             onClick={handleRemove}
@@ -112,8 +112,8 @@ export function AvatarRow({
             />
             <Button
               type="button"
-              variant="outline"
-              size="sm"
+              variant="outlined"
+              size="small"
               className="w-24"
               disabled={isBusy}
               onClick={() => inputRef.current?.click()}

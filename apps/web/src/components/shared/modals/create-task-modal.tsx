@@ -774,7 +774,6 @@ function CreateTaskModalContent({
       <Dialog
         isOpen={open}
         onClose={() => handleOpenChange(false)}
-        isCloseButtonShown={false}
         aria-label={t("common:modals.createTask.title")}
         aria-describedby="create-task-desc"
         className="kaneo-create-task-modal"

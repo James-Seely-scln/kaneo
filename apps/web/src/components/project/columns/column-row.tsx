@@ -6,8 +6,7 @@ import type { ProjectColumn } from "@/components/project/columns/types";
 import { InlineNameInput } from "@/components/project/inline-name-input";
 import { DragHandle } from "@/components/project/sortable/drag-handle";
 import { useSortableRow } from "@/components/project/sortable/use-sortable-row";
-import { Button } from "@blueprintjs/core";
-import { Switch } from "@/components/ui/switch";
+import { Button, Switch } from "@blueprintjs/core";
 import { DEFAULT_COLUMN_ICON_NAMES } from "@/constants/column-icons";
 import { cn } from "@/lib/cn";
 import { getColumnIcon } from "@/lib/column";
@@ -87,7 +86,7 @@ export function ColumnRow({
         <Switch
           checked={isFinal}
           disabled={!canEdit}
-          onCheckedChange={(checked) => void toggleFinal(checked)}
+          onChange={(e) => void toggleFinal(e.currentTarget.checked)}
           aria-label={t("settings:columnEditor.markDoneAria", {
             name: column.name,
           })}
@@ -97,8 +96,8 @@ export function ColumnRow({
         {canEdit ? (
           <Button
             type="button"
-            variant="ghost"
-            size="icon-sm"
+            variant="minimal"
+            size="small"
             aria-label={t("settings:columnEditor.deleteAria", {
               name: column.name,
             })}

@@ -1,5 +1,5 @@
 import { SettingsRow } from "@/components/settings/settings-row";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 
 type EventSwitchRowProps = {
   title: string;
@@ -19,7 +19,7 @@ export function EventSwitchRow({
       <Switch
         aria-label={title}
         checked={checked}
-        onCheckedChange={onCheckedChange}
+        onChange={(e) => onCheckedChange?.(e.currentTarget.checked)}
       />
     </SettingsRow>
   );

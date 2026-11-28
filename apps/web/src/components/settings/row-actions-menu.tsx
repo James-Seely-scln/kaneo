@@ -1,5 +1,5 @@
-import { EllipsisIcon, type LucideIcon } from "lucide-react";
-import { Fragment } from "react";
+import { EllipsisIcon } from "lucide-react";
+import { type ElementType, Fragment } from "react";
 import { Button } from "@blueprintjs/core";
 import {
   Menu,
@@ -12,7 +12,7 @@ import {
 export type RowAction = {
   id: string;
   label: string;
-  icon: LucideIcon;
+  icon: ElementType;
   onSelect: () => void;
   destructive?: boolean;
   disabled?: boolean;
@@ -30,15 +30,14 @@ export function RowActionsMenu({ label, actions }: RowActionsMenuProps) {
         render={
           <Button
             type="button"
-            variant="ghost"
-            size="icon-sm"
+            variant="minimal"
+            size="small"
             aria-label={label}
+            icon={<EllipsisIcon aria-hidden="true" />}
             className="text-muted-foreground"
           />
         }
-      >
-        <EllipsisIcon aria-hidden="true" />
-      </MenuTrigger>
+      />
       <MenuPopup align="end">
         {actions.map((action, index) => {
           const Icon = action.icon;

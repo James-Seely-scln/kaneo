@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 import type { UpdateNotificationPreferencesRequest } from "@/fetchers/notification-preferences/update-notification-preferences";
 import { useUpdateNotificationPreferences } from "@/hooks/mutations/notification-preferences/use-notification-preferences";
 import type { ExternalChannelId } from "../notification-channels";
@@ -50,7 +50,7 @@ export function ChannelSendingRow({
         checked={checked}
         disabled={isPending}
         id={id}
-        onCheckedChange={setSending}
+        onChange={(e) => setSending?.(e.currentTarget.checked)}
       />
     </div>
   );

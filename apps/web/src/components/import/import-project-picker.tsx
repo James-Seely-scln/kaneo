@@ -126,13 +126,13 @@ export function ImportProjectPicker({
               {t(copy.limit, { max: MAX_IMPORT_PROJECTS })}
             </p>
           ) : null}
-          <Button variant="ghost" size="sm" onClick={onBack}>
+          <Button variant="minimal" size="small" onClick={onBack}>
             {t("settings:workspaceImport.select.back")}
           </Button>
           {projects.length > 0 ? (
             <Button
               type="submit"
-              size="sm"
+              size="small"
               loading={isStarting}
               disabled={selected.length === 0 || overLimit}
             >

@@ -1,7 +1,7 @@
 import type { CustomRolePermission } from "@kaneo/permissions";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@blueprintjs/core";
 import { PERMISSION_GROUPS } from "./permission-groups";
 
 type RolePermissionFieldsProps = {
@@ -44,7 +44,7 @@ export function RolePermissionFields({
                   id={id}
                   checked={value.includes(permission)}
                   disabled={disabled}
-                  onCheckedChange={(checked) => toggle(permission, checked)}
+                  onChange={(checked) => toggle(permission, checked.currentTarget.checked)}
                 />
                 {t(labelKey)}
               </label>

@@ -6,7 +6,7 @@ import {
   ReactNodeViewRenderer,
 } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@blueprintjs/core";
 
 function TaskItemNodeView({ editor, node, updateAttributes }: NodeViewProps) {
   const { t } = useTranslation();
@@ -28,9 +28,9 @@ function TaskItemNodeView({ editor, node, updateAttributes }: NodeViewProps) {
               ? t("tasks:detail.editor.checkbox.markIncomplete")
               : t("tasks:detail.editor.checkbox.markComplete")
           }
-          onCheckedChange={(value) => {
+          onChange={(value) => {
             if (!isEditable) return;
-            updateAttributes({ checked: value === true });
+            updateAttributes({ checked: value.currentTarget.checked === true });
           }}
         />
       </div>

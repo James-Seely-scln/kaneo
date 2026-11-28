@@ -2,7 +2,7 @@ import { MailIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SettingsRow } from "@/components/settings/settings-row";
 import { StatusBadge } from "@/components/settings/status-badge";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 import type { NotificationPreferences } from "@/fetchers/notification-preferences/get-notification-preferences";
 import { useUpdateNotificationPreferences } from "@/hooks/mutations/notification-preferences/use-notification-preferences";
 
@@ -40,7 +40,7 @@ export function EmailChannelRow({ preferences }: EmailChannelRowProps) {
         aria-label={t("settings:notificationsPage.emailToggleLabel")}
         checked={enabled}
         disabled={isPending || !preferences.emailAddress}
-        onCheckedChange={(checked) => mutate({ emailEnabled: checked })}
+        onChange={(e) => mutate({ emailEnabled: e.currentTarget.checked })}
       />
     </SettingsRow>
   );

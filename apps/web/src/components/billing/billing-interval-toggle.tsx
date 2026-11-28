@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Badge } from "@/components/ui/badge";
+import { Tag } from "@blueprintjs/core";
 import {
   BILLING_INTERVALS,
   type BillingIntervalKey,
@@ -38,9 +38,9 @@ export function BillingIntervalToggle({
         ))}
       </div>
       {value === "annual" ? (
-        <Badge variant="success" size="sm">
+        <Tag intent="success">
           {t("settings:billing.interval.annualBadge")}
-        </Badge>
+        </Tag>
       ) : null}
     </div>
   );

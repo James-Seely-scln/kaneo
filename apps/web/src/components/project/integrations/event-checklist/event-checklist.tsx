@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@blueprintjs/core";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/cn";
 import type { EventChecklistItem } from "./event-checklist-item";
@@ -51,7 +51,7 @@ export function EventChecklist<K extends string>({
               <Checkbox
                 checked={value[item.id]}
                 disabled={disabled}
-                onCheckedChange={(checked) =>
+                onChange={(checked) =>
                   onChange({ ...value, [item.id]: checked })
                 }
               />

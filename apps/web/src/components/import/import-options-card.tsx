@@ -1,9 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { useLinkProps } from "@tanstack/react-router";
 import { Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ImportSourceId } from "@/components/import/import-source-definitions";
-import { Button } from "@blueprintjs/core";
-import { Switch } from "@/components/ui/switch";
+import { AnchorButton, Switch } from "@blueprintjs/core";
 
 type ImportOptionsCardProps = {
   sourceId: ImportSourceId;
@@ -22,6 +21,13 @@ export function ImportOptionsCard({
 }: ImportOptionsCardProps) {
   const { t } = useTranslation();
 
+  const { type: _linkType, ...membersLinkProps } = useLinkProps({
+    to: "/dashboard/workspace/$workspaceId/members",
+    params: { workspaceId },
+    target: "_blank",
+    rel: "noopener noreferrer",
+  });
+
   return (
     <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
       <div className="flex items-center justify-between gap-4 px-4 py-3.5">
@@ -38,7 +44,7 @@ export function ImportOptionsCard({
         </div>
         <Switch
           checked={includeComments}
-          onCheckedChange={onIncludeCommentsChange}
+          onChange={(e) => onIncludeCommentsChange?.(e.currentTarget.checked)}
           aria-labelledby="import-comments-label"
           aria-describedby="import-comments-description"
         />
@@ -63,25 +69,18 @@ export function ImportOptionsCard({
                 })}
           </p>
         </div>
-        <Button
+        <AnchorButton
           variant="outlined"
           size="small"
           className="self-start sm:self-auto"
-          render={
-            <Link
-              to="/dashboard/workspace/$workspaceId/members"
-              params={{ workspaceId }}
-              target="_blank"
-              rel="noopener noreferrer"
-            />
-          }
+          href={membersLinkProps.target}
         >
           {t("settings:workspaceImport.select.inviteMembers")}
           <span className="sr-only">
             {t("settings:workspaceImport.opensInNewTab")}
           </span>
-        </Button>
+        </AnchorButton>
       </div>
-    </div>
+    </div >
   );
 }

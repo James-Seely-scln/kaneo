@@ -29,8 +29,8 @@ export function HeaderIconButton({
       <TooltipTrigger
         render={
           <Button
-            variant="ghost"
-            size="icon-sm"
+            variant="minimal"
+            size="small"
             aria-label={label}
             onClick={onClick}
             className={cn(

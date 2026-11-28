@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 import { cn } from "@/lib/cn";
 import type { ChannelAvailability } from "../notification-channels";
 
@@ -53,7 +53,7 @@ export function WorkspaceRuleChannelRow({
         checked={available && checked}
         disabled={!available || disabled}
         id={id}
-        onCheckedChange={onCheckedChange}
+        onChange={(e) => onCheckedChange?.(e.currentTarget.checked)}
       />
     </div>
   );

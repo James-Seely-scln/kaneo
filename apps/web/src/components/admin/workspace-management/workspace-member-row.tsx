@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { DirectoryAvatar } from "@/components/admin/directory/directory-avatar";
 import { RowActionsMenu } from "@/components/settings/row-actions-menu";
 import type { ProjectAccessValue } from "@/components/team/project-access/project-access-value";
-import { Badge } from "@/components/ui/badge";
+import { Tag } from "@blueprintjs/core";
 import type { AdminWorkspaceMember } from "@/fetchers/admin/workspace-types";
 import { getWorkspaceRoleLabel } from "./get-workspace-role-label";
 import { isWorkspaceOwnerRole } from "./is-workspace-owner-role";
@@ -57,14 +57,14 @@ function WorkspaceMemberRow({
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1 sm:w-36 sm:flex-none">
           {isOwner ? (
-            <Badge variant="outline" className="gap-1 px-1.5">
+            <Tag minimal className="gap-1 px-1.5">
               <ShieldIcon aria-hidden="true" />
               {t("team:roles.owner")}
-            </Badge>
+            </Tag>
           ) : !canManage ? (
-            <Badge variant="secondary" className="px-1.5">
+            <Tag intent="primary" className="px-1.5">
               {getWorkspaceRoleLabel(member.role, t)}
-            </Badge>
+            </Tag>
           ) : (
             <WorkspaceRoleSelect
               size="sm"

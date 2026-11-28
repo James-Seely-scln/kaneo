@@ -3,7 +3,7 @@ import {
   getImportRunOutcome,
   getImportRunProgress,
 } from "@/components/import/get-import-run-progress";
-import { Badge } from "@/components/ui/badge";
+import { Tag } from "@blueprintjs/core";
 import type { ImportRun } from "@/fetchers/import/get-import-run";
 
 type ImportRunStatusBadgeProps = {
@@ -17,41 +17,41 @@ export function ImportRunStatusBadge({ run }: ImportRunStatusBadgeProps) {
   switch (getImportRunOutcome(run)) {
     case "running":
       return (
-        <Badge variant="info">
+        <Tag intent="primary">
           {t("settings:workspaceImport.status.importing", {
             current: progress.current,
             total: progress.total,
           })}
-        </Badge>
+        </Tag>
       );
     case "warnings":
       return (
-        <Badge variant="warning">
+        <Tag intent="warning">
           {t("settings:workspaceImport.status.warnings", {
             count: progress.warnings,
           })}
-        </Badge>
+        </Tag>
       );
     case "partial":
       return (
-        <Badge variant="warning">
+        <Tag intent="warning">
           {t("settings:workspaceImport.status.partial", {
             done: progress.completed,
             total: progress.total,
           })}
-        </Badge>
+        </Tag>
       );
     case "failed":
       return (
-        <Badge variant="error">
+        <Tag intent="danger">
           {t("settings:workspaceImport.status.failed")}
-        </Badge>
+        </Tag>
       );
     default:
       return (
-        <Badge variant="success">
+        <Tag intent="success">
           {t("settings:workspaceImport.status.imported")}
-        </Badge>
+        </Tag>
       );
   }
 }

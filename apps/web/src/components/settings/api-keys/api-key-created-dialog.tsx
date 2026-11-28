@@ -57,8 +57,8 @@ export function ApiKeyCreatedDialog({
             </code>
             <Button
               type="button"
-              variant="secondary"
-              size="xs"
+              intent="primary"
+              size="small"
               onClick={handleCopy}
             >
               {copied ? (

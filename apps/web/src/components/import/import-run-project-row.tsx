@@ -1,19 +1,13 @@
-import { Link } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ChevronDownIcon } from "@blueprintjs/icons/next";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ImportRunStatusIcon } from "@/components/import/import-run-status-icon";
 import {
   IMPORT_COUNT_LABEL_KEYS,
   summarizeImportCounts,
 } from "@/components/import/summarize-import-counts";
-import { Badge, badgeVariants } from "@/components/ui/badge";
-import { Button } from "@blueprintjs/core";
-import {
-  Collapsible,
-  CollapsiblePanel,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+import { Button, Collapse, Tag } from "@blueprintjs/core";
 import type { ImportRunProject } from "@/fetchers/import/get-import-run";
 import { cn } from "@/lib/cn";
 
@@ -29,9 +23,11 @@ export function ImportRunProjectRow({
   workspaceId,
 }: ImportRunProjectRowProps) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const warnings =
     project.status === "completed" ? [...new Set(project.warnings)] : [];
+  const warningsId = useId();
 
   const detail = (() => {
     switch (project.status) {
@@ -63,96 +59,101 @@ export function ImportRunProjectRow({
             aria-label={t("settings:workspaceImport.run.openProject", {
               name: project.name,
             })}
-            render={
-              <Link
-                to="/dashboard/workspace/$workspaceId/project/$projectId/board"
-                params={{ workspaceId, projectId: project.projectId }}
-              />
+            onClick={() =>
+              navigate({
+                to: "/dashboard/workspace/$workspaceId/project/$projectId/board",
+                params: { workspaceId, projectId: project.projectId! },
+              })
             }
           >
             {t("settings:workspaceImport.run.open")}
           </Button>
+
         ) : null;
       case "running":
         return (
-          <Badge variant="info">
+          <Tag>
             {t("settings:workspaceImport.run.importingBadge")}
-          </Badge>
+          </Tag>
         );
       case "pending":
         return (
-          <Badge variant="outline">
+          <Tag minimal>
             {t("settings:workspaceImport.run.queued")}
-          </Badge>
+          </Tag>
         );
       default:
         return (
-          <Badge variant="error">
+          <Tag intent="danger">
             {t("settings:workspaceImport.run.failedBadge")}
-          </Badge>
+          </Tag>
         );
     }
   })();
 
   return (
     <li>
-      <Collapsible open={open} onOpenChange={setOpen}>
-        <div className="flex items-center gap-3.5 px-4 py-3.5">
-          <ImportRunStatusIcon status={project.status} />
-          <div className="min-w-0 flex-1">
-            <p
-              className={cn(
-                "truncate font-medium text-sm",
-                project.status === "pending" && "text-muted-foreground",
-              )}
-            >
-              {project.name}
-            </p>
-            <p
-              className={cn(
-                "text-xs",
-                project.status === "failed"
-                  ? "text-destructive-foreground"
-                  : "text-muted-foreground",
-              )}
-            >
-              {detail}
-            </p>
-          </div>
-          {warnings.length > 0 ? (
-            <CollapsibleTrigger
-              className={badgeVariants({
-                variant: "warning",
-                className: "[&[data-panel-open]>svg]:rotate-180",
-              })}
-            >
-              {t("settings:workspaceImport.run.warnings", {
-                count: warnings.length,
-              })}
-              <ChevronDown
-                aria-hidden="true"
-                className="transition-transform duration-200"
-              />
-            </CollapsibleTrigger>
-          ) : null}
-          <div className="flex w-22 shrink-0 justify-end">{trailing}</div>
+      <div className="flex items-center gap-3.5 px-4 py-3.5">
+        <ImportRunStatusIcon status={project.status} />
+        <div className="min-w-0 flex-1">
+          <p
+            className={cn(
+              "truncate font-medium text-sm",
+              project.status === "pending" && "text-muted-foreground",
+            )}
+          >
+            {project.name}
+          </p>
+          <p
+            className={cn(
+              "text-xs",
+              project.status === "failed"
+                ? "text-destructive-foreground"
+                : "text-muted-foreground",
+            )}
+          >
+            {detail}
+          </p>
         </div>
         {warnings.length > 0 ? (
-          <CollapsiblePanel>
-            <ul className="space-y-1.5 pe-4 ps-12.5 pb-3.5">
-              {warnings.map((warning) => (
-                <li key={warning} className="flex items-start gap-2 text-xs">
-                  <span
-                    aria-hidden="true"
-                    className="mt-1.5 size-1 shrink-0 rounded-full bg-warning"
-                  />
-                  <span>{warning}</span>
-                </li>
-              ))}
-            </ul>
-          </CollapsiblePanel>
+          <Button
+            variant="minimal"
+            intent="warning"
+            aria-expanded={open}
+            aria-controls={warningsId}
+            icon={
+              <ChevronDownIcon
+                aria-hidden="true"
+                className={cn(
+                  "transition-transform duration-200",
+                  open && "rotate-180",
+                )}
+              />
+            }
+            onClick={() => setOpen((value) => !value)}
+          >
+            {t("settings:workspaceImport.run.warnings", {
+              count: warnings.length,
+            })}
+          </Button>
         ) : null}
-      </Collapsible>
+        <div className="flex w-22 shrink-0 justify-end">{trailing}</div>
+      </div>
+      {warnings.length > 0 ? (
+        <Collapse isOpen={open}>
+          <ul id={warningsId} className="space-y-1.5 pe-4 ps-12.5 pb-3.5">
+            {warnings.map((warning) => (
+              <li key={warning} className="flex items-start gap-2 text-xs">
+                <span
+                  aria-hidden="true"
+                  className="mt-1.5 size-1 shrink-0 rounded-full bg-warning"
+                />
+                <span>{warning}</span>
+              </li>
+            ))}
+          </ul>
+        </Collapse>
+      ) : null}
     </li>
   );
 }

@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Badge } from "@/components/ui/badge";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Tag, Checkbox } from "@blueprintjs/core";
 import { CheckboxGroup } from "@/components/ui/checkbox-group";
 import { Field, FieldError } from "@/components/ui/field";
 import { Fieldset, FieldsetLegend } from "@/components/ui/fieldset";
@@ -13,8 +12,8 @@ type Props = {
   value: ProjectAccessValue;
   onChange: (value: ProjectAccessValue) => void;
   projects:
-    | readonly { id: string; name: string; archivedAt?: string | null }[]
-    | undefined;
+  | readonly { id: string; name: string; archivedAt?: string | null }[]
+  | undefined;
   isLoadingProjects?: boolean;
   disabled?: boolean;
   allowAll?: boolean;
@@ -111,9 +110,9 @@ function ProjectAccessFields({
                   <Checkbox value={project.id} />
                   <span className="truncate">{project.name}</span>
                   {project.archivedAt ? (
-                    <Badge variant="outline" className="shrink-0">
+                    <Tag minimal className="shrink-0">
                       {t("team:projectAccess.archived")}
-                    </Badge>
+                    </Tag>
                   ) : null}
                 </Label>
               ))

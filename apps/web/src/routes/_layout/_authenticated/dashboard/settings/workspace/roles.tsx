@@ -27,7 +27,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@blueprintjs/core";
+import { Button, Switch } from "@blueprintjs/core";
 import {
   Empty,
   EmptyDescription,
@@ -37,8 +37,6 @@ import {
 } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
-import { Switch } from "@/components/ui/switch";
 import useCreateWorkspaceRole from "@/hooks/mutations/workspace/use-create-workspace-role";
 import useDeleteWorkspaceRole from "@/hooks/mutations/workspace/use-delete-workspace-role";
 import useUpdateWorkspaceRole from "@/hooks/mutations/workspace/use-update-workspace-role";
@@ -309,8 +307,8 @@ function RouteComponent() {
           action={
             <Button
               type="button"
-              variant="outline"
-              size="sm"
+              variant="outlined"
+              size="small"
               onClick={() => {
                 setDraftActive(true);
                 setOpenCustom((prev) =>
@@ -541,7 +539,7 @@ export function PermissionList({
     <div className="border-t border-border">
       {groups.map(({ resource, actions }, groupIndex) => (
         <div key={resource}>
-          {groupIndex > 0 && <Separator />}
+          {groupIndex > 0 && <div className="w-px bg-border" />}
           <div className="space-y-4 p-4">
             <p className="text-sm font-medium capitalize">
               {t(`settings:workspaceRoles.resources.${resource}`, {
@@ -560,7 +558,7 @@ export function PermissionList({
                 const descriptionKey = `${resource}.${action}.description`;
                 return (
                   <div key={`${resource}:${action}`}>
-                    {idx > 0 && <Separator className="mb-4" />}
+                    {idx > 0 && <div className="mb-4 w-px bg-border" />}
                     <div className="flex items-center justify-between gap-6">
                       <div className="space-y-0.5 flex-1 min-w-0">
                         <Label
@@ -588,7 +586,7 @@ export function PermissionList({
                       <Switch
                         id={`${id}-${resource}-${action}`}
                         checked={isChecked(resource, action)}
-                        onCheckedChange={
+                        onChange={
                           readOnly || !onToggle
                             ? undefined
                             : () => onToggle(resource, action)
@@ -699,18 +697,18 @@ function DraftEditor({
           disabled={isPending}
         />
       </div>
-      <Separator />
+      <div className="w-px bg-border" />
       <div className="flex justify-end gap-2 px-4 py-3 bg-sidebar">
         <Button
-          variant="ghost"
-          size="sm"
+          variant="minimal"
+          size="small"
           onClick={onDiscard}
           disabled={isPending}
         >
           <X className="w-4 h-4" />
           {t("settings:workspaceRoles.discard")}
         </Button>
-        <Button size="sm" onClick={handleCreate} disabled={isPending}>
+        <Button size="small" onClick={handleCreate} disabled={isPending}>
           {t("settings:workspaceRoles.createRole")}
         </Button>
       </div>
@@ -796,7 +794,7 @@ export function CustomRoleEditor({
           disabled={isPending}
         />
       </div>
-      <Separator />
+      <div className="w-px bg-border" />
       <div className="flex items-center justify-between gap-2 px-4 py-3 bg-sidebar">
         {isDefault ? (
           <span className="text-xs text-muted-foreground">
@@ -804,8 +802,8 @@ export function CustomRoleEditor({
           </span>
         ) : (
           <Button
-            variant="ghost"
-            size="sm"
+            variant="minimal"
+            size="small"
             onClick={onDelete}
             className="text-destructive hover:text-destructive"
             disabled={isPending}
@@ -820,7 +818,7 @@ export function CustomRoleEditor({
               ? t("settings:workspaceRoles.unsavedChanges")
               : t("settings:workspaceRoles.allChangesSaved")}
           </p>
-          <Button size="sm" onClick={handleSave} disabled={isPending || !dirty}>
+          <Button size="small" onClick={handleSave} disabled={isPending || !dirty}>
             {t("settings:workspaceRoles.saveChanges")}
           </Button>
         </div>
@@ -861,8 +859,8 @@ function DeleteRoleConfirm({
         <AlertDialogClose
           render={
             <Button
-              variant="outline"
-              size="sm"
+              variant="outlined"
+              size="small"
               disabled={isPending}
               onClick={onCancel}
             />
@@ -871,8 +869,8 @@ function DeleteRoleConfirm({
           {t("common:actions.cancel")}
         </AlertDialogClose>
         <Button
-          variant="destructive"
-          size="sm"
+          intent="warning"
+          size="small"
           disabled={isPending || !role}
           onClick={async () => {
             if (!role) return;

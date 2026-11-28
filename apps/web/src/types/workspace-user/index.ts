@@ -8,5 +8,3 @@ export type WorkspaceUser = NonNullable<
 export type WorkspaceUserInvitation = NonNullable<
   Awaited<ReturnType<typeof authClient.organization.listInvitations>>["data"]
 >[number];
-
-export default WorkspaceUser;

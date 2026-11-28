@@ -32,8 +32,8 @@ export function ApiKeysSettings() {
   const newKeyButton = (
     <Button
       type="button"
-      variant="outline"
-      size="sm"
+      variant="outlined"
+      size="small"
       onClick={() => setCreateOpen(true)}
     >
       <PlusIcon aria-hidden="true" />

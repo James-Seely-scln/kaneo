@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { IntegrationPanelRow } from "@/components/project/integrations/panel/integration-panel-row";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 
 type CommentLinkRowProps = {
   title: string;
@@ -29,7 +29,7 @@ export function CommentLinkRow({
         aria-describedby={`${id}-description`}
         checked={checked}
         disabled={disabled}
-        onCheckedChange={onCheckedChange}
+        onChange={(e) => onCheckedChange?.(e.currentTarget.checked)}
       />
     </IntegrationPanelRow>
   );

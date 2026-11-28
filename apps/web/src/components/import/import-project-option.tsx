@@ -1,4 +1,4 @@
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@blueprintjs/core";
 import type { ImportSourceProject } from "@/fetchers/import/list-import-source-projects";
 
 type ImportProjectOptionProps = {

@@ -12,8 +12,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PageTitle from "@/components/page-title";
 import useAuth from "@/components/providers/auth-provider/hooks/use-auth";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@blueprintjs/core";
+import { Tag, Intent, Button } from "@blueprintjs/core";
 import {
   Table,
   TableBody,
@@ -140,14 +139,14 @@ function InvitationsPage() {
     if (daysDiff <= 1) {
       return {
         label: `${formattedDate}`,
-        variant: "destructive" as const,
+        intent: "danger" as Intent,
         isUrgent: true,
       };
     }
     if (daysDiff <= 3) {
       return {
         label: `${formattedDate}`,
-        variant: "secondary" as const,
+        intent: "primary" as Intent,
         isUrgent: true,
       };
     }
@@ -228,7 +227,7 @@ function InvitationsPage() {
                           key={invitation.id}
                           className={cn(
                             expiryStatus.isUrgent &&
-                            expiryStatus.variant === "destructive" &&
+                            expiryStatus.intent === "danger" &&
                             "bg-destructive/5",
                           )}
                         >
@@ -239,13 +238,13 @@ function InvitationsPage() {
                             {invitation.inviterName}
                           </TableCell>
                           <TableCell>
-                            {expiryStatus.isUrgent && expiryStatus.variant ? (
-                              <Badge
-                                variant={expiryStatus.variant}
+                            {expiryStatus.isUrgent && expiryStatus.intent ? (
+                              <Tag
+                                intent={expiryStatus.intent}
                                 className="text-xs font-normal"
                               >
                                 {expiryStatus.label}
-                              </Badge>
+                              </Tag>
                             ) : (
                               <span className="text-sm text-muted-foreground">
                                 {expiryStatus.label}

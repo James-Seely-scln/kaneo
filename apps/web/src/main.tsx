@@ -1,3 +1,7 @@
+import "@blueprintjs/core/lib/css/blueprint.css";
+import "@blueprintjs/icons/lib/css/blueprint-icons.css";
+import { OverlaysProvider } from "@blueprintjs/core";
+
 import "./instrument";
 
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -23,27 +27,6 @@ import { routeTree } from "./routeTree.gen";
 // Capture a pricing-page `?checkout=<plan>-<interval>` deep link before the
 // router runs and strips it across the sign-up → onboarding redirect chain.
 captureCheckoutIntent();
-
-console.log(`
-                     ////////  
-              /////  ////////  
-            //////// ////////  
-  //////// ///////// ///////   
-  //////// ///////// //////    
-  //////// ///////// ////      
-  //////// ///////// ///       
-  //////// ///////// /////     
-  //////// ///////// //////    
-  //////// ///////// ////////  
-  //////// ///////// ////////  
-  //////// ///////// ////////  
-  //////// ////////            
-  ////////  /////              
-  ///////                      
-                   
-  
-  Project management that doesn't become the project.
-`);
 
 const router = createRouter({
   routeTree,
@@ -103,16 +86,18 @@ if (!rootElement.innerHTML) {
     <StrictMode>
       <ErrorBoundary fallback={RootCrashFallback}>
         <QueryClientProvider client={queryClient}>
-          <ThemeProvider>
-            <AuthProvider>
-              <AppI18nProvider>
-                <ShortcutListener />
-                <App />
-                <ShortcutsPanel />
-                <SequenceHint />
-              </AppI18nProvider>
-            </AuthProvider>
-          </ThemeProvider>
+          <OverlaysProvider>
+            <ThemeProvider>
+              <AuthProvider>
+                <AppI18nProvider>
+                  <ShortcutListener />
+                  <App />
+                  <ShortcutsPanel />
+                  <SequenceHint />
+                </AppI18nProvider>
+              </AuthProvider>
+            </ThemeProvider>
+          </OverlaysProvider>
         </QueryClientProvider>
       </ErrorBoundary>
     </StrictMode>,

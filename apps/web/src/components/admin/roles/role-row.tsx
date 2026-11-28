@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { PencilIcon, Trash2Icon } from "lucide-react";
+import { PencilIcon, TrashIcon } from "@blueprintjs/icons/next";
 import { useTranslation } from "react-i18next";
 import { RowActionsMenu } from "@/components/settings/row-actions-menu";
-import { Badge } from "@/components/ui/badge";
+import { Tag } from "@blueprintjs/core";
 
 type RoleRowProps = {
   name: string;
@@ -32,9 +32,9 @@ export function RoleRow({
         <div className="flex min-w-0 items-center gap-1.5">
           <span className="truncate text-sm font-medium">{label}</span>
           {builtIn ? (
-            <Badge variant="secondary" className="shrink-0 px-1.5">
+            <Tag intent="primary" className="shrink-0 px-1.5">
               {t("settings:adminRoles.builtIn")}
-            </Badge>
+            </Tag>
           ) : null}
         </div>
         <span className="block truncate text-xs text-muted-foreground">
@@ -64,7 +64,7 @@ export function RoleRow({
               {
                 id: "delete",
                 label: t("common:actions.delete"),
-                icon: Trash2Icon,
+                icon: TrashIcon,
                 destructive: true,
                 onSelect: onDelete,
               },

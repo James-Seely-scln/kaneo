@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@blueprintjs/core";
 import useGetProjects from "@/hooks/queries/project/use-get-projects";
 
 type WorkspaceRuleProjectListProps = {
@@ -45,7 +45,7 @@ export function WorkspaceRuleProjectList({
               checked={selectedProjectIds.includes(project.id)}
               disabled={disabled}
               id={id}
-              onCheckedChange={(checked) => onToggle(project.id, checked)}
+              onChange={(checked) => onToggle(project.id, checked.target.checked)}
             />
             <span className="min-w-0 truncate">{project.name}</span>
           </label>

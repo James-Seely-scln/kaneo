@@ -40,15 +40,16 @@ export function ChannelPanelFooter({
         {configured ? (
           <Button
             onClick={() => setConfirmOpen(true)}
-            size="sm"
+            size="small"
             type="button"
-            variant="destructive-outline"
+            variant="outlined"
+            intent="danger"
           >
             {t("settings:notificationsPage.disconnect")}
           </Button>
         ) : null}
       </div>
-      <Button disabled={submitDisabled} size="sm" type="submit">
+      <Button disabled={submitDisabled} size="small" type="submit">
         {submitLabel}
       </Button>
       <ConfirmDialog

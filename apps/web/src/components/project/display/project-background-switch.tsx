@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 import { useUserPreferencesStore } from "@/store/user-preferences";
 
 export function ProjectBackgroundSwitch() {
@@ -18,7 +18,7 @@ export function ProjectBackgroundSwitch() {
       <label htmlFor={id} className="text-sm">
         {t("tasks:display.projectBackground")}
       </label>
-      <Switch id={id} checked={checked} onCheckedChange={setChecked} />
+      <Switch id={id} checked={checked} onChange={(e) => setChecked?.(e.currentTarget.checked)} />
     </div>
   );
 }

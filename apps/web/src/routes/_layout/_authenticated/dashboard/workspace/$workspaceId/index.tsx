@@ -1,6 +1,3 @@
-import "@blueprintjs/core/lib/css/blueprint.css";
-import "@blueprintjs/icons/lib/css/blueprint-icons.css";
-
 import { createFileRoute } from "@tanstack/react-router";
 // import { Plus } from "lucide-react";
 import { CirclePlusIcon } from "@blueprintjs/icons/next";
@@ -16,7 +13,6 @@ import { WeekStrip } from "@/components/home/week-strip";
 import PageTitle from "@/components/page-title";
 import CreateProjectModal from "@/components/shared/modals/create-project-modal";
 import CreateTaskModal from "@/components/shared/modals/create-task-modal";
-// import { Button } from "@blueprintjs/core";
 import { Button } from "@blueprintjs/core";
 import useGetProjects from "@/hooks/queries/project/use-get-projects";
 import useGetAssignedTasks from "@/hooks/queries/task/use-get-assigned-tasks";

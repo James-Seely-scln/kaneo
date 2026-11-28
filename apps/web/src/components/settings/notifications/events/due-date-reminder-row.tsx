@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { SettingsRow } from "@/components/settings/settings-row";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 import {
   getLeadTimeMax,
   getValidLeadTimeMinutes,
@@ -51,7 +51,7 @@ export function DueDateReminderRow({
       <Switch
         aria-label={title}
         checked={enabled}
-        onCheckedChange={onEnabledChange}
+        onChange={(e) => onEnabledChange?.(e.currentTarget.checked)}
       />
     </SettingsRow>
   );

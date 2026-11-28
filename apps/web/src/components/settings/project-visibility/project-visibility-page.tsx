@@ -11,7 +11,7 @@ import { SettingsPage } from "@/components/settings/settings-page";
 import { SettingsRow } from "@/components/settings/settings-row";
 import { SettingsSection } from "@/components/settings/settings-section";
 import { StatusBadge } from "@/components/settings/status-badge";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 import useGetProject from "@/hooks/queries/project/use-get-project";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 
@@ -40,9 +40,9 @@ export function ProjectVisibilityPage() {
         description={
           project?.name
             ? t("settings:projectVisibility.subtitle", {
-                project: project.name,
-                workspace: workspaceName,
-              })
+              project: project.name,
+              workspace: workspaceName,
+            })
             : undefined
         }
       >
@@ -74,7 +74,7 @@ export function ProjectVisibilityPage() {
               <Switch
                 aria-label={t("settings:projectVisibility.publicAccess")}
                 checked={isPublic}
-                onCheckedChange={canShare ? togglePublic : undefined}
+                onChange={canShare ? togglePublic : undefined}
                 disabled={!canShare}
               />
             </SettingsRow>

@@ -1,14 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@blueprintjs/core";
+import { Button, Dialog, DialogBody, DialogFooter } from "@blueprintjs/core";
 
 type ConfirmDialogProps = {
   open: boolean;
@@ -40,20 +32,25 @@ export function ConfirmDialog({
   const { t } = useTranslation();
 
   return (
-    <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{title}</AlertDialogTitle>
-          {description ? (
-            <AlertDialogDescription>{description}</AlertDialogDescription>
-          ) : null}
-        </AlertDialogHeader>
-        {children ? <div className="px-6 pb-4">{children}</div> : null}
-        <AlertDialogFooter>
+    <Dialog
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      title={title}
+    >
+      <DialogBody>
+        {description && (
+          <div>{description}</div>
+        )}
+        {children ? (
+          <div>{children}</div>
+        ) : null}
+      </DialogBody>
+      <DialogFooter actions={
+        <>
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="outlined"
+            size="small"
             onClick={() => onOpenChange(false)}
             disabled={pending}
           >
@@ -61,15 +58,15 @@ export function ConfirmDialog({
           </Button>
           <Button
             type="button"
-            variant={destructive ? "destructive" : "default"}
-            size="sm"
+            intent={destructive ? "danger" : "primary"}
+            size="small"
             onClick={onConfirm}
             disabled={pending || confirmDisabled}
           >
             {pending && pendingLabel ? pendingLabel : confirmLabel}
           </Button>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+        </>
+      } />
+    </Dialog>
   );
 }

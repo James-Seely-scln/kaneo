@@ -5,5 +5,3 @@ export type Workspace = NonNullable<
     ReturnType<typeof authClient.organization.getFullOrganization>
   >["data"]
 >;
-
-export default Workspace;
