@@ -39,7 +39,7 @@ import {
   AlertDialogTitle,
 } from "../ui/alert-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { Badge } from "../ui/badge";
+import { Tag } from "@blueprintjs/core";
 import { Button } from "@blueprintjs/core";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import {
@@ -301,10 +301,10 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                 </TableCell>
                 <TableCell className="py-3">
                   {member.role === "owner" ? (
-                    <Badge variant="outline" className="gap-1">
+                    <Tag minimal className="gap-1">
                       <ShieldIcon className="size-3" />
                       {t("team:roles.owner", { defaultValue: "Owner" })}
-                    </Badge>
+                    </Tag>
                   ) : showRoleSelect ? (
                     <Select
                       value={member.role}
@@ -343,11 +343,11 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                       </SelectContent>
                     </Select>
                   ) : (
-                    <Badge variant="secondary" className="capitalize">
+                    <Tag intent="primary" className="capitalize">
                       {t(`team:roles.${member.role}`, {
                         defaultValue: capitalize(member.role),
                       })}
-                    </Badge>
+                    </Tag>
                   )}
                 </TableCell>
                 {canManageProjectAccess ? (
@@ -423,15 +423,14 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                       <span className="text-sm font-medium">
                         {invitation.email}
                       </span>
-                      <Badge
-                        variant="outline"
-                        size="sm"
+                      <Tag
+                        minimal
                         className="font-mono text-[9px] uppercase tracking-wider"
                       >
                         {t("team:invitations.pendingBadge", {
                           defaultValue: "pending",
                         })}
-                      </Badge>
+                      </Tag>
                     </div>
                     <div className="text-xs text-muted-foreground">
                       {invitation.expiresAt
@@ -445,11 +444,11 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                 </div>
               </TableCell>
               <TableCell className="py-3">
-                <Badge variant="outline" className="capitalize">
+                <Tag minimal className="capitalize">
                   {t(`team:roles.${invitation.role}`, {
                     defaultValue: capitalize(invitation.role),
                   })}
-                </Badge>
+                </Tag>
               </TableCell>
               {canManageProjectAccess ? (
                 <TableCell className="py-3 text-sm text-muted-foreground">
@@ -540,7 +539,7 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
           <AlertDialogFooter>
             <AlertDialogClose
               render={
-                <Button variant="outline" size="sm" disabled={isDeleting} />
+                <Button variant="outlined" size="small" disabled={isDeleting} />
               }
             >
               {t("common:actions.cancel")}
@@ -548,7 +547,7 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
             <AlertDialogClose
               render={
                 <Button
-                  vintent="danger"
+                  intent="danger"
                   size="small"
                   disabled={isDeleting}
                   onClick={handleDeleteMember}
@@ -580,7 +579,7 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
           <AlertDialogFooter>
             <AlertDialogClose
               render={
-                <Button variant="outline" size="sm" disabled={isCancelling} />
+                <Button variant="outlined" size="small" disabled={isCancelling} />
               }
             >
               {t("common:actions.cancel")}
