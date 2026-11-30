@@ -14,7 +14,7 @@
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",
-		"@better-auth/api-key": "1.7.14",
+		"@better-auth/api-key": "1.7.27",
 		"@blueprintjs/core": "^6.23.2",
 		"@blueprintjs/icons": "^6.17.0",
 		"@blueprintjs/select": "^6.4.5",
@@ -62,7 +62,7 @@
 		"@types/file-saver": "^2.0.7",
 		"@vitejs/plugin-react": "^6.1.2",
 		"babel-plugin-react-compiler": "^1.0.0",
-		"better-auth": "1.7.14",
+		"better-auth": "1.7.27",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
 		"date-fns": "^4.4.0",
