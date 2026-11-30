@@ -4,7 +4,7 @@ import { DeliveryFooter } from "@/components/project/integrations/delivery-panel
 import { DeliveryPanelSkeleton } from "@/components/project/integrations/delivery-panel/delivery-panel-skeleton";
 import { IntegrationPanel } from "@/components/project/integrations/panel/integration-panel";
 import { IntegrationPanelSection } from "@/components/project/integrations/panel/integration-panel-section";
-import { Button } from "@/components/ui/button";
+import { Button } from "@blueprintjs/core";
 import { Input } from "@/components/ui/input";
 import { useTangledIntegration } from "@/hooks/queries/tangled-integration/use-tangled-integration";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";

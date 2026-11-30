@@ -21,7 +21,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import {
-  Button,
+  Alert,
   Menu,
   MenuDivider,
   MenuItem,
@@ -70,15 +70,6 @@ import { EASE_OUT_CSS } from "@/lib/motion";
 import { toast } from "@/lib/toast";
 import type { ProjectWithTasks } from "@/types/project";
 import CreateProjectModal from "./shared/modals/create-project-modal";
-import {
-  AlertDialog,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "./ui/alert-dialog";
 
 function SortableProjectItem({
   id,
@@ -400,55 +391,36 @@ export function NavProjects() {
         onClose={() => setIsCreateProjectModalOpen(false)}
       />
 
-      <AlertDialog
-        open={isDeleteProjectModalOpen}
-        onOpenChange={setIsDeleteProjectModalOpen}
+      <Alert
+        isOpen={isDeleteProjectModalOpen}
+        onClose={() => setIsDeleteProjectModalOpen(false)}
+        onCancel={() => setIsDeleteProjectModalOpen(false)}
+        onConfirm={async () => {
+          setIsDeleteProjectModalOpen(false);
+          await deleteProject({
+            id: projectToDeleteId || "",
+          });
+          toast.success(t("navigation:projectList.deletedToast"), {
+            icon: Trash2Icon,
+          });
+          queryClient.invalidateQueries({
+            queryKey: ["projects"],
+          });
+          navigate({
+            to: "/dashboard/workspace/$workspaceId",
+            params: {
+              workspaceId: workspace?.id || "",
+            },
+          });
+        }}
+        icon={null}
+        intent="danger"
+        cancelButtonText={t("common:actions.cancel")}
+        confirmButtonText={t("navigation:projectList.deleteProject")}
       >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {t("navigation:projectList.deleteConfirmTitle")}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {t("navigation:projectList.deleteConfirmDescription")}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogClose
-              render={<Button variant="outlined" size="small" />}
-            >
-              {t("common:actions.cancel")}
-            </AlertDialogClose>
-            <AlertDialogClose
-              render={
-                <Button
-                  intent="danger"
-                  size="small"
-                  onClick={async () => {
-                    await deleteProject({
-                      id: projectToDeleteId || "",
-                    });
-                    toast.success(t("navigation:projectList.deletedToast"), {
-                      icon: Trash2Icon,
-                    });
-                    queryClient.invalidateQueries({
-                      queryKey: ["projects"],
-                    });
-                    navigate({
-                      to: "/dashboard/workspace/$workspaceId",
-                      params: {
-                        workspaceId: workspace?.id || "",
-                      },
-                    });
-                  }}
-                />
-              }
-            >
-              {t("navigation:projectList.deleteProject")}
-            </AlertDialogClose>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        <h5>{t("navigation:projectList.deleteConfirmTitle")}</h5>
+        <p>{t("navigation:projectList.deleteConfirmDescription")}</p>
+      </Alert>
     </>
   );
 }

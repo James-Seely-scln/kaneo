@@ -57,8 +57,11 @@ function WorkspaceMemberRow({
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1 sm:w-36 sm:flex-none">
           {isOwner ? (
-            <Tag minimal className="gap-1 px-1.5">
-              <ShieldIcon aria-hidden="true" />
+            <Tag
+              minimal
+              className="gap-1 px-1.5"
+              icon={<ShieldIcon aria-hidden="true" />}
+            >
               {t("team:roles.owner")}
             </Tag>
           ) : !canManage ? (

@@ -1,4 +1,5 @@
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
+import { Button, Dialog, DialogBody, DialogFooter } from "@blueprintjs/core";
 import { KeyRoundIcon } from "lucide-react";
 import { useMemo } from "react";
 import { type Path, useForm } from "react-hook-form";
@@ -8,17 +9,6 @@ import {
   createChangePasswordSchema,
 } from "@/components/account/change-password/create-change-password-schema";
 import { PasswordInput } from "@/components/account/change-password/password-input";
-import { Button } from "@blueprintjs/core";
-import {
-  Dialog,
-  DialogClose,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import {
   Form,
   FormControl,
@@ -105,65 +95,68 @@ export function ChangePasswordDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogPopup className="max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("settings:securityPage.dialogTitle")}</DialogTitle>
-          <DialogDescription>
-            {t("settings:securityPage.dialogDescription")}
-          </DialogDescription>
-        </DialogHeader>
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="flex min-h-0 flex-col"
-          >
-            <DialogPanel className="space-y-4">
-              {FIELDS.map((item) => (
-                <FormField
-                  key={item.name}
-                  control={form.control}
-                  name={item.name}
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t(item.labelKey)}</FormLabel>
-                      <FormControl>
-                        <PasswordInput
-                          field={field}
-                          autoComplete={item.autoComplete}
-                          placeholder={t(item.placeholderKey)}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-xs" />
-                    </FormItem>
-                  )}
-                />
-              ))}
-            </DialogPanel>
-            <DialogFooter>
-              <DialogClose
-                render={
-                  <Button
-                    type="button"
-                    variant="outlined"
-                    disabled={isPending}
-                  />
-                }
-              >
-                {t("common:actions.cancel")}
-              </DialogClose>
-              <Button
-                type="submit"
-                disabled={!form.formState.isValid || isPending}
-              >
-                {isPending
-                  ? t("settings:securityPage.submitting")
-                  : t("settings:securityPage.submit")}
-              </Button>
-            </DialogFooter>
-          </form>
-        </Form>
-      </DialogPopup>
+    <Dialog
+      isOpen={open}
+      onClose={() => handleOpenChange(false)}
+      title={t("settings:securityPage.dialogTitle")}
+      aria-describedby="change-password-desc"
+    >
+      <p id="change-password-desc">
+        {t("settings:securityPage.dialogDescription")}
+      </p>
+      <Form {...form}>
+        <form
+          id="change-password-form"
+          onSubmit={form.handleSubmit(onSubmit)}
+        >
+          <DialogBody>
+            {FIELDS.map((item) => (
+              <FormField
+                key={item.name}
+                control={form.control}
+                name={item.name}
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t(item.labelKey)}</FormLabel>
+                    <FormControl>
+                      <PasswordInput
+                        field={field}
+                        autoComplete={item.autoComplete}
+                        placeholder={t(item.placeholderKey)}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-xs" />
+                  </FormItem>
+                )}
+              />
+            ))}
+          </DialogBody>
+          <DialogFooter
+            actions={
+              <>
+                <Button
+                  type="button"
+                  variant="outlined"
+                  disabled={isPending}
+                  onClick={() => handleOpenChange(false)}
+                >
+                  {t("common:actions.cancel")}
+                </Button>
+                <Button
+                  type="submit"
+                  form="change-password-form"
+                  intent="primary"
+                  disabled={!form.formState.isValid || isPending}
+                >
+                  {isPending
+                    ? t("settings:securityPage.submitting")
+                    : t("settings:securityPage.submit")}
+                </Button>
+              </>
+            }
+          />
+        </form>
+      </Form>
     </Dialog>
   );
 }

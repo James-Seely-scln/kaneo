@@ -142,7 +142,7 @@ function RouteComponent() {
             })}
           </p>
           <Button
-            variant="outline"
+            variant="outlined"
             onClick={() =>
               navigate({
                 to: "/dashboard/workspace/$workspaceId/project/$projectId/board",

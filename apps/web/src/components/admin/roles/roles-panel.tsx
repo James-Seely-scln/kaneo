@@ -1,4 +1,4 @@
-import { ShieldPlusIcon } from "lucide-react";
+import { ShieldPlusIcon } from "@blueprintjs/icons/next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DirectoryErrorRow } from "@/components/admin/directory/directory-error-row";
@@ -44,8 +44,12 @@ function RolesPanel() {
     <SettingsPage
       title={t("settings:adminRoles.title")}
       actions={
-        <Button type="button" size="small" onClick={() => openDialog(null)}>
-          <ShieldPlusIcon aria-hidden="true" />
+        <Button
+          type="button"
+          size="small"
+          onClick={() => openDialog(null)}
+          icon={<ShieldPlusIcon />}
+        >
           {t("settings:adminRoles.create")}
         </Button>
       }

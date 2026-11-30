@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@blueprintjs/core";
 import { useUserPreferencesStore } from "@/store/user-preferences";
 
 export function CalendarDisplayOptions() {
@@ -24,13 +24,13 @@ export function CalendarDisplayOptions() {
         <label htmlFor={wrapId} className="text-sm">
           {t("tasks:calendar.wrapTaskTitles")}
         </label>
-        <Switch id={wrapId} checked={wrap} onCheckedChange={setWrap} />
+        <Switch id={wrapId} checked={wrap} onChange={() => setWrap} />
       </div>
       <div className="flex items-center justify-between gap-3">
         <label htmlFor={allId} className="text-sm">
           {t("tasks:calendar.showAllTasks")}
         </label>
-        <Switch id={allId} checked={showAll} onCheckedChange={setShowAll} />
+        <Switch id={allId} checked={showAll} onChange={() => setShowAll} />
       </div>
     </div>
   );

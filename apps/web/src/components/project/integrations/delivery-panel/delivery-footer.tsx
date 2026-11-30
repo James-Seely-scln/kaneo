@@ -40,9 +40,10 @@ export function DeliveryFooter({
             <Button
               disabled={busy}
               onClick={() => setConfirmOpen(true)}
-              size="sm"
+              size="small"
               type="button"
-              variant="destructive-outline"
+              intent="danger"
+              variant="outlined"
             >
               {t("settings:chatIntegrations.disconnect")}
             </Button>
@@ -60,7 +61,7 @@ export function DeliveryFooter({
         ) : null
       }
     >
-      <Button disabled={busy} size="sm" type="submit">
+      <Button disabled={busy} size="small" type="submit">
         {connected ? t("settings:chatIntegrations.saveChanges") : connectLabel}
       </Button>
     </IntegrationPanelFooter>

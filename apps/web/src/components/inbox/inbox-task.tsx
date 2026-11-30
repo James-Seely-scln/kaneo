@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Activity from "@/components/activity";
@@ -117,15 +117,15 @@ export function InboxTask({ taskId, workspaceId }: InboxTaskProps) {
             <Button
               variant="outlined"
               size="small"
-              render={
-                <Link
-                  to="/dashboard/workspace/$workspaceId/project/$projectId/task/$taskId"
-                  params={{
+              onClick={() =>
+                navigate({
+                  to: "/dashboard/workspace/$workspaceId/project/$projectId/task/$taskId",
+                  params: {
                     workspaceId: linkWorkspaceId,
                     projectId: task.projectId,
                     taskId: task.id,
-                  }}
-                />
+                  },
+                })
               }
             >
               {t("notifications:inbox.openTask")}

@@ -34,8 +34,9 @@ export function DisabledIntegrationDisconnect({
   return (
     <>
       <Button
-        size="sm"
-        variant="destructive-outline"
+        size="small"
+        intent="danger"
+        variant="outlined"
         onClick={() => setOpen(true)}
       >
         {t("settings:chatIntegrations.disconnect")}

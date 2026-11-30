@@ -16,7 +16,7 @@ type RowActionsMenuProps = {
   actions: RowAction[];
 };
 
-export function RowActionsMenu({ label, actions }: RowActionsMenuProps) {
+export function RowActionsMenu({ actions }: RowActionsMenuProps) {
   return (
     <PopoverNext content={
       <Menu>

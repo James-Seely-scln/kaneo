@@ -1,4 +1,11 @@
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogFooter,
+  InputGroup,
+} from "@blueprintjs/core";
 import { useId, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -10,16 +17,6 @@ import {
   isApiKeyExpiration,
 } from "@/components/settings/api-keys/api-key-expirations";
 import { ApiKeyExpiryToggle } from "@/components/settings/api-keys/api-key-expiry-toggle";
-import { Button } from "@blueprintjs/core";
-import {
-  Dialog,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import {
   Form,
   FormControl,
@@ -29,8 +26,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import useCreateApiKey from "@/hooks/mutations/api-key/use-create-api-key";
 import { toast } from "@/lib/toast";
 import type { CreateApiKeyResponse } from "@/types/api-key";
@@ -99,83 +94,94 @@ export function CreateApiKeyDialog({
 
   return (
     <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (!next) handleClose();
-      }}
+      isOpen={open}
+      onClose={handleClose}
+      title={t("settings:apiKey.createDialog.title")}
+      aria-describedby="create-api-key-desc"
+      style={{ maxWidth: 448 }}
     >
-      <DialogPopup className="sm:max-w-md">
-        <Form {...form}>
-          <form className="contents" onSubmit={form.handleSubmit(onSubmit)}>
-            <DialogHeader>
-              <DialogTitle>
-                {t("settings:apiKey.createDialog.title")}
-              </DialogTitle>
-              <DialogDescription>
-                {t("settings:apiKey.createDialog.description")}
-              </DialogDescription>
-            </DialogHeader>
-            <DialogPanel className="space-y-5">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      {t("settings:apiKey.createDialog.nameLabel")}
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder={t(
-                          "settings:apiKey.createDialog.namePlaceholder",
-                        )}
-                        {...field}
-                        disabled={isPending}
-                      />
-                    </FormControl>
-                    <FormDescription className="text-xs">
-                      {t("settings:apiKey.createDialog.nameDescription")}
-                    </FormDescription>
-                    <FormMessage className="font-normal text-destructive-foreground text-xs" />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="expiresIn"
-                render={({ field }) => (
-                  <FormItem>
-                    <Label id={expiresLabelId} render={<span />}>
-                      {t("settings:apiKey.createDialog.expirationLabel")}
-                    </Label>
-                    <ApiKeyExpiryToggle
-                      labelledBy={expiresLabelId}
+      <p id="create-api-key-desc">
+        {t("settings:apiKey.createDialog.description")}
+      </p>
+      <Form {...form}>
+        <form
+          id="create-api-key-form"
+          onSubmit={form.handleSubmit(onSubmit)}
+        >
+          <DialogBody className="space-y-5">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>
+                    {t("settings:apiKey.createDialog.nameLabel")}
+                  </FormLabel>
+                  <FormControl>
+                    <InputGroup
+                      inputRef={field.ref}
                       value={field.value}
                       onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      placeholder={t(
+                        "settings:apiKey.createDialog.namePlaceholder",
+                      )}
                       disabled={isPending}
+                      fill
                     />
-                  </FormItem>
-                )}
-              />
-            </DialogPanel>
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outlined"
-                onClick={handleClose}
-                disabled={isPending}
-              >
-                {t("common:actions.cancel")}
-              </Button>
-              <Button type="submit" disabled={isPending}>
-                {isPending
-                  ? t("settings:apiKey.createDialog.creating")
-                  : t("settings:apiKey.createDialog.create")}
-              </Button>
-            </DialogFooter>
-          </form>
-        </Form>
-      </DialogPopup>
+                  </FormControl>
+                  <FormDescription className="text-xs">
+                    {t("settings:apiKey.createDialog.nameDescription")}
+                  </FormDescription>
+                  <FormMessage className="font-normal text-destructive-foreground text-xs" />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="expiresIn"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel id={expiresLabelId}>
+                    {t("settings:apiKey.createDialog.expirationLabel")}
+                  </FormLabel>
+                  <ApiKeyExpiryToggle
+                    labelledBy={expiresLabelId}
+                    value={field.value}
+                    onChange={field.onChange}
+                    disabled={isPending}
+                  />
+                </FormItem>
+              )}
+            />
+          </DialogBody>
+          <DialogFooter
+            actions={
+              <>
+                <Button
+                  type="button"
+                  variant="outlined"
+                  onClick={handleClose}
+                  disabled={isPending}
+                >
+                  {t("common:actions.cancel")}
+                </Button>
+                <Button
+                  type="submit"
+                  form="create-api-key-form"
+                  intent="primary"
+                  loading={isPending}
+                  disabled={isPending}
+                >
+                  {isPending
+                    ? t("settings:apiKey.createDialog.creating")
+                    : t("settings:apiKey.createDialog.create")}
+                </Button>
+              </>
+            }
+          />
+        </form>
+      </Form>
     </Dialog>
   );
 }
