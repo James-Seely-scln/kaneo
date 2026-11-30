@@ -128,8 +128,8 @@ function WorkspaceMembersDialog({ workspace, open, onOpenChange }: Props) {
                   className="ms-auto"
                   disabled={!members}
                   onClick={() => setIsAddOpen(true)}
+                  icon={<UserPlusIcon />}
                 >
-                  <UserPlusIcon aria-hidden="true" />
                   {t("settings:adminWorkspaces.members.add")}
                 </Button>
               ) : null}

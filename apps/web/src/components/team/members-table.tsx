@@ -1,10 +1,11 @@
 import { DEFAULT_ROLE_NAMES } from "@kaneo/permissions";
+import { Button, Menu, MenuItem, PopoverNext, Tag } from "@blueprintjs/core";
+import { ShieldIcon } from "@blueprintjs/icons/next";
 import {
   CopyIcon,
   EllipsisIcon,
   MailIcon,
   PencilIcon,
-  ShieldIcon,
   TrashIcon,
   MailXIcon,
   UserMinusIcon,
@@ -39,9 +40,6 @@ import {
   AlertDialogTitle,
 } from "../ui/alert-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { Tag } from "@blueprintjs/core";
-import { Button } from "@blueprintjs/core";
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import {
   Select,
   SelectContent,
@@ -301,8 +299,7 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                 </TableCell>
                 <TableCell className="py-3">
                   {member.role === "owner" ? (
-                    <Tag minimal className="gap-1">
-                      <ShieldIcon className="size-3" />
+                    <Tag minimal icon={<ShieldIcon />} className="gap-1">
                       {t("team:roles.owner", { defaultValue: "Owner" })}
                     </Tag>
                   ) : showRoleSelect ? (
@@ -385,26 +382,31 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
                 </TableCell>
                 <TableCell className="pe-6 py-3 text-right">
                   {!isSelf && canRemove ? (
-                    <Menu>
-                      <MenuTrigger
-                        render={
-                          <Button
-                            variant="minimal"
-                            size="small"
-                            className="h-8 w-8 text-muted-foreground"
-                            aria-label={t("team:membersTable.ariaRemoveMember")}
+                    <PopoverNext
+                      placement="bottom-end"
+                      content={
+                        <Menu>
+                          <MenuItem
+                            icon={<TrashIcon />}
+                            text={t("team:membersTable.removeMember")}
+                            onClick={() => setMemberToDelete(member)}
                           />
-                        }
-                      >
-                        <EllipsisIcon className="size-4" />
-                      </MenuTrigger>
-                      <MenuPopup align="end">
-                        <MenuItem onClick={() => setMemberToDelete(member)}>
-                          <TrashIcon className="size-4" />
-                          {t("team:membersTable.removeMember")}
-                        </MenuItem>
-                      </MenuPopup>
-                    </Menu>
+                        </Menu>
+                      }
+                      renderTarget={(props) => (
+                        <Button
+                          {...props}
+                          variant="minimal"
+                          size="small"
+                          className="h-8 w-8 text-muted-foreground"
+                          aria-label={t(
+                            "team:membersTable.ariaRemoveMember",
+                          )}
+                        >
+                          <EllipsisIcon className="size-4" />
+                        </Button>
+                      )}
+                    />
                   ) : null}
                 </TableCell>
               </TableRow>
@@ -460,36 +462,42 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
               </TableCell>
               <TableCell className="pe-6 py-3 text-right">
                 {canInvite ? (
-                  <Menu>
-                    <MenuTrigger
-                      render={
-                        <Button
-                          variant="minimal"
-                          size="small"
-                          className="h-8 w-8 text-muted-foreground"
-                          aria-label={t(
-                            "team:membersTable.ariaInvitationActions",
-                          )}
+                  <PopoverNext
+                    placement="bottom-end"
+                    content={
+                      <Menu>
+                        <MenuItem
+                          icon={<CopyIcon />}
+                          text={t("team:invitations.copyLink")}
+                          onClick={() =>
+                            copyInvitationLink(invitation.id)
+                          }
                         />
-                      }
-                    >
-                      <EllipsisIcon className="size-4" />
-                    </MenuTrigger>
-                    <MenuPopup align="end">
-                      <MenuItem
-                        onClick={() => copyInvitationLink(invitation.id)}
+                        <MenuItem
+                          icon={<TrashIcon />}
+                          text={t(
+                            "team:membersTable.cancelInvitation",
+                          )}
+                          onClick={() =>
+                            setInvitationToCancel(invitation)
+                          }
+                        />
+                      </Menu>
+                    }
+                    renderTarget={(props) => (
+                      <Button
+                        {...props}
+                        variant="minimal"
+                        size="small"
+                        className="h-8 w-8 text-muted-foreground"
+                        aria-label={t(
+                          "team:membersTable.ariaInvitationActions",
+                        )}
                       >
-                        <CopyIcon className="size-4" />
-                        {t("team:invitations.copyLink")}
-                      </MenuItem>
-                      <MenuItem
-                        onClick={() => setInvitationToCancel(invitation)}
-                      >
-                        <TrashIcon className="size-4" />
-                        {t("team:membersTable.cancelInvitation")}
-                      </MenuItem>
-                    </MenuPopup>
-                  </Menu>
+                        <EllipsisIcon className="size-4" />
+                      </Button>
+                    )}
+                  />
                 ) : null}
               </TableCell>
             </TableRow>
@@ -579,7 +587,11 @@ function MembersTable({ workspaceId, invitations, users }: Props) {
           <AlertDialogFooter>
             <AlertDialogClose
               render={
-                <Button variant="outlined" size="small" disabled={isCancelling} />
+                <Button
+                  variant="outlined"
+                  size="small"
+                  disabled={isCancelling}
+                />
               }
             >
               {t("common:actions.cancel")}

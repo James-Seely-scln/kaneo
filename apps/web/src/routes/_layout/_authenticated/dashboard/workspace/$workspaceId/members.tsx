@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { UserPlus } from "lucide-react";
+import { UserPlusIcon } from "@blueprintjs/icons/next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import WorkspaceLayout from "@/components/common/workspace-layout";
@@ -32,12 +32,12 @@ function RouteComponent() {
         headerActions={
           canInvite ? (
             <Button
-              variant="outline"
-              size="xs"
+              variant="outlined"
+              size="small"
               onClick={() => setIsInviteOpen(true)}
               className="gap-1"
+              icon={<UserPlusIcon />}
             >
-              <UserPlus className="w-3 h-3" />
               {t("team:members.inviteMember")}
             </Button>
           ) : null

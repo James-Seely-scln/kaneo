@@ -1,40 +1,37 @@
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/menu";
+import { Menu, MenuItem, PopoverNext } from "@blueprintjs/core";
 import type { FilterSubject } from "./filter-subject";
 
 export function FilterOperatorMenu({ subject }: { subject: FilterSubject }) {
+  const isPositive = !subject.negated;
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <button
-            type="button"
-            className="h-full shrink-0 px-2 text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:bg-accent data-popup-open:bg-accent"
+    <PopoverNext
+      placement="bottom-start"
+      content={
+        <Menu className="min-w-36">
+          <MenuItem
+            active={isPositive}
+            text={subject.operators.positive}
+            onClick={() => subject.onNegate(false)}
           />
-        }
-      >
-        {subject.negated
-          ? subject.operators.negative
-          : subject.operators.positive}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="min-w-36">
-        <DropdownMenuRadioGroup
-          value={subject.negated ? "negative" : "positive"}
-          onValueChange={(value) => subject.onNegate(value === "negative")}
+          <MenuItem
+            active={subject.negated}
+            text={subject.operators.negative}
+            onClick={() => subject.onNegate(true)}
+          />
+        </Menu>
+      }
+      renderTarget={(props) => (
+        <button
+          {...props}
+          type="button"
+          className="h-full shrink-0 px-2 text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:bg-accent data-popup-open:bg-accent"
         >
-          <DropdownMenuRadioItem value="positive" closeOnClick>
-            {subject.operators.positive}
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="negative" closeOnClick>
-            {subject.operators.negative}
-          </DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          {subject.negated
+            ? subject.operators.negative
+            : subject.operators.positive}
+        </button>
+      )}
+    />
   );
 }

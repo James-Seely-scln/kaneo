@@ -95,8 +95,8 @@ export function UserSessionsSection({ user, isSelf }: Props) {
         canRevokeAll ? (
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="outlined"
+            size="small"
             onClick={() => setConfirmAll(true)}
           >
             {t("settings:adminUsers.security.revokeAll")}

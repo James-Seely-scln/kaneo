@@ -1,13 +1,6 @@
-import { EllipsisIcon } from "lucide-react";
 import { type ElementType, Fragment } from "react";
-import { Button } from "@blueprintjs/core";
-import {
-  Menu,
-  MenuItem,
-  MenuPopup,
-  MenuSeparator,
-  MenuTrigger,
-} from "@/components/ui/menu";
+import { Menu, MenuDivider, MenuItem, Button, PopoverNext } from "@blueprintjs/core";
+import { DotsThreeIcon } from "@blueprintjs/icons/next";
 
 export type RowAction = {
   id: string;
@@ -25,20 +18,8 @@ type RowActionsMenuProps = {
 
 export function RowActionsMenu({ label, actions }: RowActionsMenuProps) {
   return (
-    <Menu>
-      <MenuTrigger
-        render={
-          <Button
-            type="button"
-            variant="minimal"
-            size="small"
-            aria-label={label}
-            icon={<EllipsisIcon aria-hidden="true" />}
-            className="text-muted-foreground"
-          />
-        }
-      />
-      <MenuPopup align="end">
+    <PopoverNext content={
+      <Menu>
         {actions.map((action, index) => {
           const Icon = action.icon;
           const startsDestructive =
@@ -46,20 +27,21 @@ export function RowActionsMenu({ label, actions }: RowActionsMenuProps) {
 
           return (
             <Fragment key={action.id}>
-              {startsDestructive ? <MenuSeparator /> : null}
+              {startsDestructive ? <MenuDivider /> : null}
               <MenuItem
-                closeOnClick
                 disabled={action.disabled}
-                variant={action.destructive ? "destructive" : undefined}
+                intent={action.destructive ? "danger" : undefined}
+                text={action.label}
                 onClick={action.onSelect}
+                icon={<Icon aria-hidden="true" />}
               >
-                <Icon aria-hidden="true" />
-                {action.label}
               </MenuItem>
             </Fragment>
           );
         })}
-      </MenuPopup>
-    </Menu>
+      </Menu>
+    } placement="bottom">
+      <Button variant="minimal" icon={<DotsThreeIcon />} />
+    </PopoverNext>
   );
 }

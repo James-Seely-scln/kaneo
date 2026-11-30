@@ -184,11 +184,7 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           side={side}
-          style={
-            {
-              "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
-            } as React.CSSProperties
-          }
+          size={SIDEBAR_WIDTH_MOBILE}
         >
           <MobileSidebarHeader />
           <div className="flex h-full w-full flex-col">{children}</div>

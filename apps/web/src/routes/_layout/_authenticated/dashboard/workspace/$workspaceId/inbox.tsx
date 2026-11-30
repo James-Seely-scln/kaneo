@@ -60,7 +60,7 @@ function RouteComponent() {
                 <p role="alert" className="text-muted-foreground text-sm">
                   {t("notifications:inbox.loadError")}
                 </p>
-                <Button variant="outline" onClick={() => void refetch()}>
+                <Button variant="outlined" onClick={() => void refetch()}>
                   {t("common:error.tryAgain")}
                 </Button>
               </div>

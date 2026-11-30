@@ -20,6 +20,13 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import {
+  Button,
+  Menu,
+  MenuDivider,
+  MenuItem,
+  PopoverNext,
+} from "@blueprintjs/core";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import {
@@ -42,13 +49,6 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/menu";
 import {
   SidebarGroup,
   SidebarGroupAction,
@@ -79,7 +79,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "./ui/alert-dialog";
-import { Button } from "@blueprintjs/core";
 
 function SortableProjectItem({
   id,
@@ -297,91 +296,82 @@ export function NavProjects() {
                             />
                           </SidebarMenuButton>
 
-                          <DropdownMenu>
-                            <DropdownMenuTrigger
-                              render={
-                                <button
-                                  type="button"
-                                  // The row is the drag source; this press
-                                  // must not reach it.
-                                  onPointerDown={(event) =>
-                                    event.stopPropagation()
-                                  }
-                                  className="absolute top-1 right-1 flex size-6 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-hidden ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 peer-hover/menu-button:text-sidebar-accent-foreground after:-inset-2 after:absolute md:after:hidden [&>svg]:size-4 group-data-[collapsible=icon]:hidden group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-popup-open:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0"
+                          <PopoverNext
+                            placement={
+                              isMobile ? "bottom-end" : "right-start"
+                            }
+                            content={
+                              <Menu className="min-w-44">
+                                <MenuItem
+                                  icon={<Folder />}
+                                  text={t(
+                                    "navigation:projectList.viewProject",
+                                  )}
+                                  onClick={() => handleProjectClick(project)}
                                 />
-                              }
-                            >
-                              <MoreHorizontal />
-                              <span className="sr-only">
-                                {t("navigation:sidebar.more")}
-                              </span>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent
-                              className="min-w-44 rounded-lg"
-                              side={isMobile ? "bottom" : "right"}
-                              align={isMobile ? "end" : "start"}
-                            >
-                              <DropdownMenuItem
-                                className="h-7 items-start cursor-pointer text-sm"
-                                onClick={() => handleProjectClick(project)}
-                              >
-                                <Folder className="text-muted-foreground" />
-                                <span>
-                                  {t("navigation:projectList.viewProject")}
-                                </span>
-                              </DropdownMenuItem>
-                              <DropdownMenuItem
-                                className="h-7 items-start cursor-pointer text-sm"
-                                onClick={() => {
-                                  navigator.clipboard.writeText(
-                                    `${window.location.origin}/dashboard/workspace/${workspace?.id}/project/${project.id}`,
-                                  );
-                                  toast.success(
-                                    t("navigation:projectList.linkCopied"),
-                                    { icon: LinkIcon },
-                                  );
-                                }}
-                              >
-                                <Forward className="text-muted-foreground" />
-                                <span>
-                                  {t("navigation:projectList.shareProject")}
-                                </span>
-                              </DropdownMenuItem>
-                              <DropdownMenuItem
-                                className="h-7 items-start cursor-pointer text-sm"
-                                onClick={() => {
-                                  navigate({
-                                    to: "/dashboard/settings/projects/$projectId/general",
-                                    params: { projectId: project.id },
-                                  });
-                                }}
-                              >
-                                <Settings className="text-muted-foreground" />
-                                <span>
-                                  {t("navigation:projectList.projectSettings")}
-                                </span>
-                              </DropdownMenuItem>
-                              {canDeleteProject && (
-                                <>
-                                  <DropdownMenuSeparator />
-                                  <DropdownMenuItem
-                                    className="h-7 items-start text-destructive cursor-pointer text-sm"
-                                    onClick={() => {
-                                      setProjectToDeleteID(project.id);
-                                      setIsDeleteProjectModalOpen(true);
-                                    }}
-                                  >
-                                    <Trash2 className="text-destructive" />
-                                    <span>
-                                      {t(
+                                <MenuItem
+                                  icon={<Forward />}
+                                  text={t(
+                                    "navigation:projectList.shareProject",
+                                  )}
+                                  onClick={() => {
+                                    navigator.clipboard.writeText(
+                                      `${window.location.origin}/dashboard/workspace/${workspace?.id}/project/${project.id}`,
+                                    );
+                                    toast.success(
+                                      t("navigation:projectList.linkCopied"),
+                                      { icon: LinkIcon },
+                                    );
+                                  }}
+                                />
+                                <MenuItem
+                                  icon={<Settings />}
+                                  text={t(
+                                    "navigation:projectList.projectSettings",
+                                  )}
+                                  onClick={() => {
+                                    navigate({
+                                      to: "/dashboard/settings/projects/$projectId/general",
+                                      params: { projectId: project.id },
+                                    });
+                                  }}
+                                />
+                                {canDeleteProject && (
+                                  <>
+                                    <MenuDivider />
+                                    <MenuItem
+                                      icon={<Trash2 />}
+                                      intent="danger"
+                                      text={t(
                                         "navigation:projectList.deleteProject",
                                       )}
-                                    </span>
-                                  </DropdownMenuItem>
-                                </>
-                              )}
-                            </DropdownMenuContent>
-                          </DropdownMenu>
+                                      onClick={() => {
+                                        setProjectToDeleteID(project.id);
+                                        setIsDeleteProjectModalOpen(true);
+                                      }}
+                                    />
+                                  </>
+                                )}
+                              </Menu>
+                            }
+                            renderTarget={(props) => (
+                              <button
+                                {...props}
+                                type="button"
+                                // The row is the drag source; this press
+                                // must not reach it.
+                                onPointerDown={(event) =>
+                                  event.stopPropagation()
+                                }
+                                className="absolute top-1 right-1 flex size-6 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-hidden ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 peer-hover/menu-button:text-sidebar-accent-foreground after:-inset-2 after:absolute md:after:hidden [&>svg]:size-4 group-data-[collapsible=icon]:hidden group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-popup-open:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0"
+                              >
+                                <MoreHorizontal />
+                                <span className="sr-only">
+                                  {t("navigation:sidebar.more")}
+                                </span>
+                              </button>
+                            )}
+                          />
                         </SortableProjectItem>
                       );
                     })}
@@ -424,7 +414,9 @@ export function NavProjects() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogClose render={<Button variant="outlined" size="small" />}>
+            <AlertDialogClose
+              render={<Button variant="outlined" size="small" />}
+            >
               {t("common:actions.cancel")}
             </AlertDialogClose>
             <AlertDialogClose

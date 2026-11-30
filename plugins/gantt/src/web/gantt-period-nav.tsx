@@ -1,4 +1,3 @@
-import { Button } from "@kaneo/plugin-sdk/ui";
 import { useT } from "@kaneo/plugin-sdk/web";
 import { addDays, format } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -13,14 +12,17 @@ type GanttPeriodNavProps = {
   onShowDate: (date: Date) => void;
 };
 
+const navButtonClassName =
+  "gantt:inline-flex gantt:h-9 gantt:w-9 gantt:items-center gantt:justify-center gantt:rounded-md gantt:border gantt:border-border gantt:bg-background gantt:text-foreground gantt:transition-colors gantt:hover:bg-accent gantt:hover:text-accent-foreground gantt:disabled:pointer-events-none gantt:disabled:opacity-50 gantt:sm:h-8 gantt:sm:w-8";
+
 export function GanttPeriodNav({ timeline, onShowDate }: GanttPeriodNavProps) {
   const t = useT();
 
   return (
     <>
-      <Button
-        variant="outline"
-        size="icon-sm"
+      <button
+        type="button"
+        className={navButtonClassName}
         aria-label={t("previousPeriod")}
         disabled={!timeline.hasPrevious}
         onClick={() =>
@@ -28,7 +30,7 @@ export function GanttPeriodNav({ timeline, onShowDate }: GanttPeriodNavProps) {
         }
       >
         <ChevronLeft className="gantt:size-4" />
-      </Button>
+      </button>
       <input
         type="date"
         aria-label={t("periodStart")}
@@ -44,9 +46,9 @@ export function GanttPeriodNav({ timeline, onShowDate }: GanttPeriodNavProps) {
       <span className="gantt:hidden gantt:text-xs gantt:text-muted-foreground gantt:sm:inline">
         – {format(timeline.rangeEnd, "MMM d, yyyy")}
       </span>
-      <Button
-        variant="outline"
-        size="icon-sm"
+      <button
+        type="button"
+        className={navButtonClassName}
         aria-label={t("nextPeriod")}
         disabled={!timeline.hasNext}
         onClick={() =>
@@ -54,7 +56,7 @@ export function GanttPeriodNav({ timeline, onShowDate }: GanttPeriodNavProps) {
         }
       >
         <ChevronRight className="gantt:size-4" />
-      </Button>
+      </button>
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { CheckCheck, Inbox, Trash2 } from "lucide-react";
+import { ChecksIcon, TrashIcon, InboxIcon } from "@blueprintjs/icons/next";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -116,8 +116,8 @@ export function InboxList({
             disabled={unreadCount === 0}
             onClick={() => markAllAsRead()}
             className="text-muted-foreground"
+            icon={<ChecksIcon />}
           >
-            <CheckCheck />
             {t("common:actions.markAllRead")}
           </Button>
           <Button
@@ -127,8 +127,8 @@ export function InboxList({
             onClick={() => setShowClearDialog(true)}
             className="text-muted-foreground"
             title={t("notifications:clearAll")}
+            icon={<TrashIcon />}
           >
-            <Trash2 />
             <span className="sr-only">{t("notifications:clearAll")}</span>
           </Button>
         </div>
@@ -137,7 +137,7 @@ export function InboxList({
       <div className="min-h-0 flex-1 overflow-y-auto pb-3">
         {groups.length === 0 ? (
           <div className="flex flex-col items-center gap-1 px-6 py-16 text-center">
-            <Inbox className="mb-1 size-5 text-muted-foreground/50" />
+            <InboxIcon className="mb-1 size-5 text-muted-foreground/50" />
             <p className="text-muted-foreground text-sm">
               {notifications.length === 0
                 ? t("notifications:emptyTitle")

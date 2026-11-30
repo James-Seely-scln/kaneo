@@ -1,15 +1,12 @@
-import { ChevronsUpDown } from "lucide-react";
+import { ChevronsOutIcon } from "@blueprintjs/icons/next";
 import { useTranslation } from "react-i18next";
-import { Button } from "@blueprintjs/core";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/menu";
+  Button,
+  Menu,
+  MenuDivider,
+  MenuItem,
+  PopoverNext,
+} from "@blueprintjs/core";
 import { useGetTasks } from "@/hooks/queries/task/use-get-tasks";
 
 type TaskCrumbSelectProps = {
@@ -36,53 +33,48 @@ export default function TaskCrumbSelect({
   ];
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant="minimal"
-            size="small"
-            className="h-7 max-w-56 justify-between gap-1.5 px-2 text-xs text-foreground"
+    <PopoverNext
+      placement="bottom-start"
+      content={
+        <Menu className="w-80">
+          <MenuDivider
+            title={t("navigation:search.groups.task")}
           />
-        }
-      >
-        <span className="truncate text-left">
-          {taskLabel || t("tasks:common.selectTask")}
-        </span>
-        <ChevronsUpDown className="size-3.5 text-muted-foreground" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-80" align="start">
-        <DropdownMenuGroup>
-          <DropdownMenuLabel className="text-[11px] uppercase tracking-wide">
-            {t("navigation:search.groups.task")}
-          </DropdownMenuLabel>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
+
           {tasks.length > 0 ? (
             tasks.map((task) => (
-              <DropdownMenuItem
+              <MenuItem
                 key={task.id}
                 disabled={task.id === taskId}
                 onClick={() => onSelectTask(task.id)}
-                className="h-8 gap-2 text-sm"
-              >
-                <span className="min-w-0 truncate text-foreground">
-                  {task.number != null ? `#${task.number} ` : ""}
-                  {task.title}
-                </span>
-              </DropdownMenuItem>
+                text={
+                  task.number != null
+                    ? `#${task.number} ${task.title}`
+                    : task.title
+                }
+              />
             ))
           ) : (
-            <DropdownMenuItem
+            <MenuItem
               disabled
-              className="h-8 text-sm text-muted-foreground"
-            >
-              {t("tasks:listView.noTasks")}
-            </DropdownMenuItem>
+              text={t("tasks:listView.noTasks")}
+            />
           )}
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </Menu>
+      }
+      renderTarget={(props) => (
+        <Button
+          {...props}
+          variant="minimal"
+          size="small"
+          endIcon={<ChevronsOutIcon />}
+          className="h-7 max-w-56 justify-between gap-1.5 px-2 text-xs text-foreground"
+        >
+          <span className="truncate text-left">
+            {taskLabel || t("tasks:common.selectTask")}
+          </span>
+        </Button>
+      )}
+    />
   );
 }

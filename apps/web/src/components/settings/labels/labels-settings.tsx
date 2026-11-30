@@ -1,4 +1,5 @@
-import { PlusIcon, TagIcon } from "lucide-react";
+import { TagIcon } from "lucide-react";
+import { PlusIcon } from "@blueprintjs/icons/next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DeleteLabelDialog } from "@/components/settings/labels/delete-label-dialog";
@@ -47,11 +48,12 @@ export function LabelsSettings() {
   const newLabelButton = canCreate ? (
     <Button
       type="button"
-      variant="outline"
-      size="sm"
+      variant="outlined"
+      size="small"
       onClick={() => openLabelDialog(null)}
+      icon={<PlusIcon />}
     >
-      <PlusIcon aria-hidden="true" />
+      {/* <PlusIcon aria-hidden="true" /> */}
       {t("settings:workspaceLabels.newLabel")}
     </Button>
   ) : null;

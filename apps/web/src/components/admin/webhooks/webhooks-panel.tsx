@@ -1,4 +1,4 @@
-import { PlusIcon } from "lucide-react";
+import { PlusIcon } from "@blueprintjs/icons/next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DirectoryErrorRow } from "@/components/admin/directory/directory-error-row";
@@ -66,8 +66,8 @@ export default function WebhooksPanel() {
           size="small"
           disabled={!data?.signingConfigured}
           onClick={() => setEditing(null)}
+          icon={<PlusIcon />}
         >
-          <PlusIcon aria-hidden="true" />
           {t("settings:adminWebhooks.add")}
         </Button>
       }

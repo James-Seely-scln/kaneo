@@ -320,8 +320,8 @@ function KanbanBoard({
 
   const activeTask = activeId
     ? queuedProject.columns
-        .flatMap((col) => col.tasks)
-        .find((task) => task.id === activeId)
+      .flatMap((col) => col.tasks)
+      .find((task) => task.id === activeId)
     : null;
 
   return (
@@ -339,9 +339,7 @@ function KanbanBoard({
       onDragCancel={resetDrag}
     >
       <div
-        className={cn("flex h-full w-full flex-col", {
-          "bg-linear-to-b from-muted/20 to-background": !background,
-        })}
+        className={cn("flex h-full w-full flex-col")}
       >
         <div
           className={cn(
@@ -361,19 +359,19 @@ function KanbanBoard({
                   column={column}
                   activeTaskId={
                     activeId !== null &&
-                    column.tasks.some((task) => task.id === activeId)
+                      column.tasks.some((task) => task.id === activeId)
                       ? activeId.toString()
                       : null
                   }
                   sortHint={
                     column.id === sortHintColumnId
                       ? t("tasks:kanban.automaticallySortedHint", {
-                          sort: t(
-                            sortedByNumber
-                              ? "tasks:sort.fields.number"
-                              : "tasks:sort.fields.priority",
-                          ),
-                        })
+                        sort: t(
+                          sortedByNumber
+                            ? "tasks:sort.fields.number"
+                            : "tasks:sort.fields.priority",
+                        ),
+                      })
                       : undefined
                   }
                   disableDragDrop={disableDragDrop}

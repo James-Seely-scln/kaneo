@@ -36,17 +36,15 @@ import { KaneoMention } from "@kaneo/editor";
 import type { MentionMember } from "@/components/task/extensions/mention-list";
 import { MentionSuggestion } from "@/components/task/extensions/mention-suggestion";
 import { SHIKI_CODEBLOCK_REFRESH_META } from "@/components/task/extensions/shiki-code-block";
-import { Button } from "@blueprintjs/core";
-import { Dialog, DialogPopup } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/menu";
+  Button,
+  Dialog,
+  InputGroup,
+  Menu,
+  MenuDivider,
+  MenuItem,
+  PopoverNext,
+} from "@blueprintjs/core";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import { useGetActiveWorkspaceUsers } from "@/hooks/queries/workspace-users/use-get-active-workspace-users";
 import useGetProjectMembers from "@/hooks/queries/workspace-users/use-get-project-members";
@@ -1425,41 +1423,49 @@ export default function CommentEditor({
             </span>
           </button>
           {!readOnly && (
-            <DropdownMenu
-              open={isCodeLanguageMenuOpen}
-              onOpenChange={setIsCodeLanguageMenuOpen}
-            >
-              <DropdownMenuTrigger asChild>
+            <PopoverNext
+              isOpen={isCodeLanguageMenuOpen}
+              onInteraction={(nextOpen) =>
+                setIsCodeLanguageMenuOpen(nextOpen)
+              }
+              placement="bottom-end"
+              content={
+                <Menu className="max-h-72 w-48 overflow-y-auto">
+                  <MenuItem
+                    text={t("activity:comment.editor.autoDetect")}
+                    icon={
+                      hoveredCodeBlock.language === "auto"
+                        ? "tick"
+                        : undefined
+                    }
+                    onClick={() => setCodeLanguage("auto")}
+                  />
+                  <MenuDivider />
+                  {codeLanguages.map(({ value, label }) => (
+                    <MenuItem
+                      key={value}
+                      text={label}
+                      icon={
+                        hoveredCodeBlock.language === value
+                          ? "tick"
+                          : undefined
+                      }
+                      onClick={() => setCodeLanguage(value)}
+                    />
+                  ))}
+                </Menu>
+              }
+              renderTarget={(props) => (
                 <button
+                  {...props}
                   type="button"
                   className="kaneo-codeblock-language-trigger"
                 >
                   <span className="truncate">{activeCodeLanguageLabel}</span>
                   <ChevronDown className="size-3.5 opacity-70" />
                 </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                side="bottom"
-                sideOffset={6}
-                className="max-h-72 w-48 overflow-y-auto"
-              >
-                <DropdownMenuRadioGroup
-                  value={hoveredCodeBlock.language}
-                  onValueChange={setCodeLanguage}
-                >
-                  <DropdownMenuRadioItem value="auto">
-                    {t("activity:comment.editor.autoDetect")}
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuSeparator />
-                  {codeLanguages.map(({ value, label }) => (
-                    <DropdownMenuRadioItem key={value} value={value}>
-                      {label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
+              )}
+            />
           )}
         </div>
       )}
@@ -1743,8 +1749,8 @@ export default function CommentEditor({
                 submitEmbedComposer("embed");
               }}
             >
-              <Input
-                size="sm"
+              <InputGroup
+                size="small"
                 value={embedComposer.url}
                 onChange={(event) => {
                   setEmbedComposer((current) =>
@@ -1754,6 +1760,7 @@ export default function CommentEditor({
                 }}
                 placeholder={t("activity:comment.editor.pasteUrl")}
                 autoFocus
+                fill
               />
               <div className="kaneo-embed-composer-actions">
                 <Button
@@ -1813,26 +1820,27 @@ export default function CommentEditor({
         </div>
       )}
       <Dialog
-        open={Boolean(previewImage)}
-        onOpenChange={(open) => {
-          if (!open) setPreviewImage(null);
+        isOpen={Boolean(previewImage)}
+        onClose={() => setPreviewImage(null)}
+        isCloseButtonShown={false}
+        aria-label={previewImage?.alt}
+        style={{
+          width: "auto",
+          maxWidth: "none",
+          padding: 0,
+          background: "transparent",
+          boxShadow: "none",
         }}
       >
-        <DialogPopup
-          className="w-auto max-w-6xl border-0 bg-transparent p-0 shadow-none before:hidden"
-          showCloseButton={false}
-          bottomStickOnMobile={false}
-        >
-          {previewImage && (
-            <div className="flex max-h-[90vh] items-center justify-center">
-              <img
-                src={previewImage.src}
-                alt={previewImage.alt}
-                className="max-h-[85vh] max-w-[92vw] rounded-xl border border-white/12 bg-black/30 object-contain shadow-2xl"
-              />
-            </div>
-          )}
-        </DialogPopup>
+        {previewImage && (
+          <div className="flex max-h-[90vh] items-center justify-center">
+            <img
+              src={previewImage.src}
+              alt={previewImage.alt}
+              className="max-h-[85vh] max-w-[92vw] rounded-xl border border-white/12 bg-black/30 object-contain shadow-2xl"
+            />
+          </div>
+        )}
       </Dialog>
     </section>
   );

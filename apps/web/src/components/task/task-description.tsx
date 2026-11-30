@@ -47,17 +47,15 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { AuthContext } from "@/components/providers/auth-provider";
-import { Button } from "@blueprintjs/core";
-import { Dialog, DialogPopup } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/menu";
+  Button,
+  Dialog,
+  InputGroup,
+  Menu,
+  MenuDivider,
+  MenuItem,
+  PopoverNext,
+} from "@blueprintjs/core";
 import { useUpdateTaskDescription } from "@/hooks/mutations/task/use-update-task-description";
 import useGetTask from "@/hooks/queries/task/use-get-task";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
@@ -1252,8 +1250,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               : t("tasks:detail.editor.saving")}
           {saveState === "failed" && (
             <Button
-              size="xs"
-              variant="ghost"
+              size="small"
+              variant="minimal"
               onClick={() => descriptionSaveQueue.retry(taskId, ownerId)}
             >
               {t("tasks:detail.editor.retrySave")}
@@ -1319,41 +1317,49 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
             </span>
           </button>
           {canEdit && (
-            <DropdownMenu
-              open={isCodeLanguageMenuOpen}
-              onOpenChange={setIsCodeLanguageMenuOpen}
-            >
-              <DropdownMenuTrigger asChild>
+            <PopoverNext
+              isOpen={isCodeLanguageMenuOpen}
+              onInteraction={(nextOpen) =>
+                setIsCodeLanguageMenuOpen(nextOpen)
+              }
+              placement="bottom-end"
+              content={
+                <Menu className="max-h-72 w-48 overflow-y-auto">
+                  <MenuItem
+                    text={t("tasks:detail.editor.autoDetect")}
+                    labelElement={
+                      hoveredCodeBlock.language === "auto" ? (
+                        <Check className="size-3.5" />
+                      ) : undefined
+                    }
+                    onClick={() => setCodeLanguage("auto")}
+                  />
+                  <MenuDivider />
+                  {codeLanguages.map(({ value, label }) => (
+                    <MenuItem
+                      key={value}
+                      text={label}
+                      labelElement={
+                        hoveredCodeBlock.language === value ? (
+                          <Check className="size-3.5" />
+                        ) : undefined
+                      }
+                      onClick={() => setCodeLanguage(value)}
+                    />
+                  ))}
+                </Menu>
+              }
+              renderTarget={(props) => (
                 <button
+                  {...props}
                   type="button"
                   className="kaneo-codeblock-language-trigger"
                 >
                   <span className="truncate">{activeCodeLanguageLabel}</span>
                   <ChevronDown className="size-3.5 opacity-70" />
                 </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                side="bottom"
-                sideOffset={6}
-                className="max-h-72 w-48 overflow-y-auto"
-              >
-                <DropdownMenuRadioGroup
-                  value={hoveredCodeBlock.language}
-                  onValueChange={setCodeLanguage}
-                >
-                  <DropdownMenuRadioItem value="auto">
-                    {t("tasks:detail.editor.autoDetect")}
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuSeparator />
-                  {codeLanguages.map(({ value, label }) => (
-                    <DropdownMenuRadioItem key={value} value={value}>
-                      {label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
+              )}
+            />
           )}
         </div>
       )}
@@ -1381,8 +1387,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
             <>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("heading", { level: 2 }) &&
@@ -1396,8 +1402,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("bulletList") &&
@@ -1409,8 +1415,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("taskList") &&
@@ -1422,8 +1428,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("orderedList") &&
@@ -1435,8 +1441,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("blockquote") &&
@@ -1448,8 +1454,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("codeBlock") &&
@@ -1461,8 +1467,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className="kaneo-tiptap-bubble-btn"
                 onClick={() =>
                   editor.chain().focus().insertTable({ cols: 3, rows: 3 }).run()
@@ -1473,8 +1479,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               <span className="kaneo-tiptap-bubble-separator" />
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("bold") && "bg-accent text-accent-foreground",
@@ -1485,8 +1491,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("italic") &&
@@ -1498,8 +1504,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("underline") &&
@@ -1511,8 +1517,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("strike") &&
@@ -1524,8 +1530,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("code") && "bg-accent text-accent-foreground",
@@ -1536,8 +1542,8 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
-                size="xs"
+                variant="minimal"
+                size="small"
                 className={cn(
                   "kaneo-tiptap-bubble-btn",
                   editor.isActive("link") && "bg-accent text-accent-foreground",
@@ -1699,8 +1705,7 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
                 submitEmbedComposer("embed");
               }}
             >
-              <Input
-                size="sm"
+              <InputGroup
                 value={embedComposer.url}
                 onChange={(event) => {
                   setEmbedComposer((current) =>
@@ -1710,23 +1715,24 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
                 }}
                 placeholder={t("tasks:detail.editor.embed.inputPlaceholder")}
                 autoFocus
+                size="small"
               />
               <div className="kaneo-embed-composer-actions">
                 <Button
                   type="button"
-                  size="xs"
-                  variant="ghost"
+                  size="small"
+                  variant="minimal"
                   onClick={() => submitEmbedComposer("link")}
                 >
                   {t("tasks:detail.editor.embed.asLink")}
                 </Button>
-                <Button type="submit" size="xs">
+                <Button type="submit" size="small">
                   {t("tasks:detail.editor.embed.submit")}
                 </Button>
                 <Button
                   type="button"
-                  size="xs"
-                  variant="ghost"
+                  size="small"
+                  variant="minimal"
                   onClick={() => {
                     setEmbedComposer(null);
                     setEmbedComposerError("");
@@ -1770,26 +1776,20 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
         </div>
       )}
       <Dialog
-        open={Boolean(previewImage)}
-        onOpenChange={(open) => {
-          if (!open) setPreviewImage(null);
-        }}
+        isOpen={Boolean(previewImage)}
+        onClose={() => setPreviewImage(null)}
+        isCloseButtonShown={false}
+        className="!w-auto !max-w-6xl !border-0 !bg-transparent !shadow-none [&_.bp6-dialog-body]:!p-0 [&_.bp6-dialog-body]:!bg-transparent"
       >
-        <DialogPopup
-          className="w-auto max-w-6xl border-0 bg-transparent p-0 shadow-none before:hidden"
-          showCloseButton={false}
-          bottomStickOnMobile={false}
-        >
-          {previewImage && (
-            <div className="flex max-h-[90vh] items-center justify-center">
-              <img
-                src={previewImage.src}
-                alt={previewImage.alt}
-                className="max-h-[85vh] max-w-[92vw] rounded-xl border border-white/12 bg-black/30 object-contain shadow-2xl"
-              />
-            </div>
-          )}
-        </DialogPopup>
+        {previewImage && (
+          <div className="flex max-h-[90vh] items-center justify-center">
+            <img
+              src={previewImage.src}
+              alt={previewImage.alt}
+              className="max-h-[85vh] max-w-[92vw] rounded-xl border border-white/12 bg-black/30 object-contain shadow-2xl"
+            />
+          </div>
+        )}
       </Dialog>
     </section>
   );

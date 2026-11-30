@@ -1,18 +1,14 @@
 import { useNavigate } from "@tanstack/react-router";
+import {
+  Menu,
+  MenuDivider,
+  MenuItem,
+  PopoverNext,
+} from "@blueprintjs/core";
 import { ChevronDown } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import Search from "@/components/search";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuTrigger,
-} from "@/components/ui/menu";
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -107,86 +103,83 @@ export function WorkspaceSwitcher() {
       <div className="flex items-center justify-between w-full gap-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-              <DropdownMenuTrigger
-                render={
-                  <SidebarMenuButton
-                    className="group h-8 w-full rounded-md px-2 text-sidebar-foreground data-[active=true]:bg-sidebar-accent/50"
-                    size="default"
+            <PopoverNext
+              isOpen={isOpen}
+              onInteraction={(nextOpen) => setIsOpen(nextOpen)}
+              placement="bottom-start"
+              matchTargetWidth
+              content={
+                <Menu className="text-sidebar-foreground">
+                  <MenuDivider
+                    title={t("navigation:workspaceSwitcher.workspaces")}
                   />
-                }
-              >
-                <div className="flex items-center min-w-0 w-full">
-                  <span
-                    className={`truncate text-sm font-medium text-foreground ${isSwitching ? "opacity-50" : ""}`}
-                  >
-                    {workspace.name}
-                  </span>
-                </div>
-                {isSwitching ? (
-                  <Spinner className="ml-1 size-3.5 text-foreground/70" />
-                ) : (
-                  <ChevronDown
-                    className="ml-1 size-3.5 text-foreground/70 opacity-90 group-hover:opacity-100 data-[state=open]:opacity-100 data-[state=open]:rotate-180 transition-[rotate,opacity] duration-200 ease-out"
-                    data-state={isOpen ? "open" : "closed"}
-                  />
-                )}
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                className="min-w-(--anchor-width) text-sidebar-foreground"
-                align="start"
-                side="bottom"
-                sideOffset={4}
-              >
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel>
-                    {t("navigation:workspaceSwitcher.workspaces")}
-                  </DropdownMenuLabel>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
 
-                {workspaces?.map((ws: Workspace, index: number) => (
-                  <DropdownMenuItem
-                    key={ws.id}
-                    onClick={() => {
-                      if (!isSwitching && ws.id !== workspace.id) {
-                        handleWorkspaceChange(ws);
-                        setIsOpen(false);
-                      }
-                    }}
-                    disabled={isSwitching || ws.id === workspace.id}
-                    className="h-7 text-sm data-highlighted:bg-sidebar-accent data-highlighted:text-sidebar-accent-foreground"
-                  >
-                    <span className="flex-1 text-left">
-                      {isSwitching && ws.id === workspace?.id
-                        ? t("navigation:workspaceSwitcher.switching")
-                        : ws.name}
-                    </span>
-                    <DropdownMenuShortcut className="gap-0.5">
-                      <Kbd tone="muted">{getModifierKeyText()}</Kbd>
-                      <Kbd tone="muted">{index > 8 ? "0" : index + 1}</Kbd>
-                    </DropdownMenuShortcut>
-                  </DropdownMenuItem>
-                ))}
-
-                {canCreateWorkspace && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
+                  {workspaces?.map((ws: Workspace, index: number) => (
+                    <MenuItem
+                      key={ws.id}
                       onClick={() => {
-                        setIsCreateWorkspaceModalOpen(true);
-                        setIsOpen(false);
+                        if (!isSwitching && ws.id !== workspace.id) {
+                          handleWorkspaceChange(ws);
+                          setIsOpen(false);
+                        }
                       }}
-                      className="h-7 text-sm data-highlighted:bg-sidebar-accent data-highlighted:text-sidebar-accent-foreground"
+                      disabled={isSwitching || ws.id === workspace.id}
+                      text={
+                        isSwitching && ws.id === workspace?.id
+                          ? t("navigation:workspaceSwitcher.switching")
+                          : ws.name
+                      }
+                      labelElement={
+                        <span className="flex items-center gap-0.5">
+                          <Kbd tone="muted">{getModifierKeyText()}</Kbd>
+                          <Kbd tone="muted">
+                            {index > 8 ? "0" : index + 1}
+                          </Kbd>
+                        </span>
+                      }
+                    />
+                  ))}
+
+                  {canCreateWorkspace && (
+                    <>
+                      <MenuDivider />
+                      <MenuItem
+                        onClick={() => {
+                          setIsCreateWorkspaceModalOpen(true);
+                          setIsOpen(false);
+                        }}
+                        text={t(
+                          "navigation:workspaceSwitcher.addWorkspace",
+                        )}
+                      />
+                    </>
+                  )}
+                </Menu>
+              }
+              renderTarget={(props) => (
+                <SidebarMenuButton
+                  {...props}
+                  className="group h-8 w-full rounded-md px-2 text-sidebar-foreground data-[active=true]:bg-sidebar-accent/50"
+                  size="default"
+                >
+                  <div className="flex items-center min-w-0 w-full">
+                    <span
+                      className={`truncate text-sm font-medium text-foreground ${isSwitching ? "opacity-50" : ""}`}
                     >
-                      <span>
-                        {t("navigation:workspaceSwitcher.addWorkspace")}
-                      </span>
-                    </DropdownMenuItem>
-                  </>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
+                      {workspace.name}
+                    </span>
+                  </div>
+                  {isSwitching ? (
+                    <Spinner className="ml-1 size-3.5 text-foreground/70" />
+                  ) : (
+                    <ChevronDown
+                      className="ml-1 size-3.5 text-foreground/70 opacity-90 group-hover:opacity-100 data-[state=open]:opacity-100 data-[state=open]:rotate-180 transition-[rotate,opacity] duration-200 ease-out"
+                      data-state={isOpen ? "open" : "closed"}
+                    />
+                  )}
+                </SidebarMenuButton>
+              )}
+            />
           </SidebarMenuItem>
         </SidebarMenu>
 

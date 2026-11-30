@@ -1,4 +1,5 @@
-import { UserPlusIcon, UsersRoundIcon } from "lucide-react";
+import { UsersRoundIcon } from "lucide-react";
+import { UserPlusIcon } from "@blueprintjs/icons/next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DirectoryErrorRow } from "@/components/admin/directory/directory-error-row";
@@ -97,8 +98,12 @@ function UserManagementPanel({ initialRole }: UserManagementPanelProps) {
       description={t("settings:adminUsers.subtitle")}
       actions={
         permissions.includes("users:create") ? (
-          <Button type="button" size="small" onClick={() => setIsCreating(true)}>
-            <UserPlusIcon aria-hidden="true" />
+          <Button
+            type="button"
+            size="small"
+            onClick={() => setIsCreating(true)}
+            icon={<UserPlusIcon />}
+          >
             {t("settings:adminUsers.create.open")}
           </Button>
         ) : null

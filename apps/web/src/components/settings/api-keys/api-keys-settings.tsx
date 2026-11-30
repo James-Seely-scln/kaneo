@@ -1,4 +1,5 @@
-import { KeyRoundIcon, LockIcon, PlusIcon } from "lucide-react";
+import { KeyRoundIcon, LockIcon } from "lucide-react";
+import { PlusIcon } from "@blueprintjs/icons/next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiKeyCreatedDialog } from "@/components/settings/api-keys/api-key-created-dialog";
@@ -35,8 +36,8 @@ export function ApiKeysSettings() {
       variant="outlined"
       size="small"
       onClick={() => setCreateOpen(true)}
+      icon={<PlusIcon />}
     >
-      <PlusIcon aria-hidden="true" />
       {t("settings:developerPage.newKey")}
     </Button>
   );

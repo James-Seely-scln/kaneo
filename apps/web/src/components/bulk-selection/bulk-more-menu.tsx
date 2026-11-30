@@ -1,12 +1,11 @@
-import { Archive, MoreHorizontal, Search, Trash2 } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import {
   Menu,
+  MenuDivider,
   MenuItem,
-  MenuPopup,
-  MenuSeparator,
-  MenuTrigger,
-} from "@/components/ui/menu";
+  PopoverNext,
+} from "@blueprintjs/core";
+import { Archive, MoreHorizontal, Search, Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { barButtonClass } from "./bar-button-class";
 
 type BulkMoreMenuProps = {
@@ -23,42 +22,48 @@ export function BulkMoreMenu({
   const { t } = useTranslation();
 
   return (
-    <Menu>
-      <MenuTrigger
-        render={
-          <button
-            type="button"
-            aria-label={t("tasks:bulk.moreActions")}
-            className={`${barButtonClass} w-7 justify-center px-0`}
+    <PopoverNext
+      placement="top-end"
+      content={
+        <Menu className="min-w-52">
+          <MenuItem
+            icon={<Search />}
+            text={t("tasks:bulk.searchActions")}
+            onClick={onSearch}
           />
-        }
-      >
-        <MoreHorizontal />
-      </MenuTrigger>
-      <MenuPopup side="top" align="end" sideOffset={8} className="min-w-52">
-        <MenuItem onClick={onSearch}>
-          <Search />
-          {t("tasks:bulk.searchActions")}
-        </MenuItem>
-        {onArchive && (
-          <>
-            <MenuSeparator />
-            <MenuItem onClick={onArchive}>
-              <Archive />
-              {t("tasks:bulk.archive")}
-            </MenuItem>
-          </>
-        )}
-        {onDelete && (
-          <>
-            <MenuSeparator />
-            <MenuItem variant="destructive" onClick={onDelete}>
-              <Trash2 />
-              {t("tasks:bulk.delete")}
-            </MenuItem>
-          </>
-        )}
-      </MenuPopup>
-    </Menu>
+          {onArchive && (
+            <>
+              <MenuDivider />
+              <MenuItem
+                icon={<Archive />}
+                text={t("tasks:bulk.archive")}
+                onClick={onArchive}
+              />
+            </>
+          )}
+          {onDelete && (
+            <>
+              <MenuDivider />
+              <MenuItem
+                icon={<Trash2 />}
+                intent="danger"
+                text={t("tasks:bulk.delete")}
+                onClick={onDelete}
+              />
+            </>
+          )}
+        </Menu>
+      }
+      renderTarget={(props) => (
+        <button
+          {...props}
+          type="button"
+          aria-label={t("tasks:bulk.moreActions")}
+          className={`${barButtonClass} w-7 justify-center px-0`}
+        >
+          <MoreHorizontal />
+        </button>
+      )}
+    />
   );
 }

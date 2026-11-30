@@ -1,52 +1,50 @@
 "use client";
 
-import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
+import {
+  Button,
+  Drawer,
+  type DrawerSize,
+} from "@blueprintjs/core";
 import { XIcon } from "lucide-react";
-import { Button } from "@blueprintjs/core";
+import { createContext, useContext, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { i18n } from "@/lib/i18n";
 
-const Sheet = SheetPrimitive.Root;
+type SheetContextValue = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
 
-const SheetPortal = SheetPrimitive.Portal;
+const SheetContext = createContext<SheetContextValue | null>(null);
 
-function SheetBackdrop({ className, ...props }: SheetPrimitive.Backdrop.Props) {
-  return (
-    <SheetPrimitive.Backdrop
-      className={cn(
-        "fixed inset-0 z-50 bg-black/32 backdrop-blur-sm transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0",
-        className,
-      )}
-      data-slot="sheet-backdrop"
-      {...props}
-    />
-  );
+function useSheetContext() {
+  const ctx = useContext(SheetContext);
+  if (!ctx) throw new Error("Sheet components must be used within <Sheet>");
+  return ctx;
 }
 
-function SheetViewport({
-  className,
-  side,
-  variant = "default",
-  ...props
-}: SheetPrimitive.Viewport.Props & {
-  side?: "right" | "left" | "top" | "bottom";
-  variant?: "default" | "inset";
+function Sheet({
+  open,
+  onOpenChange,
+  children,
+}: {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  children: ReactNode;
 }) {
   return (
-    <SheetPrimitive.Viewport
-      className={cn(
-        "fixed inset-0 z-50 grid",
-        side === "bottom" && "grid grid-rows-[1fr_auto] pt-12",
-        side === "top" && "grid grid-rows-[auto_1fr] pb-12",
-        side === "left" && "flex justify-start",
-        side === "right" && "flex justify-end",
-        variant === "inset" && "sm:p-4",
-      )}
-      data-slot="sheet-viewport"
-      {...props}
-    />
+    <SheetContext.Provider
+      value={{
+        open: open ?? false,
+        onOpenChange: onOpenChange ?? (() => { }),
+      }}
+    >
+      {children}
+    </SheetContext.Provider>
   );
 }
+
+type Side = "right" | "left" | "top" | "bottom";
 
 function SheetPopup({
   className,
@@ -54,66 +52,58 @@ function SheetPopup({
   showCloseButton = true,
   side = "right",
   variant = "default",
-  ...props
-}: SheetPrimitive.Popup.Props & {
+  size = 900,
+}: {
+  className?: string;
+  children?: ReactNode;
   showCloseButton?: boolean;
-  side?: "right" | "left" | "top" | "bottom";
+  side?: Side;
   variant?: "default" | "inset";
+  size?: number | string | DrawerSize;
 }) {
+  const { open, onOpenChange } = useSheetContext();
+
   return (
-    <SheetPortal>
-      <SheetBackdrop />
-      <SheetViewport side={side} variant={variant}>
-        <SheetPrimitive.Popup
-          className={cn(
-            "relative flex max-h-full min-h-0 w-full min-w-0 flex-col bg-popover not-dark:bg-clip-padding text-popover-foreground shadow-lg/5 transition-[opacity,translate] duration-200 ease-out will-change-transform before:pointer-events-none before:absolute before:inset-0 before:shadow-[0_1px_--theme(--color-black/4%)] data-ending-style:opacity-0 data-starting-style:opacity-0 max-sm:before:hidden dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
-            side === "bottom" &&
-            "row-start-2 border-t data-ending-style:translate-y-8 data-starting-style:translate-y-8",
-            side === "top" &&
-            "data-ending-style:-translate-y-8 data-starting-style:-translate-y-8 border-b",
-            side === "left" &&
-            "data-ending-style:-translate-x-8 data-starting-style:-translate-x-8 w-[calc(100%-(--spacing(12)))] max-w-md border-e",
-            side === "right" &&
-            "col-start-2 w-[calc(100%-(--spacing(12)))] max-w-md border-s data-ending-style:translate-x-8 data-starting-style:translate-x-8",
-            variant === "inset" &&
-            "before:hidden sm:rounded-2xl sm:border sm:before:rounded-[calc(var(--radius-2xl)-1px)] sm:**:data-[slot=sheet-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]",
-            className,
-          )}
-          data-slot="sheet-popup"
-          {...props}
+    <Drawer
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      position={side}
+      size={size}
+      isCloseButtonShown={false}
+      className={cn(
+        variant === "inset" && "sm:m-4 sm:rounded-2xl",
+        className,
+      )}
+    >
+      {children}
+      {showCloseButton && (
+        <Button
+          size="small"
+          variant="outlined"
+          aria-label={i18n.t("common:actions.close")}
+          onClick={() => onOpenChange(false)}
+          className="absolute end-2 top-2"
         >
-          {children}
-          {showCloseButton && (
-            <SheetPrimitive.Close
-              aria-label={i18n.t("common:actions.close")}
-              className="absolute end-2 top-2"
-              render={<Button size="small" variant="outlined" />}
-            >
-              <XIcon />
-            </SheetPrimitive.Close>
-          )}
-        </SheetPrimitive.Popup>
-      </SheetViewport>
-    </SheetPortal>
+          <XIcon />
+        </Button>
+      )}
+    </Drawer>
   );
 }
 
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn(
-        "flex flex-col gap-2 p-6 in-[[data-slot=sheet-popup]:has([data-slot=sheet-panel])]:pb-3 max-sm:pb-4",
-        className,
-      )}
+      className={cn("flex flex-col gap-2 p-6 max-sm:pb-4", className)}
       data-slot="sheet-header"
       {...props}
     />
   );
 }
 
-function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
+function SheetTitle({ className, ...props }: React.ComponentProps<"h2">) {
   return (
-    <SheetPrimitive.Title
+    <h2
       className={cn(
         "font-heading font-semibold text-xl leading-none",
         className,
@@ -124,12 +114,9 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   );
 }
 
-function SheetDescription({
-  className,
-  ...props
-}: SheetPrimitive.Description.Props) {
+function SheetDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    <SheetPrimitive.Description
+    <p
       className={cn("text-muted-foreground text-sm", className)}
       data-slot="sheet-description"
       {...props}

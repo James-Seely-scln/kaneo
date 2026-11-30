@@ -18,6 +18,8 @@ import {
 } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import useGetAssignedTasks from "@/hooks/queries/task/use-get-assigned-tasks";
+import { NonIdealState } from "@blueprintjs/core";
+import { CircleCheckIcon } from "@blueprintjs/icons/next";
 
 export const Route = createFileRoute(
   "/_layout/_authenticated/dashboard/workspace/$workspaceId/my-tasks",
@@ -66,17 +68,11 @@ function RouteComponent() {
               {t("workspace:myWork.loadError")}
             </p>
           ) : !assigned?.tasks.length ? (
-            <Empty className="min-h-[60vh]">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <CircleCheck />
-                </EmptyMedia>
-                <EmptyTitle>{t("workspace:myWork.empty")}</EmptyTitle>
-                <EmptyDescription>
-                  {t("workspace:myTasks.emptyDescription")}
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
+            <NonIdealState
+              title={t("workspace:myWork.empty")}
+              icon={<CircleCheckIcon />}
+              description={t("workspace:myTasks.emptyDescription")}
+            />
           ) : (
             <MyTasksList
               tasks={assigned.tasks}

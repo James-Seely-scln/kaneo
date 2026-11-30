@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, Loader2, Play, Square } from "lucide-react";
+import { PlayIcon, StopIcon, ArrowsCwIcon, ChevronDownIcon, ChevronRightIcon } from "@blueprintjs/icons/next";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import useAuth from "@/components/providers/auth-provider/hooks/use-auth";
@@ -104,9 +104,9 @@ export function TaskTimeTracking({ taskId }: TaskTimeTrackingProps) {
               className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {isOpen ? (
-                <ChevronDown className="size-4" />
+                <ChevronDownIcon className="size-4" />
               ) : (
-                <ChevronRight className="size-4" />
+                <ChevronRightIcon className="size-4" />
               )}
               <span>{t("tasks:timeTracking.title")}</span>
             </button>
@@ -120,34 +120,34 @@ export function TaskTimeTracking({ taskId }: TaskTimeTrackingProps) {
         {canEdit &&
           (myRunningEntry ? (
             <Button
-              variant="ghost"
-              size="xs"
+              variant="minimal"
+              size="small"
               className="text-muted-foreground gap-1"
               onClick={handleStop}
               disabled={isStarting || isStopping || isLoading || isError}
-            >
-              {isStopping ? (
-                <Loader2 className="size-3.5 animate-spin" />
+              icon={isStopping ? (
+                <ArrowsCwIcon className="size-3.5 animate-spin" />
               ) : (
-                <Square className="size-3.5" />
+                <StopIcon className="size-3.5" />
               )}
+            >
               {t("tasks:timeTracking.stop")}
             </Button>
           ) : (
             <Button
-              variant="ghost"
-              size="xs"
+              variant="minimal"
+              size="small"
               className="text-muted-foreground gap-1"
               onClick={handleStart}
               disabled={
                 isStarting || isStopping || isLoading || isFetching || isError
               }
-            >
-              {isStarting ? (
-                <Loader2 className="size-3.5 animate-spin" />
+              icon={isStarting ? (
+                <ArrowsCwIcon className="size-3.5 animate-spin" />
               ) : (
-                <Play className="size-3.5" />
+                <PlayIcon className="size-3.5" />
               )}
+            >
               {t("tasks:timeTracking.start")}
             </Button>
           ))}
@@ -157,13 +157,13 @@ export function TaskTimeTracking({ taskId }: TaskTimeTrackingProps) {
         {isError ? (
           <div role="alert" className="mt-2 text-sm text-destructive">
             {t("tasks:timeTracking.loadError")}
-            <Button variant="ghost" size="xs" onClick={() => void refetch()}>
+            <Button variant="minimal" size="small" onClick={() => void refetch()}>
               {t("tasks:timeTracking.retry")}
             </Button>
           </div>
         ) : isLoading ? (
           <div className="flex justify-center py-3">
-            <Loader2 className="size-4 animate-spin text-muted-foreground" />
+            <ArrowsCwIcon className="size-4 animate-spin text-muted-foreground" />
           </div>
         ) : entries.length === 0 ? (
           <p className="mt-1.5 px-2 text-xs text-muted-foreground">

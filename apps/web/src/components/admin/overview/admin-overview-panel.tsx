@@ -1,4 +1,4 @@
-import { RefreshCwIcon } from "lucide-react";
+import { ArrowsCwIcon } from "@blueprintjs/icons/next";
 import { useTranslation } from "react-i18next";
 import { DirectoryErrorRow } from "@/components/admin/directory/directory-error-row";
 import { SettingsCard } from "@/components/settings/settings-card";
@@ -35,11 +35,8 @@ export default function AdminOverviewPanel() {
             size="small"
             disabled={isFetching}
             onClick={() => refetch()}
+            icon={<ArrowsCwIcon className={cn(isFetching && "animate-spin")} />}
           >
-            <RefreshCwIcon
-              aria-hidden="true"
-              className={cn(isFetching && "animate-spin")}
-            />
             {isFetching
               ? t("settings:adminSystem.refreshing")
               : t("settings:adminSystem.refresh")}

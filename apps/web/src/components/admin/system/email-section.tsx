@@ -1,9 +1,9 @@
-import { MailIcon, SendIcon } from "lucide-react";
+// import { MailIcon, SendIcon } from "lucide-react";
+import { PaperPlaneIcon, EnvelopeIcon, ArrowsCwIcon } from "@blueprintjs/icons/next";
 import { useTranslation } from "react-i18next";
 import { SettingsCard } from "@/components/settings/settings-card";
 import { SettingsSection } from "@/components/settings/settings-section";
 import { Button } from "@blueprintjs/core";
-import { Spinner } from "@/components/ui/spinner";
 import type { AdminSystemStatus } from "@/fetchers/admin/system-types";
 import useSendAdminTestEmail from "@/hooks/mutations/admin/use-send-admin-test-email";
 import { ServiceStatusBadge } from "./service-status-badge";
@@ -30,13 +30,13 @@ export function EmailSection({ email }: EmailSectionProps) {
     <SettingsSection title={t("settings:adminSystem.email.title")}>
       <SettingsCard>
         <SystemStatusRow
-          icon={<MailIcon />}
+          icon={<EnvelopeIcon />}
           title={t("settings:adminSystem.email.smtp")}
           description={description}
           status={<ServiceStatusBadge status={email.status} />}
         />
         <SystemStatusRow
-          icon={<SendIcon />}
+          icon={<PaperPlaneIcon />}
           title={t("settings:adminSystem.email.sendTest")}
           status={
             <Button
@@ -45,12 +45,12 @@ export function EmailSection({ email }: EmailSectionProps) {
               size="small"
               disabled={!email.configured || sendTestEmail.isPending}
               onClick={() => sendTestEmail.mutate()}
-            >
-              {sendTestEmail.isPending ? (
-                <Spinner aria-hidden="true" />
+              icon={sendTestEmail.isPending ? (
+                <ArrowsCwIcon aria-hidden="true" />
               ) : (
-                <SendIcon aria-hidden="true" />
+                <PaperPlaneIcon aria-hidden="true" />
               )}
+            >
               {sendTestEmail.isPending
                 ? t("settings:adminSystem.email.sending")
                 : t("settings:adminSystem.email.send")}

@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeftIcon } from "@blueprintjs/icons/next";
 import { useTranslation } from "react-i18next";
 import {
   getNotificationContent,
@@ -34,8 +34,8 @@ export function InboxDetail({
           size="small"
           onClick={onBack}
           className="text-muted-foreground lg:hidden"
+          icon={<ArrowLeftIcon />}
         >
-          <ArrowLeft />
           {t("notifications:inbox.back")}
         </Button>
         <span className="hidden text-muted-foreground text-xs lg:block">

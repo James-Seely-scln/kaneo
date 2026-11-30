@@ -1,4 +1,3 @@
-import { Button } from "@kaneo/plugin-sdk/ui";
 import { useT } from "@kaneo/plugin-sdk/web";
 import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 import { GanttPeriodNav } from "./gantt-period-nav.js";
@@ -12,6 +11,9 @@ type GanttToolbarProps = {
   showTaskRail: boolean;
   onToggleTaskRail: () => void;
 };
+
+const buttonClassName =
+  "gantt:inline-flex gantt:items-center gantt:justify-center gantt:gap-1.5 gantt:rounded-md gantt:border gantt:border-border gantt:bg-background gantt:px-2.5 gantt:py-1 gantt:text-xs gantt:font-medium gantt:text-foreground gantt:transition-colors gantt:hover:bg-accent gantt:hover:text-accent-foreground gantt:disabled:pointer-events-none gantt:disabled:opacity-50";
 
 export function GanttToolbar({
   timeline,
@@ -31,10 +33,9 @@ export function GanttToolbar({
           <GanttPeriodNav timeline={timeline} onShowDate={onShowDate} />
         )}
 
-        <Button
-          variant="outline"
-          size="xs"
-          className="gantt:h-9 gantt:touch-manipulation gantt:sm:h-auto"
+        <button
+          type="button"
+          className={`${buttonClassName} gantt:h-9 gantt:touch-manipulation gantt:sm:h-7`}
           aria-label={t("jumpToToday")}
           onClick={onJumpToToday}
           disabled={!canJumpToToday}
@@ -43,12 +44,11 @@ export function GanttToolbar({
           <span className="gantt:hidden gantt:sm:inline">
             {t("jumpToToday")}
           </span>
-        </Button>
+        </button>
 
-        <Button
-          variant="outline"
-          size="xs"
-          className="gantt:h-9 gantt:touch-manipulation gantt:sm:hidden"
+        <button
+          type="button"
+          className={`${buttonClassName} gantt:h-9 gantt:touch-manipulation gantt:sm:hidden`}
           aria-pressed={showTaskRail}
           onClick={onToggleTaskRail}
         >
@@ -58,7 +58,7 @@ export function GanttToolbar({
             <ChevronRight className="gantt:size-3.5" />
           )}
           {showTaskRail ? t("hideTasks") : t("showTasks")}
-        </Button>
+        </button>
       </div>
     </div>
   );
