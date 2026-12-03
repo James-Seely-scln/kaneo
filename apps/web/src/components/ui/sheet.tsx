@@ -1,14 +1,11 @@
 "use client";
 
 import {
-  Button,
   Drawer,
   type DrawerSize,
 } from "@blueprintjs/core";
-import { XIcon } from "lucide-react";
 import { createContext, useContext, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { i18n } from "@/lib/i18n";
 
 type SheetContextValue = {
   open: boolean;
@@ -49,7 +46,6 @@ type Side = "right" | "left" | "top" | "bottom";
 function SheetPopup({
   className,
   children,
-  showCloseButton = true,
   side = "right",
   variant = "default",
   size = 900,
@@ -69,24 +65,12 @@ function SheetPopup({
       onClose={() => onOpenChange(false)}
       position={side}
       size={size}
-      isCloseButtonShown={false}
       className={cn(
         variant === "inset" && "sm:m-4 sm:rounded-2xl",
         className,
       )}
     >
       {children}
-      {showCloseButton && (
-        <Button
-          size="small"
-          variant="outlined"
-          aria-label={i18n.t("common:actions.close")}
-          onClick={() => onOpenChange(false)}
-          className="absolute end-2 top-2"
-        >
-          <XIcon />
-        </Button>
-      )}
     </Drawer>
   );
 }

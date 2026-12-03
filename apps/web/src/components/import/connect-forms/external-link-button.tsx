@@ -1,11 +1,11 @@
-import { ExternalLink } from "lucide-react";
+import { SquareArrowUpRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Size } from "@blueprintjs/core";
+import { AnchorButton, Button } from "@blueprintjs/core";
 
 type ExternalLinkButtonProps = {
   href: string | null;
-  size?: Size;
+  size?: "small" | "large";
   className?: string;
   children: ReactNode;
 };
@@ -17,10 +17,14 @@ export function ExternalLinkButton({
   children,
 }: ExternalLinkButtonProps) {
   const { t } = useTranslation();
+
+  const endIcon = (
+    <SquareArrowUpRightIcon aria-hidden="true" className="size-3.5" />
+  );
+
   const content = (
     <>
       {children}
-      <ExternalLink aria-hidden="true" className="size-3.5" />
       <span className="sr-only">
         {t("settings:workspaceImport.opensInNewTab")}
       </span>
@@ -29,19 +33,31 @@ export function ExternalLinkButton({
 
   if (!href) {
     return (
-      <Button variant="outlined" size={size} className={className} disabled>
+      <Button
+        variant="outlined"
+        small={size === "small"}
+        large={size === "large"}
+        className={className}
+        disabled
+        endIcon={endIcon}
+      >
         {content}
       </Button>
     );
   }
 
   return (
-    <Button
+    <AnchorButton
       variant="outlined"
-      size={size}
+      small={size === "small"}
+      large={size === "large"}
       className={className}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      endIcon={endIcon}
     >
       {content}
-    </Button>
+    </AnchorButton>
   );
 }

@@ -40,12 +40,12 @@ export default function MonthGrid({
   const [dropDayKey, setDropDayKey] = useState<string | null>(null);
   const activeDrag =
     drag &&
-    tasks.some(
-      (task) =>
-        task.id === drag.task.id &&
-        task.startDate === drag.task.startDate &&
-        task.dueDate === drag.task.dueDate,
-    )
+      tasks.some(
+        (task) =>
+          task.id === drag.task.id &&
+          task.startDate === drag.task.startDate &&
+          task.dueDate === drag.task.dueDate,
+      )
       ? drag
       : null;
   const highlightedDay = onMoveTask && activeDrag ? dropDayKey : null;
@@ -82,7 +82,7 @@ export default function MonthGrid({
         {weekdayTemplate.map((day) => (
           <div
             key={`weekday-${day.toISOString()}`}
-            className="border-r border-border/60 px-1 py-2 text-center text-[11px] font-medium uppercase tracking-wide text-muted-foreground"
+            className="border-r border-border px-1 py-2 text-center text-[11px] font-medium uppercase tracking-wide text-muted-foreground"
           >
             {formatDate(day, { weekday: "short" })}
           </div>
@@ -104,7 +104,7 @@ export default function MonthGrid({
               key={`week-${week[0].toISOString()}`}
               data-calendar-week=""
               className={cn(
-                "relative grid min-h-24 grid-cols-7 border-b border-border/70 sm:min-h-28",
+                "relative grid min-h-24 grid-cols-7 border-b border-border sm:min-h-28",
                 showAllTasks || wrapTaskTitles ? "flex-none" : "flex-1",
               )}
               onDragOver={(event) => {
@@ -172,10 +172,10 @@ export default function MonthGrid({
                     key={`cell-${day.toISOString()}`}
                     style={{ gridColumn: dayIndex + 1, gridRow: "1 / -1" }}
                     className={cn(
-                      "min-w-0 border-r border-border/60",
+                      "min-w-0 border-r border-border",
                       isWeekend(day) && "bg-muted/25",
                       highlightedDay === format(day, "yyyy-MM-dd") &&
-                        "bg-primary/15 ring-1 ring-inset ring-primary/40",
+                      "bg-primary/15 ring-1 ring-inset ring-primary/40",
                     )}
                   />
                 ))}
@@ -191,7 +191,7 @@ export default function MonthGrid({
                       className={cn(
                         "flex size-5 items-center justify-center rounded-full text-[11px] font-medium",
                         !isSameMonth(day, visibleMonth) &&
-                          "text-muted-foreground/60",
+                        "text-muted-foreground/50",
                         isToday(day) && "bg-primary text-primary-foreground",
                       )}
                     >
@@ -211,20 +211,20 @@ export default function MonthGrid({
                     onStartDrag={
                       onMoveTask
                         ? (taskId, event) => {
-                            const row = event.currentTarget.closest(
-                              "[data-calendar-week]",
-                            );
-                            const grabbedDay = dayAtPointer(
-                              week,
-                              event.clientX,
-                              row,
-                            );
-                            startDrag(
-                              taskId,
-                              grabbedDay ?? week[segment.columnStart - 1],
-                              event,
-                            );
-                          }
+                          const row = event.currentTarget.closest(
+                            "[data-calendar-week]",
+                          );
+                          const grabbedDay = dayAtPointer(
+                            week,
+                            event.clientX,
+                            row,
+                          );
+                          startDrag(
+                            taskId,
+                            grabbedDay ?? week[segment.columnStart - 1],
+                            event,
+                          );
+                        }
                         : undefined
                     }
                     onEndDrag={clearDrag}

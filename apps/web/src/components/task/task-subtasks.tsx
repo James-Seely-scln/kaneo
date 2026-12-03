@@ -392,7 +392,7 @@ export default function TaskSubtasks({
               autoFocus
             />
             <Button
-              size="xs"
+              size="small"
               onClick={handleAddSubtask}
               disabled={
                 !newTitle.trim() || createTask.isPending || !canCreateSubtask
@@ -401,8 +401,8 @@ export default function TaskSubtasks({
               {t("tasks:subtasks.addAction")}
             </Button>
             <Button
-              variant="ghost"
-              size="xs"
+              variant="minimal"
+              size="small"
               onClick={() => {
                 setIsAdding(false);
                 setNewTitle("");
@@ -434,14 +434,14 @@ export default function TaskSubtasks({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogClose render={<Button variant="outline" size="sm" />}>
+            <AlertDialogClose render={<Button variant="outlined" size="small" />}>
               {t("common:actions.cancel")}
             </AlertDialogClose>
             <AlertDialogClose
               render={
                 <Button
-                  variant="destructive"
-                  size="sm"
+                  intent="danger"
+                  size="small"
                   onClick={handleDeleteTask}
                 />
               }

@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeftIcon } from "@blueprintjs/icons/next";
 import type { ReactNode } from "react";
 import type { ImportSourceDefinition } from "@/components/import/import-source-definitions";
 import { ImportSourceLogoTile } from "@/components/import/import-source-logo-tile";
@@ -38,8 +38,8 @@ export function ImportStepLayout({
             size="small"
             className="-ms-2 text-muted-foreground hover:text-foreground"
             onClick={onBack}
+            icon={<ChevronLeftIcon />}
           >
-            <ChevronLeft aria-hidden="true" />
             {backLabel}
           </Button>
           <ImportSteps

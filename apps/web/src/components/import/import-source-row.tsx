@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { ImportSourceDefinition } from "@/components/import/import-source-definitions";
 import { ImportSourceLogoTile } from "@/components/import/import-source-logo-tile";
@@ -10,6 +10,7 @@ type ImportSourceRowProps = {
 
 export function ImportSourceRow({ source }: ImportSourceRowProps) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const name = source.pickerNameKey ? t(source.pickerNameKey) : source.name;
 
   return (
@@ -28,15 +29,14 @@ export function ImportSourceRow({ source }: ImportSourceRowProps) {
         aria-label={t("settings:workspaceImport.sources.connectTo", {
           source: name,
         })}
-        render={
-          <Link
-            to="/dashboard/settings/workspace/import"
-            search={{ source: source.id }}
-          />
+        text={t("settings:workspaceImport.sources.connect")}
+        onClick={() =>
+          navigate({
+            to: "/dashboard/settings/workspace/import",
+            search: { source: source.id },
+          })
         }
-      >
-        {t("settings:workspaceImport.sources.connect")}
-      </Button>
+      />
     </li>
   );
 }
