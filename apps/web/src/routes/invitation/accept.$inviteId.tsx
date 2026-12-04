@@ -135,7 +135,6 @@ function AcceptInvitation() {
               ]}
             />
             <Button
-              size="lg"
               className="w-full"
               onClick={() => goToAuth("/auth/sign-up")}
             >
@@ -234,19 +233,18 @@ function AcceptInvitation() {
           )}
           <div className="grid grid-cols-2 gap-2">
             <Button
-              variant="outline"
-              size="lg"
+              variant="outlined"
               disabled={isAccepting || isSwitching}
               render={<Link to="/dashboard" />}
             >
               {t("auth:invitation.notNow")}
             </Button>
             {isRecipient ? (
-              <Button size="lg" loading={isAccepting} onClick={accept}>
+              <Button loading={isAccepting} onClick={accept}>
                 {t("auth:invitation.join")}
               </Button>
             ) : (
-              <Button size="lg" loading={isSwitching} onClick={switchAccount}>
+              <Button loading={isSwitching} onClick={switchAccount}>
                 {t("auth:invitation.switchAccount")}
               </Button>
             )}

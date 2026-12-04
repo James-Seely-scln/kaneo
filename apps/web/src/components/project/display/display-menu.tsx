@@ -30,8 +30,8 @@ export function DisplayMenu({ children }: { children: ReactNode }) {
             <PopoverTrigger
               render={
                 <Button
-                  variant="ghost"
-                  size="icon-sm"
+                  variant="minimal"
+                  size="small"
                   aria-label={title}
                   className="data-popup-open:bg-accent"
                 />

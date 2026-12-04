@@ -41,8 +41,8 @@ export function GithubVerificationLine({
     url ? (
       <Button
         type="button"
-        variant="outline"
-        size="sm"
+        variant="outlined"
+        size="small"
         onClick={() => openExternalWebUrl(url)}
       >
         {label}

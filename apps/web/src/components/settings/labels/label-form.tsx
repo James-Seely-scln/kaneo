@@ -1,19 +1,16 @@
 import { TagIcon } from "lucide-react";
-import { type FormEvent, useId, useState } from "react";
+import { type SubmitEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LabelColorSwatches } from "@/components/settings/labels/label-color-swatches";
 import { LabelPreview } from "@/components/settings/labels/label-preview";
 import type { WorkspaceLabel } from "@/components/settings/labels/workspace-label";
-import { Button } from "@blueprintjs/core";
 import {
-  DialogDescription,
+  Button,
+  DialogBody,
   DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+  FormGroup,
+  InputGroup,
+} from "@blueprintjs/core";
 import useCreateLabel from "@/hooks/mutations/label/use-create-label";
 import useUpdateLabel from "@/hooks/mutations/label/use-update-label";
 import { toast } from "@/lib/toast";
@@ -37,7 +34,7 @@ export function LabelForm({ label, workspaceId, onClose }: LabelFormProps) {
   const isEditing = label !== null;
   const isPending = createLabel.isPending || updateLabel.isPending;
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isPending) return;
 
@@ -75,44 +72,37 @@ export function LabelForm({ label, workspaceId, onClose }: LabelFormProps) {
 
   return (
     <form className="contents" noValidate onSubmit={handleSubmit}>
-      <DialogHeader>
-        <DialogTitle>
-          {t(
-            isEditing
-              ? "settings:workspaceLabels.editLabel"
-              : "settings:workspaceLabels.newLabel",
-          )}
-        </DialogTitle>
-        <DialogDescription>
+      <DialogBody className="space-y-5">
+        <p className="text-sm text-muted-foreground">
           {t(
             isEditing
               ? "settings:workspaceLabels.editDescription"
               : "settings:workspaceLabels.createDescription",
           )}
-        </DialogDescription>
-      </DialogHeader>
-      <DialogPanel className="space-y-5">
-        <div className="space-y-2">
-          <Label htmlFor={nameId}>
-            {t("settings:workspaceLabels.nameLabel")}
-          </Label>
-          <Input
+        </p>
+        <FormGroup
+          label={t("settings:workspaceLabels.nameLabel")}
+          labelFor={nameId}
+          helperText={error || undefined}
+          intent={error ? "danger" : undefined}
+        >
+          <InputGroup
             id={nameId}
             value={name}
             placeholder={t("settings:workspaceLabels.namePlaceholder")}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error ? errorId : undefined}
+            intent={error ? "danger" : undefined}
+            inputProps={{ "aria-describedby": error ? errorId : undefined }}
             onChange={(event) => {
               setName(event.target.value);
               setError("");
             }}
           />
           {error ? (
-            <p id={errorId} className="text-destructive-foreground text-xs">
+            <span id={errorId} className="sr-only">
               {error}
-            </p>
+            </span>
           ) : null}
-        </div>
+        </FormGroup>
         <div className="space-y-2">
           <span id={colorId} className="block font-medium text-sm">
             {t("settings:workspaceLabels.colorLabel")}
@@ -124,19 +114,29 @@ export function LabelForm({ label, workspaceId, onClose }: LabelFormProps) {
           />
         </div>
         <LabelPreview name={name.trim()} color={color} />
-      </DialogPanel>
-      <DialogFooter>
-        <Button type="button" variant="outlined" onClick={onClose}>
-          {t("common:actions.cancel")}
-        </Button>
-        <Button type="submit" disabled={isPending}>
-          {t(
-            isEditing
-              ? "settings:workspaceLabels.saveLabel"
-              : "settings:workspaceLabels.createLabel",
-          )}
-        </Button>
-      </DialogFooter>
+      </DialogBody>
+      <DialogFooter
+        actions={
+          <>
+            <Button
+              type="button"
+              variant="outlined"
+              onClick={onClose}
+              text={t("common:actions.cancel")}
+            />
+            <Button
+              type="submit"
+              intent="primary"
+              disabled={isPending}
+              text={t(
+                isEditing
+                  ? "settings:workspaceLabels.saveLabel"
+                  : "settings:workspaceLabels.createLabel",
+              )}
+            />
+          </>
+        }
+      />
     </form>
   );
 }

@@ -57,8 +57,8 @@ export function SortOrderControl({
         </SelectContent>
       </Select>
       <Button
-        variant="outline"
-        size="icon-sm"
+        variant="outlined"
+        size="small"
         disabled={isManual}
         aria-label={`${t("tasks:sort.direction")}: ${directionLabel}`}
         title={directionLabel}
@@ -75,6 +75,6 @@ export function SortOrderControl({
           <ArrowDownWideNarrow />
         )}
       </Button>
-    </div>
+    </div >
   );
 }

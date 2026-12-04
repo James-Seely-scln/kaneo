@@ -1,18 +1,14 @@
 import { INSTANCE_ROLE_NAME_PATTERN } from "@kaneo/permissions";
-import { type FormEvent, useState } from "react";
+import { type SubmitEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@blueprintjs/core";
 import {
+  Button,
   Dialog,
-  DialogClose,
+  DialogBody,
   DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+  FormGroup,
+  InputGroup,
+} from "@blueprintjs/core";
 import type { AdminRole, AdminRoleValues } from "@/fetchers/admin/role-types";
 import useCreateAdminRole from "@/hooks/mutations/admin/use-create-admin-role";
 import useUpdateAdminRole from "@/hooks/mutations/admin/use-update-admin-role";
@@ -39,8 +35,9 @@ export function RoleDialog({ open, role, onOpenChange }: RoleDialogProps) {
 
   const name = values.name.trim();
   const isNameValid = INSTANCE_ROLE_NAME_PATTERN.test(name);
+  const showNameError = name !== "" && !isNameValid;
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!isNameValid) return;
     const request = { name, permissions: values.permissions };
@@ -53,74 +50,85 @@ export function RoleDialog({ open, role, onOpenChange }: RoleDialogProps) {
     }
   };
 
+  const handleClose = () => {
+    if (!isPending) onOpenChange(false);
+  };
+
   return (
     <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (!isPending) onOpenChange(next);
-      }}
+      isOpen={open}
+      onClose={handleClose}
+      title={
+        role
+          ? t("settings:adminRoles.dialog.editTitle")
+          : t("settings:adminRoles.dialog.createTitle")
+      }
+      isCloseButtonShown={!isPending}
+      className="sm:max-w-md"
     >
-      <DialogPopup className="sm:max-w-md">
-        <form className="contents" onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle>
-              {role
-                ? t("settings:adminRoles.dialog.editTitle")
-                : t("settings:adminRoles.dialog.createTitle")}
-            </DialogTitle>
-          </DialogHeader>
-          <DialogPanel>
-            <div className="flex flex-col gap-5">
-              <Field>
-                <FieldLabel htmlFor="admin-role-name">
-                  {t("settings:adminRoles.dialog.name")}
-                </FieldLabel>
-                <Input
-                  id="admin-role-name"
-                  name="name"
-                  required
-                  autoComplete="off"
-                  maxLength={32}
-                  placeholder="support"
-                  aria-invalid={name !== "" && !isNameValid}
-                  value={values.name}
-                  onChange={(event) =>
-                    setValues((current) => ({
-                      ...current,
-                      name: event.target.value.toLowerCase(),
-                    }))
-                  }
-                />
-                {name !== "" && !isNameValid ? (
-                  <p className="text-xs text-destructive-foreground">
-                    {t("settings:adminRoles.dialog.nameHint")}
-                  </p>
-                ) : null}
-              </Field>
-              <RolePermissionFields
-                value={values.permissions}
-                disabled={isPending}
-                onChange={(permissions) =>
-                  setValues((current) => ({ ...current, permissions }))
+      <form className="contents" onSubmit={handleSubmit}>
+        <DialogBody>
+          <div className="flex flex-col gap-5">
+            <FormGroup
+              label={t("settings:adminRoles.dialog.name")}
+              labelFor="admin-role-name"
+              helperText={
+                showNameError
+                  ? t("settings:adminRoles.dialog.nameHint")
+                  : undefined
+              }
+              intent={showNameError ? "danger" : undefined}
+            >
+              <InputGroup
+                id="admin-role-name"
+                name="name"
+                required
+                autoComplete="off"
+                maxLength={32}
+                placeholder="support"
+                intent={showNameError ? "danger" : undefined}
+                value={values.name}
+                onChange={(event) =>
+                  setValues((current) => ({
+                    ...current,
+                    name: event.target.value.toLowerCase(),
+                  }))
                 }
               />
-            </div>
-          </DialogPanel>
-          <DialogFooter>
-            <DialogClose
-              render={<Button type="button" variant="outlined" />}
+            </FormGroup>
+            <RolePermissionFields
+              value={values.permissions}
               disabled={isPending}
-            >
-              {t("common:actions.cancel")}
-            </DialogClose>
-            <Button type="submit" disabled={isPending || !isNameValid}>
-              {role
-                ? t("settings:adminRoles.dialog.save")
-                : t("settings:adminRoles.dialog.create")}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogPopup>
+              onChange={(permissions) =>
+                setValues((current) => ({ ...current, permissions }))
+              }
+            />
+          </div>
+        </DialogBody>
+        <DialogFooter
+          actions={
+            <>
+              <Button
+                type="button"
+                variant="outlined"
+                disabled={isPending}
+                onClick={handleClose}
+                text={t("common:actions.cancel")}
+              />
+              <Button
+                type="submit"
+                intent="primary"
+                disabled={isPending || !isNameValid}
+                text={
+                  role
+                    ? t("settings:adminRoles.dialog.save")
+                    : t("settings:adminRoles.dialog.create")
+                }
+              />
+            </>
+          }
+        />
+      </form>
     </Dialog>
   );
 }

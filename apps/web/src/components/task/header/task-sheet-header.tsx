@@ -105,8 +105,8 @@ export function TaskSheetHeader({
       </HeaderIconButton>
       <Button
         ref={closeButtonRef}
-        variant="ghost"
-        size="icon-sm"
+        variant="minimal"
+        size="small"
         onClick={onClose}
         aria-label={t("common:actions.close")}
         className="text-muted-foreground hover:text-foreground focus-visible:bg-accent focus-visible:ring-0 max-sm:order-first max-sm:size-9 max-sm:text-foreground/80 [&_svg]:size-[15px] max-sm:[&_svg]:size-4.5"

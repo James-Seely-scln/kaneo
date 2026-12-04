@@ -82,8 +82,8 @@ export function GiteaRepositorySection({
           action={
             <Button
               type="button"
-              variant="outline"
-              size="sm"
+              variant="outlined"
+              size="small"
               loading={reconnecting}
               onClick={onReconnect}
             >

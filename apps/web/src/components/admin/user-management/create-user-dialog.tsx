@@ -1,19 +1,14 @@
-import { InfoIcon } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { type SubmitEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@blueprintjs/core";
 import {
+  Button,
+  Callout,
   Dialog,
-  DialogClose,
+  DialogBody,
   DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+  FormGroup,
+  InputGroup,
+} from "@blueprintjs/core";
 import useCreateAdminUser from "@/hooks/mutations/admin/use-create-admin-user";
 import useGetConfig from "@/hooks/queries/config/use-get-config";
 import { getAccountSetupMode } from "./get-account-setup-mode";
@@ -45,7 +40,7 @@ export function CreateUserDialog({
     setNameError(false);
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const request = buildCreateUserRequest(values);
     if (!request) {
@@ -60,104 +55,112 @@ export function CreateUserDialog({
     }
   };
 
+  const handleClose = () => {
+    if (!isPending) close();
+  };
+
   return (
     <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (next) onOpenChange(true);
-        else if (!isPending) close();
-      }}
+      isOpen={open}
+      onClose={handleClose}
+      title={t("settings:adminUsers.create.title")}
+      isCloseButtonShown={!isPending}
+      className="sm:max-w-md"
     >
-      <DialogPopup className="sm:max-w-md">
-        <form className="contents" onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle>{t("settings:adminUsers.create.title")}</DialogTitle>
-          </DialogHeader>
-          <DialogPanel>
-            <div className="flex flex-col gap-4">
-              <Field invalid={nameError}>
-                <FieldLabel htmlFor="admin-create-user-name">
-                  {t("settings:adminUsers.edit.name")}
-                </FieldLabel>
-                <Input
-                  id="admin-create-user-name"
-                  name="name"
-                  type="text"
-                  autoComplete="off"
-                  required
-                  maxLength={200}
-                  value={values.name}
-                  onChange={(event) => {
-                    setValues((current) => ({
-                      ...current,
-                      name: event.target.value,
-                    }));
-                    setNameError(false);
-                  }}
-                />
-                {nameError ? (
-                  <FieldError match>
-                    {t("settings:adminUsers.create.nameRequired")}
-                  </FieldError>
-                ) : null}
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="admin-create-user-email">
-                  {t("settings:adminUsers.edit.email")}
-                </FieldLabel>
-                <Input
-                  id="admin-create-user-email"
-                  name="email"
-                  type="email"
-                  autoComplete="off"
-                  required
-                  maxLength={254}
-                  value={values.email}
-                  onChange={(event) =>
-                    setValues((current) => ({
-                      ...current,
-                      email: event.target.value,
-                    }))
-                  }
-                />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="admin-create-user-role">
-                  {t("settings:adminUsers.edit.role")}
-                </FieldLabel>
-                <InstanceRoleSelect
-                  id="admin-create-user-role"
-                  value={values.role}
-                  onValueChange={(role) =>
-                    setValues((current) => ({ ...current, role }))
-                  }
-                />
-              </Field>
-              {mode === "noEmail" ? (
-                <Alert variant="warning">
-                  <InfoIcon />
-                  <AlertDescription>
-                    {t("settings:adminUsers.create.hintNoEmail")}
-                  </AlertDescription>
-                </Alert>
-              ) : null}
-            </div>
-          </DialogPanel>
-          <DialogFooter>
-            <DialogClose
-              render={<Button type="button" variant="outlined" />}
-              disabled={isPending}
+      <form className="contents" onSubmit={handleSubmit}>
+        <DialogBody>
+          <div className="flex flex-col gap-4">
+            <FormGroup
+              label={t("settings:adminUsers.edit.name")}
+              labelFor="admin-create-user-name"
+              intent={nameError ? "danger" : undefined}
+              helperText={
+                nameError
+                  ? t("settings:adminUsers.create.nameRequired")
+                  : undefined
+              }
             >
-              {t("common:actions.cancel")}
-            </DialogClose>
-            <Button type="submit" disabled={isPending}>
-              {isPending
-                ? t("settings:adminUsers.create.creating")
-                : t("settings:adminUsers.create.submit")}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogPopup>
+              <InputGroup
+                id="admin-create-user-name"
+                name="name"
+                type="text"
+                autoComplete="off"
+                required
+                maxLength={200}
+                intent={nameError ? "danger" : undefined}
+                value={values.name}
+                onChange={(event) => {
+                  setValues((current) => ({
+                    ...current,
+                    name: event.target.value,
+                  }));
+                  setNameError(false);
+                }}
+              />
+            </FormGroup>
+            <FormGroup
+              label={t("settings:adminUsers.edit.email")}
+              labelFor="admin-create-user-email"
+            >
+              <InputGroup
+                id="admin-create-user-email"
+                name="email"
+                type="email"
+                autoComplete="off"
+                required
+                maxLength={254}
+                value={values.email}
+                onChange={(event) =>
+                  setValues((current) => ({
+                    ...current,
+                    email: event.target.value,
+                  }))
+                }
+              />
+            </FormGroup>
+            <FormGroup
+              label={t("settings:adminUsers.edit.role")}
+              labelFor="admin-create-user-role"
+            >
+              <InstanceRoleSelect
+                id="admin-create-user-role"
+                value={values.role}
+                onValueChange={(role) =>
+                  setValues((current) => ({ ...current, role }))
+                }
+              />
+            </FormGroup>
+            {mode === "noEmail" ? (
+              <Callout intent="warning" icon="info-sign">
+                {t("settings:adminUsers.create.hintNoEmail")}
+              </Callout>
+            ) : null}
+          </div>
+        </DialogBody>
+        <DialogFooter
+          actions={
+            <>
+              <Button
+                type="button"
+                variant="outlined"
+                disabled={isPending}
+                onClick={handleClose}
+                text={t("common:actions.cancel")}
+              />
+              <Button
+                type="submit"
+                intent="primary"
+                disabled={isPending}
+                text={
+                  isPending
+                    ? t("settings:adminUsers.create.creating")
+                    : t("settings:adminUsers.create.submit")
+                }
+              />
+            </>
+          }
+        />
+      </form>
     </Dialog>
   );
 }

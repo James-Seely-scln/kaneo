@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { PlusIcon } from "@blueprintjs/icons/next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CustomFieldList } from "@/components/project/custom-fields/custom-field-list";
@@ -52,11 +52,11 @@ export function CustomFieldsPage({ projectId }: CustomFieldsPageProps) {
         canEdit ? (
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="outlined"
+            size="small"
             onClick={() => openDialog(null)}
+            icon={<PlusIcon />}
           >
-            <Plus aria-hidden="true" />
             {t("settings:projectCustomFields.newField")}
           </Button>
         ) : undefined

@@ -1,22 +1,21 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { LockIcon, CalendarPlusIcon } from "lucide-react";
+import { CalendarPlusIcon } from "lucide-react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogFooter,
+  Icon,
+  Label,
+} from "@blueprintjs/core";
 import { CalendarFeedLabelPicker } from "@/components/project/calendar-feeds/calendar-feed-label-picker";
 import {
   type CalendarLabelOption,
   getCalendarLabelOptions,
 } from "@/components/project/calendar-feeds/get-calendar-label-options";
 import { calendarFeedsQueryKey } from "@/components/project/calendar-feeds/use-calendar-feeds";
-import { Button } from "@blueprintjs/core";
-import {
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
 import { createCalendarFeed } from "@/fetchers/calendar-feed";
 import useGetLabelsByWorkspace from "@/hooks/queries/label/use-get-labels-by-workspace";
 import { toast } from "@/lib/toast";
@@ -72,16 +71,19 @@ export function NewCalendarFeedForm({
     (selected.length > 0 && labelsQuery.isError);
 
   return (
-    <>
-      <DialogHeader>
-        <DialogTitle>{t("settings:calendarFeeds.dialogTitle")}</DialogTitle>
-        <DialogDescription>
+    <Dialog
+      isOpen
+      onClose={onClose}
+      title={t("settings:calendarFeeds.dialogTitle")}
+    >
+      <DialogBody>
+        <p className="mb-3 text-sm text-muted-foreground">
           {t("settings:calendarFeeds.dialogDescription")}
-        </DialogDescription>
-      </DialogHeader>
-      <DialogPanel className="space-y-5">
+        </p>
         <div className="space-y-2">
-          <Label htmlFor={pickerId}>{t("settings:calendarFeeds.labels")}</Label>
+          <Label htmlFor={pickerId}>
+            {t("settings:calendarFeeds.labels")}
+          </Label>
           <CalendarFeedLabelPicker
             id={pickerId}
             describedBy={hintId}
@@ -101,27 +103,34 @@ export function NewCalendarFeedForm({
             {t("settings:calendarFeeds.labelsHint")}
           </p>
         </div>
-        <div className="flex items-start gap-2.5 rounded-lg border border-border px-3.5 py-3 text-muted-foreground text-xs">
-          <LockIcon aria-hidden="true" className="mt-px size-3.5 shrink-0" />
+        <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-border px-3.5 py-3 text-muted-foreground text-xs">
+          <Icon icon="lock" size={14} className="mt-px shrink-0" aria-hidden />
           <span>{t("settings:calendarFeeds.accessHint")}</span>
         </div>
-      </DialogPanel>
-      <DialogFooter>
-        <Button type="button" variant="outlined" onClick={onClose}>
-          {t("common:actions.cancel")}
-        </Button>
-        <Button
-          type="button"
-          disabled={createDisabled}
-          onClick={() => create.mutate()}
-        >
-          {t(
-            create.isPending
-              ? "settings:calendarFeeds.creating"
-              : "settings:calendarFeeds.create",
-          )}
-        </Button>
-      </DialogFooter>
-    </>
+      </DialogBody>
+      <DialogFooter
+        actions={
+          <>
+            <Button
+              type="button"
+              variant="outlined"
+              onClick={onClose}
+              text={t("common:actions.cancel")}
+            />
+            <Button
+              type="button"
+              intent="primary"
+              disabled={createDisabled}
+              onClick={() => create.mutate()}
+              text={t(
+                create.isPending
+                  ? "settings:calendarFeeds.creating"
+                  : "settings:calendarFeeds.create",
+              )}
+            />
+          </>
+        }
+      />
+    </Dialog>
   );
 }

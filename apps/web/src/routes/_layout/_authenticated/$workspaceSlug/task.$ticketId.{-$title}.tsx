@@ -64,7 +64,7 @@ function RouteComponent() {
             ? t("tasks:common.ticketAmbiguousDescription", { ticketId })
             : t("tasks:common.ticketNotFoundDescription", { ticketId })}
         </p>
-        <Button variant="outline" render={<Link to="/dashboard" />}>
+        <Button variant="outlined" render={<Link to="/dashboard" />}>
           {t("workspace:search.backToDashboard")}
         </Button>
       </div>

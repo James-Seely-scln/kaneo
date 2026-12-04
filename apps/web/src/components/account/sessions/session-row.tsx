@@ -1,4 +1,5 @@
-import { LogOutIcon, MonitorIcon, SmartphoneIcon } from "lucide-react";
+import { MonitorIcon, SmartphoneIcon } from "lucide-react";
+import { ArrowRightFromBracketIcon } from "@blueprintjs/icons/next";
 import { useTranslation } from "react-i18next";
 import { SettingsRow } from "@/components/settings/settings-row";
 import { StatusBadge } from "@/components/settings/status-badge";
@@ -55,8 +56,8 @@ export function SessionRow({ session, onRevoke, disabled }: SessionRowProps) {
           disabled={disabled}
           aria-label={t("settings:sessions.revokeLabel", { device })}
           onClick={onRevoke}
+          icon={<ArrowRightFromBracketIcon />}
         >
-          <LogOutIcon aria-hidden="true" />
           {t("settings:sessions.revoke")}
         </Button>
       ) : null}

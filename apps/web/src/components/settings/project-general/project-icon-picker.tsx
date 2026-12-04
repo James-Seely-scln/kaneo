@@ -70,8 +70,8 @@ export function ProjectIconPicker({
                 <Button
                   key={name}
                   type="button"
-                  variant="ghost"
-                  size="sm"
+                  variant="minimal"
+                  size="small"
                   aria-label={name}
                   aria-pressed={name === selectedName}
                   title={name}

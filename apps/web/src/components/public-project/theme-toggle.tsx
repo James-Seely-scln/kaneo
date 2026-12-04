@@ -17,8 +17,8 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="ghost"
-      size="sm"
+      variant="minimal"
+      size="small"
       onClick={toggleTheme}
       className="h-8 w-8 p-0"
       aria-label={

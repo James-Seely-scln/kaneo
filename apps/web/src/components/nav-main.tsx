@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { CircleCheck, House, Inbox, Mail, Puzzle, Users } from "lucide-react";
+import { CircleCheckIcon, HouseIcon, InboxIcon, EnvelopeIcon, ApplicationPlusIcon, UsersIcon } from "@blueprintjs/icons/next";
 import type { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -48,31 +48,31 @@ export function NavMain() {
   ).length;
 
   const navItems: NavItem[] = [
-    { title: t("navigation:sidebar.home"), icon: House, url: homeUrl },
+    { title: t("navigation:sidebar.home"), icon: HouseIcon, url: homeUrl },
     {
       title: t("navigation:sidebar.inbox"),
-      icon: Inbox,
+      icon: InboxIcon,
       url: `${homeUrl}/inbox`,
       count: unreadCount,
       emphasizeCount: true,
     },
     {
       title: t("navigation:sidebar.myTasks"),
-      icon: CircleCheck,
+      icon: CircleCheckIcon,
       url: `${homeUrl}/my-tasks`,
       count: assignedTasks?.total,
     },
     {
       title: t("navigation:sidebar.members"),
-      icon: Users,
+      icon: UsersIcon,
       url: `${homeUrl}/members`,
     },
     ...(pluginWorkspaceId === workspace.id
       ? selectContributions(plugins, "pages").map(({ scope, item }) => ({
-          title: pluginLabel(scope.id, item.title),
-          icon: item.icon ?? Puzzle,
-          url: `/dashboard/workspace/${workspace.id}/plugin/${encodeURIComponent(scope.id)}/${encodeURIComponent(item.id)}`,
-        }))
+        title: pluginLabel(scope.id, item.title),
+        icon: item.icon ?? ApplicationPlusIcon,
+        url: `/dashboard/workspace/${workspace.id}/plugin/${encodeURIComponent(scope.id)}/${encodeURIComponent(item.id)}`,
+      }))
       : []),
   ];
 
@@ -80,7 +80,7 @@ export function NavMain() {
   if (invitations.length > 0) {
     navItems.push({
       title: t("navigation:sidebar.invitations"),
-      icon: Mail,
+      icon: EnvelopeIcon,
       url: "/dashboard/invitations",
       count: invitations.length,
       emphasizeCount: true,

@@ -1,15 +1,11 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@blueprintjs/core";
 import {
+  Button,
   Dialog,
-  DialogClose,
+  DialogBody,
   DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+  InputGroup,
+} from "@blueprintjs/core";
 
 export function WebhookSecretDialog({
   secret,
@@ -21,30 +17,28 @@ export function WebhookSecretDialog({
   const { t } = useTranslation();
   return (
     <Dialog
-      open
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
+      isOpen
+      onClose={onClose}
+      title={t("settings:adminWebhooks.secretTitle")}
     >
-      <DialogPopup>
-        <DialogHeader>
-          <DialogTitle>{t("settings:adminWebhooks.secretTitle")}</DialogTitle>
-        </DialogHeader>
-        <DialogPanel>
-          <Input
-            aria-label={t("settings:adminWebhooks.signingSecret")}
-            readOnly
-            value={secret}
-            className="font-mono text-xs"
-            onFocus={(e) => e.target.select()}
+      <DialogBody>
+        <InputGroup
+          aria-label={t("settings:adminWebhooks.signingSecret")}
+          readOnly
+          value={secret}
+          className="font-mono text-xs"
+          onFocus={(e) => e.target.select()}
+        />
+      </DialogBody>
+      <DialogFooter
+        actions={
+          <Button
+            type="button"
+            onClick={onClose}
+            text={t("common:actions.close")}
           />
-        </DialogPanel>
-        <DialogFooter>
-          <DialogClose render={<Button type="button" />}>
-            {t("common:actions.close")}
-          </DialogClose>
-        </DialogFooter>
-      </DialogPopup>
+        }
+      />
     </Dialog>
   );
 }

@@ -48,8 +48,8 @@ export function ColumnIconPicker({
       <PopoverTrigger asChild>
         <Button
           type="button"
-          variant="ghost"
-          size="icon-sm"
+          variant="minimal"
+          size="small"
           aria-label={label}
           title={label}
           disabled={disabled}
@@ -72,7 +72,7 @@ export function ColumnIconPicker({
               <Button
                 key={name}
                 type="button"
-                variant="ghost"
+                variant="minimal"
                 size="icon"
                 aria-label={name}
                 aria-pressed={selected === name}

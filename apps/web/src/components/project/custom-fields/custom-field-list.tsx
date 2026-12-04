@@ -1,4 +1,4 @@
-import { List, Plus, Trash2Icon } from "lucide-react";
+import { PlusIcon, ListColumnsIcon, TrashIcon } from "@blueprintjs/icons/next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CustomFieldListSkeleton } from "@/components/project/custom-fields/custom-field-list-skeleton";
@@ -55,7 +55,7 @@ export function CustomFieldList({
       await deleteField({ id: pendingDelete.id });
       setPendingDelete(null);
       toast.success(t("settings:customFields.deleteSuccess"), {
-        icon: Trash2Icon,
+        icon: TrashIcon,
       });
     } catch (error) {
       toast.error(errorMessage(error, t("settings:customFields.deleteError")));
@@ -68,18 +68,18 @@ export function CustomFieldList({
     return (
       <SettingsCard>
         <SettingsEmpty
-          icon={<List />}
+          icon={<ListColumnsIcon />}
           title={t("settings:customFields.emptyTitle")}
           description={t("settings:customFields.emptyDescription")}
           action={
             canEdit ? (
               <Button
                 type="button"
-                variant="outline"
-                size="sm"
+                variant="outlined"
+                size="small"
                 onClick={onCreate}
+                icon={<PlusIcon />}
               >
-                <Plus aria-hidden="true" />
                 {t("settings:projectCustomFields.newField")}
               </Button>
             ) : undefined

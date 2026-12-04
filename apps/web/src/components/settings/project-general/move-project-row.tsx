@@ -102,8 +102,8 @@ export function MoveProjectRow({
       ) : (
         <Button
           type="button"
-          variant="outline"
-          size="sm"
+          variant="outlined"
+          size="small"
           className="w-24"
           onClick={() => setOpen(true)}
         >

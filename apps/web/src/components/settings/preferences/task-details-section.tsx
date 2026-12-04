@@ -1,4 +1,4 @@
-import { RotateCcw } from "lucide-react";
+import { ArrowCcwIcon } from "@blueprintjs/icons/next";
 import { useTranslation } from "react-i18next";
 import { PreferenceSwitchRow } from "@/components/settings/preferences/preference-switch-row";
 import { SettingsCard } from "@/components/settings/settings-card";
@@ -62,12 +62,12 @@ export function TaskDetailsSection() {
       action={
         <Button
           type="button"
-          variant="ghost"
-          size="sm"
+          variant="minimal"
+          size="small"
           className="text-muted-foreground"
           onClick={resetDisplayPreferences}
+          icon={<ArrowCcwIcon />}
         >
-          <RotateCcw aria-hidden="true" />
           {t("common:actions.reset")}
         </Button>
       }

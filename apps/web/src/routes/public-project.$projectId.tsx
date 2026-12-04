@@ -110,8 +110,8 @@ function RouteComponent() {
                 <div className="h-4 w-px bg-border" />
                 <div className="flex items-center gap-1">
                   <Button
-                    variant="ghost"
-                    size="sm"
+                    variant="minimal"
+                    size="small"
                     onClick={() => setViewMode("kanban")}
                     className={`h-8 gap-2 ${viewMode === "kanban" ? "bg-accent" : ""}`}
                   >
@@ -119,8 +119,8 @@ function RouteComponent() {
                     <span className="text-xs">{t("tasks:view.board")}</span>
                   </Button>
                   <Button
-                    variant="ghost"
-                    size="sm"
+                    variant="minimal"
+                    size="small"
                     onClick={() => setViewMode("list")}
                     className={`h-8 gap-2 ${viewMode === "list" ? "bg-accent" : ""}`}
                   >

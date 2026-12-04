@@ -35,8 +35,8 @@ export function DateDefaultPicker({
       <PopoverTrigger asChild>
         <Button
           type="button"
-          variant="outline"
-          size="sm"
+          variant="outlined"
+          size="small"
           aria-labelledby={labelledBy}
           className={cn(
             "w-full justify-start font-normal sm:w-48",

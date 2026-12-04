@@ -1,15 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@blueprintjs/core";
-import {
-  Dialog,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Button, Dialog, DialogBody } from "@blueprintjs/core";
 
 type RepositoryPickerDialogProps = {
   open: boolean;
@@ -39,34 +30,35 @@ export function RepositoryPickerDialog({
   const { t } = useTranslation();
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPopup className="sm:max-w-xl">
-        <DialogHeader>
-          <DialogTitle className="text-lg">{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-          <div className="pt-2">{search}</div>
-        </DialogHeader>
-        <DialogPanel className="min-h-64 px-3 sm:px-3">{children}</DialogPanel>
-        <DialogFooter className="items-center sm:justify-between">
-          <div className="text-xs text-muted-foreground">{footerStart}</div>
-          <div className="flex flex-col-reverse gap-2 sm:flex-row">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-            >
-              {t("common:actions.cancel")}
-            </Button>
-            <Button
-              type="button"
-              disabled={confirmDisabled}
-              onClick={onConfirm}
-            >
-              {confirmLabel}
-            </Button>
-          </div>
-        </DialogFooter>
-      </DialogPopup>
+    <Dialog
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      title={title}
+      className="sm:max-w-xl"
+    >
+      <DialogBody className="min-h-64">
+        <p className="mb-3 text-sm text-muted-foreground">{description}</p>
+        <div className="pb-3">{search}</div>
+        {children}
+      </DialogBody>
+      <div className="flex items-center justify-between border-border border-t px-4 py-3">
+        <div className="text-xs text-muted-foreground">{footerStart}</div>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row">
+          <Button
+            type="button"
+            variant="outlined"
+            onClick={() => onOpenChange(false)}
+            text={t("common:actions.cancel")}
+          />
+          <Button
+            type="button"
+            intent="primary"
+            disabled={confirmDisabled}
+            onClick={onConfirm}
+            text={confirmLabel}
+          />
+        </div>
+      </div>
     </Dialog>
   );
 }

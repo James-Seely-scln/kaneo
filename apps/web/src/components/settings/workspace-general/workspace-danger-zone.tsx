@@ -67,7 +67,7 @@ export function WorkspaceDangerZone({
           <Button
             type="button"
             variant="destructive-outline"
-            size="sm"
+            size="small"
             disabled={!workspaceId}
             onClick={() => setOpen(true)}
           >

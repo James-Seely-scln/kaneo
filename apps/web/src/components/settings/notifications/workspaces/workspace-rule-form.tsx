@@ -1,15 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog } from "@/components/settings/confirm-dialog";
-import { Button } from "@blueprintjs/core";
-import {
-  DialogClose,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Button, DialogBody, DialogFooter } from "@blueprintjs/core";
 import {
   useDeleteNotificationWorkspaceRule,
   useUpsertNotificationWorkspaceRule,
@@ -83,17 +75,10 @@ export function WorkspaceRuleForm({
           void save();
         }}
       >
-        <DialogHeader>
-          <DialogTitle>
-            {t("settings:notificationsPage.ruleDialogTitle", {
-              workspaceName: workspace.name,
-            })}
-          </DialogTitle>
-          <DialogDescription>
+        <DialogBody className="space-y-5">
+          <p className="text-sm text-muted-foreground">
             {t("settings:notificationsPage.ruleDialogDescription")}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogPanel className="space-y-5">
+          </p>
           <WorkspaceRuleActiveRow
             checked={state.isActive}
             disabled={busy}
@@ -124,29 +109,37 @@ export function WorkspaceRuleForm({
             selectedProjectIds={state.selectedProjectIds}
             workspaceId={workspace.id}
           />
-        </DialogPanel>
-        <DialogFooter>
-          {rule ? (
-            <Button
-              className="text-destructive-foreground hover:text-destructive-foreground sm:me-auto"
-              disabled={busy}
-              onClick={() => setConfirmStopOpen(true)}
-              type="button"
-              variant="ghost"
-            >
-              {t("settings:notificationsPage.stopSending")}
-            </Button>
-          ) : null}
-          <DialogClose
-            disabled={busy}
-            render={<Button type="button" variant="outline" />}
-          >
-            {t("common:actions.cancel")}
-          </DialogClose>
-          <Button disabled={busy} type="submit">
-            {t("settings:notificationsPage.save")}
-          </Button>
-        </DialogFooter>
+        </DialogBody>
+        <DialogFooter
+          actions={
+            <>
+              {rule ? (
+                <Button
+                  className="text-destructive-foreground hover:text-destructive-foreground sm:me-auto"
+                  disabled={busy}
+                  onClick={() => setConfirmStopOpen(true)}
+                  type="button"
+                  variant="minimal"
+                  intent="danger"
+                  text={t("settings:notificationsPage.stopSending")}
+                />
+              ) : null}
+              <Button
+                type="button"
+                variant="outlined"
+                disabled={busy}
+                onClick={onClose}
+                text={t("common:actions.cancel")}
+              />
+              <Button
+                type="submit"
+                intent="primary"
+                disabled={busy}
+                text={t("settings:notificationsPage.save")}
+              />
+            </>
+          }
+        />
       </form>
       <ConfirmDialog
         open={confirmStopOpen}

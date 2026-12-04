@@ -73,7 +73,7 @@ export function DeleteAccountSection({ email }: DeleteAccountSectionProps) {
           <Button
             type="button"
             variant="destructive-outline"
-            size="sm"
+            size="small"
             onClick={() => setOpen(true)}
           >
             {t("settings:informationPage.deleteAccount.title")}

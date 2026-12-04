@@ -28,7 +28,7 @@ export function StoredTokenRow({
       }
     >
       {editing ? null : (
-        <Button type="button" variant="outline" size="sm" onClick={onEdit}>
+        <Button type="button" variant="outlined" size="small" onClick={onEdit}>
           {t("settings:codeHosting.changeToken")}
         </Button>
       )}

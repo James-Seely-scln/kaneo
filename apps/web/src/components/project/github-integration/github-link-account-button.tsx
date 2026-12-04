@@ -10,8 +10,8 @@ export function GithubLinkAccountButton() {
   return (
     <Button
       type="button"
-      variant="outline"
-      size="sm"
+      variant="outlined"
+      size="small"
       loading={linking}
       onClick={link}
     >

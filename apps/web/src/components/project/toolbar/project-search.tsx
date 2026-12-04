@@ -49,8 +49,8 @@ export function ProjectSearch({ value, onChange }: ProjectSearchProps) {
       <TooltipTrigger
         render={
           <Button
-            variant="ghost"
-            size="icon-sm"
+            variant="minimal"
+            size="small"
             aria-label={label}
             onClick={() => setOpen(true)}
           />

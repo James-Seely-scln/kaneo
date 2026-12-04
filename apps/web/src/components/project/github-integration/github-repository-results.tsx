@@ -59,7 +59,7 @@ export function GithubRepositoryResults({
         tone="destructive"
         title={t("settings:repositoryBrowser.loadError")}
         action={
-          <Button type="button" variant="outline" size="sm" onClick={onRetry}>
+          <Button type="button" variant="outlined" size="small" onClick={onRetry}>
             {t("settings:repositoryBrowser.tryAgain")}
           </Button>
         }
@@ -100,8 +100,8 @@ export function GithubRepositoryResults({
             !hasNextPage && appName ? (
               <Button
                 type="button"
-                variant="outline"
-                size="sm"
+                variant="outlined"
+                size="small"
                 onClick={() =>
                   openExternalWebUrl(`https://github.com/apps/${appName}`)
                 }
@@ -123,8 +123,8 @@ export function GithubRepositoryResults({
           </p>
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="outlined"
+            size="small"
             onClick={onLoadMore}
           >
             {t("settings:repositoryBrowser.tryAgain")}
@@ -141,7 +141,7 @@ export function GithubRepositoryResults({
         </p>
       ) : hasNextPage ? (
         <div className="flex justify-center py-1">
-          <Button type="button" variant="ghost" size="sm" onClick={onLoadMore}>
+          <Button type="button" variant="minimal" size="small" onClick={onLoadMore}>
             {t("settings:repositoryBrowser.loadMore")}
           </Button>
         </div>

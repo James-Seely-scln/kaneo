@@ -7,15 +7,7 @@ import {
   ALL_PROJECTS_ACCESS,
   type ProjectAccessValue,
 } from "@/components/team/project-access/project-access-value";
-import { Button } from "@blueprintjs/core";
-import {
-  Dialog,
-  DialogDescription,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Button, Dialog, DialogBody } from "@blueprintjs/core";
 import type { AdminWorkspace } from "@/fetchers/admin/workspace-types";
 import useRemoveAdminWorkspaceMember from "@/hooks/mutations/admin/use-remove-admin-workspace-member";
 import useTransferAdminWorkspaceOwnership from "@/hooks/mutations/admin/use-transfer-admin-workspace-ownership";
@@ -97,96 +89,93 @@ function WorkspaceMembersDialog({ workspace, open, onOpenChange }: Props) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPopup className="sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>
-            {t("settings:adminWorkspaces.members.title", {
-              name: workspaceName,
-            })}
-          </DialogTitle>
-          <DialogDescription>
-            {t("settings:adminWorkspaces.members.description")}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogPanel>
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-3">
-              {members ? (
-                <p className="text-xs text-muted-foreground">
-                  {t("settings:adminWorkspaces.members.count", {
-                    count: members.length,
-                  })}
-                </p>
-              ) : null}
-              {/* Picking a user reads the instance user directory. */}
-              {canManage && can("users:read") ? (
-                <Button
-                  type="button"
-                  variant="outlined"
-                  size="small"
-                  className="ms-auto"
-                  disabled={!members}
-                  onClick={() => setIsAddOpen(true)}
-                  icon={<UserPlusIcon />}
-                >
-                  {t("settings:adminWorkspaces.members.add")}
-                </Button>
-              ) : null}
-            </div>
-
-            <WorkspaceMembersCard
-              isLoading={isLoading}
-              isError={isError}
-              isEmpty={sortedMembers.length === 0}
-              onRetry={() => refetch()}
-            >
-              {sortedMembers.map((member) => {
-                const isOwner = isWorkspaceOwnerRole(member.role);
-                const access = accessEntries
-                  ? findMemberProjectAccess(accessEntries, member.userId)
-                  : undefined;
-
-                return (
-                  <WorkspaceMemberRow
-                    key={member.userId}
-                    member={member}
-                    roleOptions={getAssignableRoleOptions(roles, member.role)}
-                    access={access}
-                    isOnlyOwner={isOwner && ownerCount === 1}
-                    canManage={canManage}
-                    isUpdatingRole={
-                      updateRole.isPending &&
-                      updateRole.variables?.userId === member.userId
-                    }
-                    onRoleChange={(role) =>
-                      updateRole.mutate({
-                        workspaceId,
-                        userId: member.userId,
-                        role,
-                      })
-                    }
-                    onEditAccess={() => {
-                      if (!access) return;
-                      setAccessTarget({
-                        userId: member.userId,
-                        name: member.name || member.email,
-                        access,
-                      });
-                      setIsAccessOpen(true);
-                    }}
-                    onMakeOwner={() =>
-                      setPendingAction({ type: "transfer", member })
-                    }
-                    onRemove={() =>
-                      setPendingAction({ type: "remove", member })
-                    }
-                  />
-                );
-              })}
-            </WorkspaceMembersCard>
+    <Dialog
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      title={t("settings:adminWorkspaces.members.title", {
+        name: workspaceName,
+      })}
+      className="sm:max-w-2xl"
+    >
+      <DialogBody>
+        <p className="mb-3 text-sm text-muted-foreground">
+          {t("settings:adminWorkspaces.members.description")}
+        </p>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-3">
+            {members ? (
+              <p className="text-xs text-muted-foreground">
+                {t("settings:adminWorkspaces.members.count", {
+                  count: members.length,
+                })}
+              </p>
+            ) : null}
+            {/* Picking a user reads the instance user directory. */}
+            {canManage && can("users:read") ? (
+              <Button
+                type="button"
+                variant="outlined"
+                size="small"
+                className="ms-auto"
+                disabled={!members}
+                onClick={() => setIsAddOpen(true)}
+                icon={<UserPlusIcon />}
+                text={t("settings:adminWorkspaces.members.add")}
+              />
+            ) : null}
           </div>
-        </DialogPanel>
+
+          <WorkspaceMembersCard
+            isLoading={isLoading}
+            isError={isError}
+            isEmpty={sortedMembers.length === 0}
+            onRetry={() => refetch()}
+          >
+            {sortedMembers.map((member) => {
+              const isOwner = isWorkspaceOwnerRole(member.role);
+              const access = accessEntries
+                ? findMemberProjectAccess(accessEntries, member.userId)
+                : undefined;
+
+              return (
+                <WorkspaceMemberRow
+                  key={member.userId}
+                  member={member}
+                  roleOptions={getAssignableRoleOptions(roles, member.role)}
+                  access={access}
+                  isOnlyOwner={isOwner && ownerCount === 1}
+                  canManage={canManage}
+                  isUpdatingRole={
+                    updateRole.isPending &&
+                    updateRole.variables?.userId === member.userId
+                  }
+                  onRoleChange={(role) =>
+                    updateRole.mutate({
+                      workspaceId,
+                      userId: member.userId,
+                      role,
+                    })
+                  }
+                  onEditAccess={() => {
+                    if (!access) return;
+                    setAccessTarget({
+                      userId: member.userId,
+                      name: member.name || member.email,
+                      access,
+                    });
+                    setIsAccessOpen(true);
+                  }}
+                  onMakeOwner={() =>
+                    setPendingAction({ type: "transfer", member })
+                  }
+                  onRemove={() =>
+                    setPendingAction({ type: "remove", member })
+                  }
+                />
+              );
+            })}
+          </WorkspaceMembersCard>
+        </div>
 
         <AddWorkspaceMemberDialog
           workspace={workspace}
@@ -211,7 +200,7 @@ function WorkspaceMembersDialog({ workspace, open, onOpenChange }: Props) {
           onConfirm={handleConfirm}
           onCancel={() => setPendingAction(null)}
         />
-      </DialogPopup>
+      </DialogBody>
     </Dialog>
   );
 }

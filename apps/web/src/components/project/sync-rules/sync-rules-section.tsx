@@ -49,8 +49,8 @@ export function SyncRulesSection({ projectId, provider }: SyncParams) {
           action={
             <Button
               type="button"
-              size="sm"
-              variant="outline"
+              size="small"
+              variant="outlined"
               onClick={() => void query.refetch()}
             >
               {t("settings:codeHosting.retry")}
@@ -70,8 +70,8 @@ export function SyncRulesSection({ projectId, provider }: SyncParams) {
         canEdit && !editing ? (
           <Button
             type="button"
-            variant="ghost"
-            size="xs"
+            variant="minimal"
+            size="small"
             className="-my-1"
             onClick={() => setEditing(true)}
           >

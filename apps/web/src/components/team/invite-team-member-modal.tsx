@@ -11,16 +11,14 @@ import useGetMyProjectAccess from "@/hooks/queries/workspace-users/use-get-my-pr
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { toast } from "@/lib/toast";
-import { Button } from "@blueprintjs/core";
 import {
+  Button,
   Dialog,
-  DialogClose,
+  DialogBody,
   DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "../ui/dialog";
+  FormGroup,
+  InputGroup,
+} from "@blueprintjs/core";
 import {
   Form,
   FormControl,
@@ -29,7 +27,6 @@ import {
   FormLabel,
   FormMessage,
 } from "../ui/form";
-import { Input } from "../ui/input";
 import InvitationLinkField from "./invitation-link-field";
 import {
   ALL_PROJECTS_ACCESS,
@@ -147,8 +144,7 @@ function InviteTeamMemberModal({ open, onClose }: Props) {
     onClose();
   };
 
-  const resetAfterClose = (isOpen: boolean) => {
-    if (isOpen) return;
+  const resetAfterClose = () => {
     setCreatedInvitation(null);
     form.reset();
     setProjectAccess(null);
@@ -157,94 +153,107 @@ function InviteTeamMemberModal({ open, onClose }: Props) {
 
   return (
     <Dialog
-      open={open}
-      onOpenChange={(isOpen) => {
-        if (!isOpen) closeModal();
-      }}
-      onOpenChangeComplete={resetAfterClose}
+      isOpen={open}
+      onClose={closeModal}
+      onClosed={resetAfterClose}
+      title={
+        createdInvitation
+          ? t("team:inviteModal.createdTitle")
+          : t("team:inviteModal.title")
+      }
+      className="w-full max-w-md"
     >
-      <DialogPopup className="w-full max-w-md">
-        <DialogHeader>
-          <DialogTitle>
-            {createdInvitation
-              ? t("team:inviteModal.createdTitle")
-              : t("team:inviteModal.title")}
-          </DialogTitle>
-        </DialogHeader>
-
-        {createdInvitation ? (
-          <>
-            <DialogPanel className="space-y-3">
-              <p className="text-sm text-muted-foreground">
-                {t("team:inviteModal.shareLinkDescription", {
-                  email: createdInvitation.email,
-                })}
-              </p>
-              <InvitationLinkField invitationId={createdInvitation.id} />
-            </DialogPanel>
-            <DialogFooter>
-              <Button size="small" onClick={closeModal}>
-                {t("team:inviteModal.done")}
-              </Button>
-            </DialogFooter>
-          </>
-        ) : (
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="contents">
-              <DialogPanel className="space-y-5">
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t("team:inviteModal.emailLabel")}</FormLabel>
-                      <FormControl>
-                        <Input
+      {createdInvitation ? (
+        <>
+          <DialogBody className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              {t("team:inviteModal.shareLinkDescription", {
+                email: createdInvitation.email,
+              })}
+            </p>
+            <InvitationLinkField invitationId={createdInvitation.id} />
+          </DialogBody>
+          <DialogFooter
+            actions={
+              <Button
+                small
+                onClick={closeModal}
+                text={t("team:inviteModal.done")}
+              />
+            }
+          />
+        </>
+      ) : (
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="contents">
+            <DialogBody className="space-y-5">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field, fieldState }) => (
+                  <FormItem>
+                    <FormLabel>{t("team:inviteModal.emailLabel")}</FormLabel>
+                    <FormControl>
+                      <FormGroup
+                        helperText={
+                          fieldState.error ? (
+                            <FormMessage />
+                          ) : undefined
+                        }
+                        intent={fieldState.error ? "danger" : undefined}
+                      >
+                        <InputGroup
                           {...field}
                           placeholder={t("team:inviteModal.emailPlaceholder")}
                           autoFocus
+                          intent={fieldState.error ? "danger" : undefined}
                         />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <ProjectAccessFields
-                  allowAll={!inviterLimited}
-                  value={projectAccess}
-                  onChange={(next) => {
-                    setProjectAccess(next);
-                    setShowProjectAccessError(false);
-                  }}
-                  projects={projects}
-                  isLoadingProjects={isLoadingProjects}
-                  disabled={form.formState.isSubmitting || isMyAccessPending}
-                  error={
-                    showProjectAccessError
-                      ? t("team:projectAccess.selectAtLeastOne")
-                      : undefined
-                  }
-                />
-              </DialogPanel>
+                      </FormGroup>
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+              <ProjectAccessFields
+                allowAll={!inviterLimited}
+                value={projectAccess}
+                onChange={(next) => {
+                  setProjectAccess(next);
+                  setShowProjectAccessError(false);
+                }}
+                projects={projects}
+                isLoadingProjects={isLoadingProjects}
+                disabled={form.formState.isSubmitting || isMyAccessPending}
+                error={
+                  showProjectAccessError
+                    ? t("team:projectAccess.selectAtLeastOne")
+                    : undefined
+                }
+              />
+            </DialogBody>
 
-              <DialogFooter>
-                <DialogClose
-                  render={<Button variant="outlined" size="small" type="button" />}
-                >
-                  {t("common:actions.cancel")}
-                </DialogClose>
-                <Button
-                  type="submit"
-                  size="small"
-                  disabled={!workspaceId || !canInvite || isMyAccessPending}
-                >
-                  {t("team:inviteModal.sendInvitation")}
-                </Button>
-              </DialogFooter>
-            </form>
-          </Form>
-        )}
-      </DialogPopup>
+            <DialogFooter
+              actions={
+                <>
+                  <Button
+                    variant="outlined"
+                    small
+                    type="button"
+                    onClick={closeModal}
+                    text={t("common:actions.cancel")}
+                  />
+                  <Button
+                    type="submit"
+                    intent="primary"
+                    small
+                    disabled={!workspaceId || !canInvite || isMyAccessPending}
+                    text={t("team:inviteModal.sendInvitation")}
+                  />
+                </>
+              }
+            />
+          </form>
+        </Form>
+      )}
     </Dialog>
   );
 }

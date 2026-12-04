@@ -44,8 +44,8 @@ export function ExportTasksRow({ project }: ExportTasksRowProps) {
     >
       <Button
         type="button"
-        variant="outline"
-        size="sm"
+        variant="outlined"
+        size="small"
         className="w-24"
         onClick={handleExport}
         disabled={isPending}

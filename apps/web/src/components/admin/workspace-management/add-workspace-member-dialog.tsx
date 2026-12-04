@@ -1,17 +1,12 @@
-import { type FormEvent, useState } from "react";
+import { type SubmitEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@blueprintjs/core";
 import {
+  Button,
   Dialog,
-  DialogClose,
-  DialogDescription,
+  DialogBody,
   DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Field, FieldLabel } from "@/components/ui/field";
+  FormGroup,
+} from "@blueprintjs/core";
 import useAddAdminWorkspaceMember from "@/hooks/mutations/admin/use-add-admin-workspace-member";
 import type { AdminUser } from "@/hooks/queries/admin/use-admin-users";
 import InstanceUserCombobox from "./instance-user-combobox";
@@ -48,7 +43,7 @@ function AddWorkspaceMemberDialog({
     }
   }
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!workspace || !user) return;
 
@@ -60,68 +55,76 @@ function AddWorkspaceMemberDialog({
     }
   };
 
+  const handleClose = () => {
+    if (!isPending) onOpenChange(false);
+  };
+
   return (
     <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (next || !isPending) onOpenChange(next);
-      }}
+      isOpen={open}
+      onClose={handleClose}
+      title={t("settings:adminWorkspaces.addMember.title")}
+      isCloseButtonShown={!isPending}
+      className="sm:max-w-md"
     >
-      <DialogPopup className="sm:max-w-md">
-        <form className="contents" onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle>
-              {t("settings:adminWorkspaces.addMember.title")}
-            </DialogTitle>
-            <DialogDescription>
-              {t("settings:adminWorkspaces.addMember.description", {
-                name: workspace?.name ?? "",
-              })}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogPanel>
-            <div className="flex flex-col gap-4">
-              <Field>
-                <FieldLabel htmlFor="admin-workspace-add-user">
-                  {t("settings:adminWorkspaces.addMember.user")}
-                </FieldLabel>
-                <InstanceUserCombobox
-                  id="admin-workspace-add-user"
-                  value={user}
-                  onValueChange={setUser}
-                  memberIds={memberIds}
-                  disabled={isPending}
-                />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="admin-workspace-add-role">
-                  {t("settings:adminWorkspaces.addMember.role")}
-                </FieldLabel>
-                <WorkspaceRoleSelect
-                  id="admin-workspace-add-role"
-                  value={role}
-                  options={roleOptions}
-                  onValueChange={setRole}
-                  disabled={isPending}
-                />
-              </Field>
-            </div>
-          </DialogPanel>
-          <DialogFooter>
-            <DialogClose
-              render={<Button type="button" variant="outlined" />}
-              disabled={isPending}
+      <form className="contents" onSubmit={handleSubmit}>
+        <DialogBody>
+          <p className="text-muted-foreground text-sm mb-3">
+            {t("settings:adminWorkspaces.addMember.description", {
+              name: workspace?.name ?? "",
+            })}
+          </p>
+          <div className="flex flex-col gap-4">
+            <FormGroup
+              label={t("settings:adminWorkspaces.addMember.user")}
+              labelFor="admin-workspace-add-user"
             >
-              {t("common:actions.cancel")}
-            </DialogClose>
-            <Button type="submit" disabled={!user || isPending}>
-              {isPending
-                ? t("settings:adminWorkspaces.addMember.adding")
-                : t("settings:adminWorkspaces.addMember.submit")}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogPopup>
+              <InstanceUserCombobox
+                id="admin-workspace-add-user"
+                value={user}
+                onValueChange={setUser}
+                memberIds={memberIds}
+                disabled={isPending}
+              />
+            </FormGroup>
+            <FormGroup
+              label={t("settings:adminWorkspaces.addMember.role")}
+              labelFor="admin-workspace-add-role"
+            >
+              <WorkspaceRoleSelect
+                id="admin-workspace-add-role"
+                value={role}
+                options={roleOptions}
+                onValueChange={setRole}
+                disabled={isPending}
+              />
+            </FormGroup>
+          </div>
+        </DialogBody>
+        <DialogFooter
+          actions={
+            <>
+              <Button
+                type="button"
+                variant="outlined"
+                disabled={isPending}
+                onClick={handleClose}
+                text={t("common:actions.cancel")}
+              />
+              <Button
+                type="submit"
+                intent="primary"
+                disabled={!user || isPending}
+                text={
+                  isPending
+                    ? t("settings:adminWorkspaces.addMember.adding")
+                    : t("settings:adminWorkspaces.addMember.submit")
+                }
+              />
+            </>
+          }
+        />
+      </form>
     </Dialog>
   );
 }

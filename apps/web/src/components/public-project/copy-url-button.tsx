@@ -24,8 +24,8 @@ export function CopyUrlButton() {
 
   return (
     <Button
-      variant="ghost"
-      size="sm"
+      variant="minimal"
+      size="small"
       onClick={handleCopyUrl}
       className="h-8 gap-2"
     >

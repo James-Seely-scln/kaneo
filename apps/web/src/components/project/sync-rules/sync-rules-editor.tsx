@@ -59,8 +59,8 @@ export function SyncRulesEditor({
           </p>
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="outlined"
+            size="small"
             disabled={save.isPending}
             onClick={resetDraft}
           >
@@ -132,8 +132,8 @@ export function SyncRulesEditor({
           </p>
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="outlined"
+            size="small"
             onClick={() => {
               save.reset();
               void preview.refetch();
@@ -151,8 +151,8 @@ export function SyncRulesEditor({
       <div className="flex items-center justify-end gap-2">
         <Button
           type="button"
-          variant="outline"
-          size="sm"
+          variant="outlined"
+          size="small"
           disabled={save.isPending}
           onClick={() => {
             resetDraft();
@@ -163,7 +163,7 @@ export function SyncRulesEditor({
         </Button>
         <Button
           type="button"
-          size="sm"
+          size="small"
           loading={save.isPending}
           disabled={
             (!dirty && !pendingExports) ||

@@ -5,17 +5,12 @@ import useUpdateMemberProjectAccess from "@/hooks/mutations/workspace-user/use-u
 import useGetProjects from "@/hooks/queries/project/use-get-projects";
 import useGetMyProjectAccess from "@/hooks/queries/workspace-users/use-get-my-project-access";
 import { toast } from "@/lib/toast";
-import { Button } from "@blueprintjs/core";
 import {
+  Button,
   Dialog,
-  DialogClose,
-  DialogDescription,
+  DialogBody,
   DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "../ui/dialog";
+} from "@blueprintjs/core";
 import { isProjectAccessComplete } from "./project-access/is-project-access-complete";
 import { type ProjectAccessValue } from "./project-access/project-access-value";
 import { toProjectAccessRequest } from "./project-access/to-project-access-request";
@@ -83,48 +78,54 @@ function MemberProjectAccessDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPopup className="w-full max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("team:projectAccess.dialogTitle")}</DialogTitle>
-          <DialogDescription>
-            {t("team:projectAccess.dialogDescription", {
-              name: member?.name ?? "",
-            })}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogPanel>
-          <ProjectAccessFields
-            allowAll={!managerLimited}
-            value={value}
-            onChange={(next) => {
-              setValue(next);
-              setShowError(false);
-            }}
-            projects={projects}
-            isLoadingProjects={isLoadingProjects}
-            disabled={isPending || myAccess.isPending}
-            error={
-              showError ? t("team:projectAccess.selectAtLeastOne") : undefined
-            }
-          />
-        </DialogPanel>
-        <DialogFooter>
-          <DialogClose
-            render={<Button variant="outlined" size="small" type="button" />}
-          >
-            {t("common:actions.cancel")}
-          </DialogClose>
-          <Button
-            size="small"
-            type="button"
-            disabled={isPending || isLoadingProjects || myAccess.isPending}
-            onClick={handleSave}
-          >
-            {t("team:projectAccess.save")}
-          </Button>
-        </DialogFooter>
-      </DialogPopup>
+    <Dialog
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      title={t("team:projectAccess.dialogTitle")}
+      className="w-full max-w-md"
+    >
+      <DialogBody>
+        <p className="mb-3 text-sm text-muted-foreground">
+          {t("team:projectAccess.dialogDescription", {
+            name: member?.name ?? "",
+          })}
+        </p>
+        <ProjectAccessFields
+          allowAll={!managerLimited}
+          value={value}
+          onChange={(next) => {
+            setValue(next);
+            setShowError(false);
+          }}
+          projects={projects}
+          isLoadingProjects={isLoadingProjects}
+          disabled={isPending || myAccess.isPending}
+          error={
+            showError ? t("team:projectAccess.selectAtLeastOne") : undefined
+          }
+        />
+      </DialogBody>
+      <DialogFooter
+        actions={
+          <>
+            <Button
+              variant="outlined"
+              small
+              type="button"
+              onClick={() => onOpenChange(false)}
+              text={t("common:actions.cancel")}
+            />
+            <Button
+              small
+              type="button"
+              intent="primary"
+              disabled={isPending || isLoadingProjects || myAccess.isPending}
+              onClick={handleSave}
+              text={t("team:projectAccess.save")}
+            />
+          </>
+        }
+      />
     </Dialog>
   );
 }

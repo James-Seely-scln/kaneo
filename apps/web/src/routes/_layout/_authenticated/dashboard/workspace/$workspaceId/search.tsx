@@ -75,7 +75,7 @@ function SearchComponent() {
             params={{ workspaceId }}
             aria-label={t("workspace:search.backToDashboard")}
           >
-            <Button variant="ghost" size="sm" className="gap-2" tabIndex={-1}>
+            <Button variant="minimal" size="small" className="gap-2" tabIndex={-1}>
               <ArrowLeft className="w-4 h-4" />
               <span className="hidden sm:inline">
                 {t("workspace:search.backToDashboard")}
@@ -200,8 +200,8 @@ function SearchComponent() {
                   {quickSearchSuggestions.map((suggestion) => (
                     <Button
                       key={suggestion}
-                      variant="outline"
-                      size="sm"
+                      variant="outlined"
+                      size="small"
                       onClick={() => {
                         setSearchInput(suggestion);
                         setDebouncedQuery(suggestion);

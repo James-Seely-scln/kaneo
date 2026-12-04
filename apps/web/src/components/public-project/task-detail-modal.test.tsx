@@ -6,7 +6,6 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import type { ReactNode } from "react";
 import {
   afterEach,
   beforeEach,
@@ -28,32 +27,6 @@ vi.mock("react-i18next", async (importOriginal) => ({
 }));
 vi.mock("./markdown-renderer", () => ({
   MarkdownRenderer: ({ content }: { content: string }) => <div>{content}</div>,
-}));
-vi.mock("@/components/ui/dialog", () => ({
-  Dialog: ({ open, children }: { open: boolean; children: ReactNode }) =>
-    open ? <div>{children}</div> : null,
-  DialogPopup: ({
-    children,
-    showCloseButton = true,
-  }: {
-    children: ReactNode;
-    showCloseButton?: boolean;
-  }) => (
-    <div>
-      {children}
-      {showCloseButton && (
-        <button type="button" aria-label="common:actions.close" />
-      )}
-    </div>
-  ),
-  DialogClose: ({
-    children,
-    ...props
-  }: { children: ReactNode } & Record<string, unknown>) => (
-    <button type="button" {...props}>
-      {children}
-    </button>
-  ),
 }));
 const task: Task = {
   id: "task",
@@ -80,7 +53,7 @@ function modal(selected: Task | null, open = true) {
         task={selected}
         projectSlug="PRJ"
         open={open}
-        onOpenChange={() => {}}
+        onClose={() => { }}
       />
     </QueryClientProvider>
   );
@@ -138,7 +111,7 @@ describe("public deferred task details", () => {
       modal({ ...task, descriptionDeferred: false, description: "Small text" }),
     );
     expect(
-      screen.getAllByRole("button", { name: "common:actions.close" }),
+      screen.getAllByRole("button", { name: "Close" }),
     ).toHaveLength(1);
   });
 });

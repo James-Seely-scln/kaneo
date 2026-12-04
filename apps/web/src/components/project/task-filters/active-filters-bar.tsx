@@ -55,7 +55,7 @@ export function ActiveFiltersBar({
         )}
       </div>
       <Button
-        variant="ghost"
+        variant="minimal"
         size="xs"
         onClick={onClear}
         className="h-7 shrink-0"

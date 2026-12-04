@@ -1,18 +1,13 @@
-import { type FormEvent, useState } from "react";
+import { type SubmitEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@blueprintjs/core";
 import {
+  Button,
   Dialog,
-  DialogClose,
-  DialogDescription,
+  DialogBody,
   DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+  FormGroup,
+  InputGroup,
+} from "@blueprintjs/core";
 import useUpdateAdminUser from "@/hooks/mutations/admin/use-update-admin-user";
 import type { AdminUser } from "@/hooks/queries/admin/use-admin-users";
 import {
@@ -53,7 +48,7 @@ export function EditUserDialog({
 
   const isSelf = editedUser !== null && editedUser.id === currentUserId;
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!editedUser) return;
 
@@ -68,98 +63,108 @@ export function EditUserDialog({
     }
   };
 
+  const handleClose = () => {
+    if (!isPending) onClose();
+  };
+
   return (
     <Dialog
-      open={user !== null}
-      onOpenChange={(open) => {
-        if (!open && !isPending) onClose();
-      }}
+      isOpen={user !== null}
+      onClose={handleClose}
+      title={t("settings:adminUsers.edit.title")}
+      isCloseButtonShown={!isPending}
+      className="sm:max-w-md"
     >
-      <DialogPopup className="sm:max-w-md">
-        <form className="contents" onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle>{t("settings:adminUsers.edit.title")}</DialogTitle>
-            <DialogDescription>
+      <form className="contents" onSubmit={handleSubmit}>
+        <DialogBody>
+          <div className="flex flex-col gap-4">
+            <p className="text-muted-foreground text-sm">
               {t("settings:adminUsers.edit.description")}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogPanel>
-            <div className="flex flex-col gap-4">
-              {editedUser ? (
-                <UserAvatarField key={editedUser.id} user={editedUser} />
-              ) : null}
-              <Field>
-                <FieldLabel htmlFor="admin-user-name">
-                  {t("settings:adminUsers.edit.name")}
-                </FieldLabel>
-                <Input
-                  id="admin-user-name"
-                  name="name"
-                  type="text"
-                  required
-                  value={values.name}
-                  onChange={(event) =>
-                    setValues((current) => ({
-                      ...current,
-                      name: event.target.value,
-                    }))
-                  }
-                />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="admin-user-email">
-                  {t("settings:adminUsers.edit.email")}
-                </FieldLabel>
-                <Input
-                  id="admin-user-email"
-                  name="email"
-                  type="email"
-                  required
-                  value={values.email}
-                  onChange={(event) =>
-                    setValues((current) => ({
-                      ...current,
-                      email: event.target.value,
-                    }))
-                  }
-                />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="admin-user-role">
-                  {t("settings:adminUsers.edit.role")}
-                </FieldLabel>
-                <InstanceRoleSelect
-                  id="admin-user-role"
-                  value={values.role}
-                  disabled={isSelf}
-                  onValueChange={(role) =>
-                    setValues((current) => ({ ...current, role }))
-                  }
-                />
-                {isSelf ? (
-                  <p className="text-xs text-muted-foreground">
-                    {t("settings:adminUsers.edit.selfRoleHint")}
-                  </p>
-                ) : null}
-              </Field>
-              {editedUser ? <UserAccountFacts user={editedUser} /> : null}
-            </div>
-          </DialogPanel>
-          <DialogFooter>
-            <DialogClose
-              render={<Button type="button" variant="outlined" />}
-              disabled={isPending}
+            </p>
+            {editedUser ? (
+              <UserAvatarField key={editedUser.id} user={editedUser} />
+            ) : null}
+            <FormGroup
+              label={t("settings:adminUsers.edit.name")}
+              labelFor="admin-user-name"
             >
-              {t("common:actions.cancel")}
-            </DialogClose>
-            <Button type="submit" disabled={isPending}>
-              {isPending
-                ? t("settings:adminUsers.edit.saving")
-                : t("settings:adminUsers.edit.save")}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogPopup>
+              <InputGroup
+                id="admin-user-name"
+                name="name"
+                type="text"
+                required
+                value={values.name}
+                onChange={(event) =>
+                  setValues((current) => ({
+                    ...current,
+                    name: event.target.value,
+                  }))
+                }
+              />
+            </FormGroup>
+            <FormGroup
+              label={t("settings:adminUsers.edit.email")}
+              labelFor="admin-user-email"
+            >
+              <InputGroup
+                id="admin-user-email"
+                name="email"
+                type="email"
+                required
+                value={values.email}
+                onChange={(event) =>
+                  setValues((current) => ({
+                    ...current,
+                    email: event.target.value,
+                  }))
+                }
+              />
+            </FormGroup>
+            <FormGroup
+              label={t("settings:adminUsers.edit.role")}
+              labelFor="admin-user-role"
+              helperText={
+                isSelf
+                  ? t("settings:adminUsers.edit.selfRoleHint")
+                  : undefined
+              }
+            >
+              <InstanceRoleSelect
+                id="admin-user-role"
+                value={values.role}
+                disabled={isSelf}
+                onValueChange={(role) =>
+                  setValues((current) => ({ ...current, role }))
+                }
+              />
+            </FormGroup>
+            {editedUser ? <UserAccountFacts user={editedUser} /> : null}
+          </div>
+        </DialogBody>
+        <DialogFooter
+          actions={
+            <>
+              <Button
+                type="button"
+                variant="outlined"
+                disabled={isPending}
+                onClick={handleClose}
+                text={t("common:actions.cancel")}
+              />
+              <Button
+                type="submit"
+                intent="primary"
+                disabled={isPending}
+                text={
+                  isPending
+                    ? t("settings:adminUsers.edit.saving")
+                    : t("settings:adminUsers.edit.save")
+                }
+              />
+            </>
+          }
+        />
+      </form>
     </Dialog>
   );
 }

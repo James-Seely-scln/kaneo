@@ -21,8 +21,8 @@ export function GithubReconnectAction({
     return (
       <Button
         type="button"
-        variant="outline"
-        size="sm"
+        variant="outlined"
+        size="small"
         loading={reconnecting}
         onClick={onReconnect}
       >

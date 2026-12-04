@@ -1,5 +1,5 @@
+import { Dialog } from "@blueprintjs/core";
 import { NewCalendarFeedForm } from "@/components/project/calendar-feeds/new-calendar-feed-form";
-import { Dialog, DialogPopup } from "@/components/ui/dialog";
 
 type NewCalendarFeedDialogProps = {
   open: boolean;
@@ -15,14 +15,16 @@ export function NewCalendarFeedDialog({
   workspaceId,
 }: NewCalendarFeedDialogProps) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPopup className="sm:max-w-md">
-        <NewCalendarFeedForm
-          projectId={projectId}
-          workspaceId={workspaceId}
-          onClose={() => onOpenChange(false)}
-        />
-      </DialogPopup>
+    <Dialog
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      className="sm:max-w-md"
+    >
+      <NewCalendarFeedForm
+        projectId={projectId}
+        workspaceId={workspaceId}
+        onClose={() => onOpenChange(false)}
+      />
     </Dialog>
   );
 }

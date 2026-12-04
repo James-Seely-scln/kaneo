@@ -29,7 +29,7 @@ export function CopyFeedLinkButton({ url }: { url: string }) {
     <Button
       type="button"
       variant="outlined"
-      size="sm"
+      size="small"
       className="w-24"
       onClick={handleCopy}
     >

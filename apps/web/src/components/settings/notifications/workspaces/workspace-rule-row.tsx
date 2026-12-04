@@ -55,9 +55,9 @@ export function WorkspaceRuleRow({
           }
           className="w-24"
           onClick={() => setOpen(true)}
-          size="sm"
+          size="small"
           type="button"
-          variant="outline"
+          variant="outlined"
         >
           {rule
             ? t("settings:notificationsPage.configure")

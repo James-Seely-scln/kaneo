@@ -41,8 +41,8 @@ export function PublicLinkUrlRow({ url }: PublicLinkUrlRowProps) {
       <div className="flex items-center gap-2">
         <Button
           type="button"
-          variant="outline"
-          size="sm"
+          variant="outlined"
+          size="small"
           className="min-w-24 flex-1 sm:flex-none"
           onClick={handleCopy}
         >
@@ -52,8 +52,8 @@ export function PublicLinkUrlRow({ url }: PublicLinkUrlRowProps) {
             : t("settings:projectVisibility.copy")}
         </Button>
         <Button
-          variant="outline"
-          size="icon-sm"
+          variant="outlined"
+          size="small"
           aria-label={t("settings:projectVisibility.openPublicPage")}
           render={<a href={url} target="_blank" rel="noopener noreferrer" />}
         >

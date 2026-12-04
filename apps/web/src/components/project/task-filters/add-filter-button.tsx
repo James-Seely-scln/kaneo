@@ -19,8 +19,8 @@ export function AddFilterButton({ subjects }: { subjects: FilterSubject[] }) {
       <PopoverTrigger
         render={
           <Button
-            variant="ghost"
-            size="icon-xs"
+            variant="minimal"
+            size="small"
             aria-label={t("tasks:filterMenu.addFilter")}
             className="sm:size-7"
           />

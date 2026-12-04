@@ -50,8 +50,8 @@ export function FieldOptionRow({
       {onToggleHidden ? (
         <Button
           type="button"
-          variant="ghost"
-          size="icon-xs"
+          variant="minimal"
+          size="small"
           aria-label={t(
             hidden
               ? "settings:customFields.showOptionAria"
@@ -67,8 +67,8 @@ export function FieldOptionRow({
       ) : null}
       <Button
         type="button"
-        variant="ghost"
-        size="icon-xs"
+        variant="minimal"
+        size="small"
         aria-label={t("settings:customFields.removeOptionAria", { option })}
         onClick={onRemove}
         className="text-muted-foreground"

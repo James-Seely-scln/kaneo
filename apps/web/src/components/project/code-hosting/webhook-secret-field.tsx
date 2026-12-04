@@ -25,8 +25,8 @@ export function WebhookSecretField({
       </span>
       <Button
         type="button"
-        variant="ghost"
-        size="icon-xs"
+        variant="minimal"
+        size="small"
         aria-label={
           visible
             ? t("settings:codeHosting.hideSecret")

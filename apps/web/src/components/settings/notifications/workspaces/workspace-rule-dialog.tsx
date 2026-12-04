@@ -1,4 +1,5 @@
-import { Dialog, DialogPopup } from "@/components/ui/dialog";
+import { Dialog } from "@blueprintjs/core";
+import { useTranslation } from "react-i18next";
 import type { ChannelAvailabilityMap } from "../notification-channels";
 import { WorkspaceRuleForm } from "./workspace-rule-form";
 import type { WorkspaceRule } from "./workspace-rule-state";
@@ -18,16 +19,22 @@ export function WorkspaceRuleDialog({
   rule,
   availability,
 }: WorkspaceRuleDialogProps) {
+  const { t } = useTranslation();
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPopup className="sm:max-w-md">
-        <WorkspaceRuleForm
-          availability={availability}
-          onClose={() => onOpenChange(false)}
-          rule={rule}
-          workspace={workspace}
-        />
-      </DialogPopup>
+    <Dialog
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      title={t("settings:notificationsPage.ruleDialogTitle", {
+        workspaceName: workspace.name,
+      })}
+      className="sm:max-w-md"
+    >
+      <WorkspaceRuleForm
+        availability={availability}
+        onClose={() => onOpenChange(false)}
+        rule={rule}
+        workspace={workspace}
+      />
     </Dialog>
   );
 }

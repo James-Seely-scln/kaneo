@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { TriangleAlertIcon } from "lucide-react";
+import { TriangleExclamationIcon } from "@blueprintjs/icons/next";
 import { useTranslation } from "react-i18next";
 import { SettingsCard } from "@/components/settings/settings-card";
 import { SettingsSection } from "@/components/settings/settings-section";
@@ -37,8 +37,7 @@ export function OverviewWarnings({
                 }
                 className="flex items-start gap-3 px-4 py-3 text-sm hover:bg-accent"
               >
-                <TriangleAlertIcon
-                  aria-hidden="true"
+                <TriangleExclamationIcon
                   className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400"
                 />
                 {t(WARNING_KEYS[warning])}

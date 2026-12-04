@@ -68,8 +68,8 @@ export function ProjectBackgroundRow({
       />
       <Button
         type="button"
-        variant="outline"
-        size="sm"
+        variant="outlined"
+        size="small"
         className="w-24"
         disabled={!canEdit || isBusy || uploadsUnavailable}
         onClick={() => inputRef.current?.click()}
@@ -81,8 +81,8 @@ export function ProjectBackgroundRow({
       {project && backgroundVersion ? (
         <Button
           type="button"
-          variant="ghost"
-          size="icon-sm"
+          variant="minimal"
+          size="small"
           className="text-muted-foreground"
           disabled={!canEdit || isBusy}
           onClick={() => removeBackground(project.id)}

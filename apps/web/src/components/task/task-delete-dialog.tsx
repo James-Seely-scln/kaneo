@@ -71,7 +71,7 @@ export default function TaskDeleteDialog({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogClose
-            render={<Button variant="outline" size="sm" disabled={isPending} />}
+            render={<Button variant="outlined" size="small" disabled={isPending} />}
           >
             {t("common:actions.cancel")}
           </AlertDialogClose>

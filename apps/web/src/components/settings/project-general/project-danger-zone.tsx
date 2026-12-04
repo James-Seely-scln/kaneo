@@ -68,7 +68,7 @@ export function ProjectDangerZone({
           <Button
             type="button"
             variant="destructive-outline"
-            size="sm"
+            size="small"
             disabled={!project || !isCurrentProject}
             onClick={() => setOpen(true)}
           >

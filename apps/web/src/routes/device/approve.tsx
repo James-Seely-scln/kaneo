@@ -64,7 +64,6 @@ function DeviceApprovePage() {
         >
           {fromApp && (
             <Button
-              size="lg"
               className="w-full"
               render={<a href={APP_RETURN_URL} />}
             >
@@ -95,7 +94,7 @@ function DeviceApprovePage() {
           title={t("auth:device.missing.title")}
           description={t("auth:device.missing.description")}
         >
-          <Button size="lg" className="w-full" render={<Link to="/device" />}>
+          <Button className="w-full" render={<Link to="/device" />}>
             {t("auth:device.missing.enterCode")}
           </Button>
         </AuthPage>
@@ -112,7 +111,6 @@ function DeviceApprovePage() {
           description={t("auth:device.signIn.description")}
         >
           <Button
-            size="lg"
             className="w-full"
             onClick={() =>
               void navigate({
@@ -177,8 +175,7 @@ function DeviceApprovePage() {
           </div>
           <div className="grid grid-cols-2 gap-2">
             <Button
-              variant="outline"
-              size="lg"
+              variant="outlined"
               loading={pending === "deny"}
               disabled={pending !== null}
               onClick={() => void decide("deny")}
@@ -186,7 +183,6 @@ function DeviceApprovePage() {
               {t("auth:device.approve.deny")}
             </Button>
             <Button
-              size="lg"
               loading={pending === "approve"}
               disabled={pending !== null}
               onClick={() => void decide("approve")}

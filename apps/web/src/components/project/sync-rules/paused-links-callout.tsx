@@ -26,8 +26,8 @@ export function PausedLinksCallout({
       </p>
       <Button
         type="button"
-        variant="outline"
-        size="sm"
+        variant="outlined"
+        size="small"
         aria-expanded={open}
         onClick={onToggle}
       >

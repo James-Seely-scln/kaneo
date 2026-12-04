@@ -109,8 +109,8 @@ export function TransferOwnershipRow({
       </Select>
       <Button
         type="button"
-        variant="outline"
-        size="sm"
+        variant="outlined"
+        size="small"
         disabled={!selected || isPending}
         onClick={() => setOpen(true)}
       >

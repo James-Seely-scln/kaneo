@@ -23,9 +23,9 @@ export function TelegramLoadError({
             <Button
               disabled={retrying}
               onClick={onRetry}
-              size="sm"
+              size="small"
               type="button"
-              variant="outline"
+              variant="outlined"
             >
               {t("settings:chatIntegrations.retry")}
             </Button>

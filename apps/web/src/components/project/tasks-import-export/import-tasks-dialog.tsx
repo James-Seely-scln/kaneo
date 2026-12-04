@@ -1,22 +1,18 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { Loader2, Upload, UploadIcon } from "lucide-react";
+import { Upload, UploadIcon } from "lucide-react";
 import { type ChangeEvent, type DragEvent, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
   isJsonFile,
   parseTasksImport,
 } from "@/components/project/tasks-import-export/tasks-import-file";
-import { Button } from "@blueprintjs/core";
 import {
+  Button,
   Dialog,
-  DialogClose,
-  DialogDescription,
+  DialogBody,
   DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  Spinner,
+} from "@blueprintjs/core";
 import useImportTasks from "@/hooks/mutations/task/use-import-tasks";
 import { toast } from "@/lib/toast";
 
@@ -112,62 +108,64 @@ export function ImportTasksDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPopup className="max-w-md">
-        <DialogHeader>
-          <DialogTitle>
-            {t("settings:tasksImportExport.dialogTitle")}
-          </DialogTitle>
-          <DialogDescription>
-            {t("settings:tasksImportExport.dialogDescription")}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogPanel className="space-y-4">
-          <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground">
-              {t("settings:tasksImportExport.expectedFormat")}
-            </p>
-            <pre className="max-h-32 overflow-auto rounded-lg border border-border bg-muted/50 p-3 font-mono text-xs">
-              {EXAMPLE_FORMAT}
-            </pre>
-          </div>
-          <div
-            className="flex flex-col items-center gap-3 rounded-lg border border-border bg-muted/30 px-6 py-8 text-center transition-colors hover:border-ring"
-            onDrop={handleDrop}
-            onDragOver={(event) => event.preventDefault()}
-          >
-            <Upload
-              aria-hidden="true"
-              className="size-5 text-muted-foreground"
-            />
-            <p className="text-xs text-muted-foreground">
-              {t("settings:tasksImportExport.dropHint")}
-            </p>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={isPending}
-            >
-              {isPending ? <Loader2 className="animate-spin" /> : null}
-              {t("settings:tasksImportExport.selectFile")}
-            </Button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".json,application/json"
-              onChange={handleFileChange}
-              className="hidden"
-            />
-          </div>
-        </DialogPanel>
-        <DialogFooter>
-          <DialogClose render={<Button type="button" variant="outline" />}>
-            {t("common:actions.cancel")}
-          </DialogClose>
-        </DialogFooter>
-      </DialogPopup>
+    <Dialog
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      title={t("settings:tasksImportExport.dialogTitle")}
+      className="max-w-md"
+    >
+      <DialogBody className="space-y-4">
+        <p className="text-sm text-muted-foreground">
+          {t("settings:tasksImportExport.dialogDescription")}
+        </p>
+        <div className="space-y-1.5">
+          <p className="text-xs text-muted-foreground">
+            {t("settings:tasksImportExport.expectedFormat")}
+          </p>
+          <pre className="max-h-32 overflow-auto rounded-lg border border-border bg-muted/50 p-3 font-mono text-xs">
+            {EXAMPLE_FORMAT}
+          </pre>
+        </div>
+        <div
+          className="flex flex-col items-center gap-3 rounded-lg border border-border bg-muted/30 px-6 py-8 text-center transition-colors hover:border-ring"
+          onDrop={handleDrop}
+          onDragOver={(event) => event.preventDefault()}
+        >
+          <Upload
+            aria-hidden="true"
+            className="size-5 text-muted-foreground"
+          />
+          <p className="text-xs text-muted-foreground">
+            {t("settings:tasksImportExport.dropHint")}
+          </p>
+          <Button
+            type="button"
+            variant="outlined"
+            size="small"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isPending}
+            icon={isPending ? <Spinner size={12} /> : undefined}
+            text={t("settings:tasksImportExport.selectFile")}
+          />
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,application/json"
+            onChange={handleFileChange}
+            className="hidden"
+          />
+        </div>
+      </DialogBody>
+      <DialogFooter
+        actions={
+          <Button
+            type="button"
+            variant="outlined"
+            onClick={() => onOpenChange(false)}
+            text={t("common:actions.cancel")}
+          />
+        }
+      />
     </Dialog>
   );
 }

@@ -46,9 +46,9 @@ export function EmailSection({ email }: EmailSectionProps) {
               disabled={!email.configured || sendTestEmail.isPending}
               onClick={() => sendTestEmail.mutate()}
               icon={sendTestEmail.isPending ? (
-                <ArrowsCwIcon aria-hidden="true" />
+                <ArrowsCwIcon />
               ) : (
-                <PaperPlaneIcon aria-hidden="true" />
+                <PaperPlaneIcon />
               )}
             >
               {sendTestEmail.isPending

@@ -53,8 +53,8 @@ export function PausedLinksList({
             {task.eligible && data.isActive && canResume ? (
               <Button
                 type="button"
-                size="sm"
-                variant="outline"
+                size="small"
+                variant="outlined"
                 onClick={() =>
                   onReview({ taskId: task.id, linkId: task.linkId })
                 }
@@ -69,8 +69,8 @@ export function PausedLinksList({
         <div className="flex justify-end gap-2 pb-1">
           <Button
             type="button"
-            size="sm"
-            variant="outline"
+            size="small"
+            variant="outlined"
             disabled={!hasPrevious || loadingPage}
             onClick={onPrevious}
           >
@@ -78,8 +78,8 @@ export function PausedLinksList({
           </Button>
           <Button
             type="button"
-            size="sm"
-            variant="outline"
+            size="small"
+            variant="outlined"
             disabled={!nextCursor || loadingPage}
             onClick={() => {
               if (nextCursor) onNext(nextCursor);

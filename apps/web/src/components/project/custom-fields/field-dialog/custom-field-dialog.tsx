@@ -1,5 +1,5 @@
 import { ListPlusIcon } from "lucide-react";
-import { type FormEvent, useId, useState } from "react";
+import { type SubmitEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   addOption,
@@ -19,18 +19,14 @@ import { FieldSettingsBox } from "@/components/project/custom-fields/field-dialo
 import { FieldTypePicker } from "@/components/project/custom-fields/field-dialog/field-type-picker";
 import type { CustomFieldDefinition } from "@/components/project/custom-fields/types";
 import { errorMessage } from "@/components/project/error-message";
-import { Button } from "@blueprintjs/core";
 import {
+  Button,
   Dialog,
-  DialogDescription,
+  DialogBody,
   DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+  FormGroup,
+  InputGroup,
+} from "@blueprintjs/core";
 import useCreateCustomField from "@/hooks/mutations/custom-field/use-create-custom-field";
 import useUpdateCustomField from "@/hooks/mutations/custom-field/use-update-custom-field";
 import { toast } from "@/lib/toast";
@@ -74,7 +70,7 @@ export function CustomFieldDialog({
   const pending = creating || updating;
   const issue = getFormIssue(form);
 
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (issue || pending) return;
 
@@ -111,121 +107,128 @@ export function CustomFieldDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPopup className="sm:max-w-120">
-        <form className="contents" noValidate onSubmit={submit}>
-          <DialogHeader>
-            <DialogTitle>
-              {editing
-                ? t("settings:customFields.editTitle")
-                : t("settings:customFields.newTitle")}
-            </DialogTitle>
-            <DialogDescription>
-              {projectName
-                ? t("settings:customFields.dialogDescription", {
-                  project: projectName,
-                })
-                : t("settings:customFields.dialogDescriptionFallback")}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogPanel className="space-y-5">
-            <div className="space-y-2">
-              <p id={typeLabelId} className="text-sm font-medium">
-                {t("settings:customFields.typeLabel")}
-              </p>
-              <FieldTypePicker
-                value={form.kind}
-                labelledBy={typeLabelId}
-                disabled={editing}
-                onChange={(kind) =>
-                  setForm((current) => setKind(current, kind))
-                }
-              />
-              {editing ? (
-                <p className="text-xs text-muted-foreground">
-                  {t("settings:customFields.typeLocked")}
-                </p>
-              ) : null}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor={nameId}>
-                {t("settings:customFields.nameLabel")}
-              </Label>
-              <Input
-                id={nameId}
-                value={form.name}
-                autoComplete="off"
-                placeholder={t("settings:customFields.namePlaceholder")}
-                onChange={(event) =>
-                  setForm((current) => ({
-                    ...current,
-                    name: event.target.value,
-                  }))
-                }
-              />
-            </div>
-            {form.kind === "dropdown" ? (
-              <div className="space-y-2">
-                <p id={optionsLabelId} className="text-sm font-medium">
-                  {t("settings:customFields.optionsLabel")}
-                </p>
-                <FieldOptionsEditor
-                  options={form.options}
-                  hiddenOptions={form.hiddenOptions}
-                  labelledBy={optionsLabelId}
-                  onAdd={(option) =>
-                    setForm((current) => addOption(current, option))
-                  }
-                  onRename={rename}
-                  onRemove={(option) =>
-                    setForm((current) => removeOption(current, option))
-                  }
-                  onMove={(from, to) =>
-                    setForm((current) => moveOption(current, from, to))
-                  }
-                  onToggleHidden={
-                    field
-                      ? (option) =>
-                        setForm((current) =>
-                          toggleOptionHidden(current, option),
-                        )
-                      : undefined
-                  }
-                />
-              </div>
-            ) : null}
-            <FieldSettingsBox
-              form={form}
-              onMultipleChange={(multiple) =>
-                setForm((current) => setMultiple(current, multiple))
-              }
-              onRequiredChange={(required) =>
-                setForm((current) => ({ ...current, required }))
-              }
-              onDefaultChange={(defaults) =>
-                setForm((current) => ({ ...current, ...defaults }))
+    <Dialog
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      title={
+        editing
+          ? t("settings:customFields.editTitle")
+          : t("settings:customFields.newTitle")
+      }
+      isCloseButtonShown={!pending}
+      className="sm:max-w-120"
+    >
+      <form className="contents" noValidate onSubmit={submit}>
+        <DialogBody className="space-y-5">
+          <p className="text-sm text-muted-foreground">
+            {projectName
+              ? t("settings:customFields.dialogDescription", {
+                project: projectName,
+              })
+              : t("settings:customFields.dialogDescriptionFallback")}
+          </p>
+          <div className="space-y-2">
+            <p id={typeLabelId} className="text-sm font-medium">
+              {t("settings:customFields.typeLabel")}
+            </p>
+            <FieldTypePicker
+              value={form.kind}
+              labelledBy={typeLabelId}
+              disabled={editing}
+              onChange={(kind) =>
+                setForm((current) => setKind(current, kind))
               }
             />
-            {issue && issue !== "nameRequired" ? (
+            {editing ? (
               <p className="text-xs text-muted-foreground">
-                {t(`settings:customFields.issues.${issue}`)}
+                {t("settings:customFields.typeLocked")}
               </p>
             ) : null}
-          </DialogPanel>
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-            >
-              {t("common:actions.cancel")}
-            </Button>
-            <Button type="submit" disabled={issue !== null || pending}>
-              {t(submitLabelKey(editing, pending))}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogPopup>
+          </div>
+          <FormGroup
+            label={t("settings:customFields.nameLabel")}
+            labelFor={nameId}
+          >
+            <InputGroup
+              id={nameId}
+              value={form.name}
+              autoComplete="off"
+              placeholder={t("settings:customFields.namePlaceholder")}
+              onChange={(event) =>
+                setForm((current) => ({
+                  ...current,
+                  name: event.target.value,
+                }))
+              }
+            />
+          </FormGroup>
+          {form.kind === "dropdown" ? (
+            <div className="space-y-2">
+              <p id={optionsLabelId} className="text-sm font-medium">
+                {t("settings:customFields.optionsLabel")}
+              </p>
+              <FieldOptionsEditor
+                options={form.options}
+                hiddenOptions={form.hiddenOptions}
+                labelledBy={optionsLabelId}
+                onAdd={(option) =>
+                  setForm((current) => addOption(current, option))
+                }
+                onRename={rename}
+                onRemove={(option) =>
+                  setForm((current) => removeOption(current, option))
+                }
+                onMove={(from, to) =>
+                  setForm((current) => moveOption(current, from, to))
+                }
+                onToggleHidden={
+                  field
+                    ? (option) =>
+                      setForm((current) =>
+                        toggleOptionHidden(current, option),
+                      )
+                    : undefined
+                }
+              />
+            </div>
+          ) : null}
+          <FieldSettingsBox
+            form={form}
+            onMultipleChange={(multiple) =>
+              setForm((current) => setMultiple(current, multiple))
+            }
+            onRequiredChange={(required) =>
+              setForm((current) => ({ ...current, required }))
+            }
+            onDefaultChange={(defaults) =>
+              setForm((current) => ({ ...current, ...defaults }))
+            }
+          />
+          {issue && issue !== "nameRequired" ? (
+            <p className="text-xs text-muted-foreground">
+              {t(`settings:customFields.issues.${issue}`)}
+            </p>
+          ) : null}
+        </DialogBody>
+        <DialogFooter
+          actions={
+            <>
+              <Button
+                type="button"
+                variant="outlined"
+                onClick={() => onOpenChange(false)}
+                text={t("common:actions.cancel")}
+              />
+              <Button
+                type="submit"
+                intent="primary"
+                disabled={issue !== null || pending}
+                text={t(submitLabelKey(editing, pending))}
+              />
+            </>
+          }
+        />
+      </form>
     </Dialog>
   );
 }

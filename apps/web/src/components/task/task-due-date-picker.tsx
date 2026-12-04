@@ -66,8 +66,8 @@ export default function TaskDueDatePicker({
         <div className="border-t border-border p-1.5">
           <Button
             type="button"
-            variant="ghost"
-            size="sm"
+            variant="minimal"
+            size="small"
             aria-pressed={Boolean(recurrence)}
             className={cn(
               "gap-2 text-muted-foreground hover:text-foreground",

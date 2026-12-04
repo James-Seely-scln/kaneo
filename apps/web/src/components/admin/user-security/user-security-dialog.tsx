@@ -1,11 +1,5 @@
 import { useTranslation } from "react-i18next";
-import {
-  Dialog,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogBody } from "@blueprintjs/core";
 import type { AdminUser } from "@/fetchers/admin/types";
 import useAdminAccess from "@/hooks/queries/admin/use-admin-access";
 import { UserApiKeysSection } from "./user-api-keys-section";
@@ -29,26 +23,24 @@ export function UserSecurityDialog({
   const { can } = useAdminAccess();
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPopup className="sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>
-            {t("settings:adminUsers.security.title", { name: user?.name })}
-          </DialogTitle>
-        </DialogHeader>
-        <DialogPanel>
-          {user && open ? (
-            <div className="flex flex-col gap-8">
-              {can("users:sessions") ? (
-                <UserSessionsSection user={user} isSelf={isSelf} />
-              ) : null}
-              {can("users:api_keys") ? (
-                <UserApiKeysSection user={user} />
-              ) : null}
-            </div>
-          ) : null}
-        </DialogPanel>
-      </DialogPopup>
+    <Dialog
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      title={t("settings:adminUsers.security.title", { name: user?.name })}
+      className="sm:max-w-2xl"
+    >
+      <DialogBody>
+        {user && open ? (
+          <div className="flex flex-col gap-8">
+            {can("users:sessions") ? (
+              <UserSessionsSection user={user} isSelf={isSelf} />
+            ) : null}
+            {can("users:api_keys") ? (
+              <UserApiKeysSection user={user} />
+            ) : null}
+          </div>
+        ) : null}
+      </DialogBody>
     </Dialog>
   );
 }

@@ -49,8 +49,8 @@ export function SearchField({
       />
       {value && (
         <Button
-          variant="ghost"
-          size="icon-xs"
+          variant="minimal"
+          size="small"
           aria-label={t("tasks:toolbar.clearSearch")}
           onClick={() => onChange("")}
           className="-translate-y-1/2 absolute top-1/2 right-0.5 sm:size-6"

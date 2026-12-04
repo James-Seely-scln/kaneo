@@ -1,5 +1,6 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Check, X } from "lucide-react";
+import { XIcon, CheckIcon } from "@blueprintjs/icons/next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { CustomFieldDefinition } from "@/components/project/custom-fields/types";
@@ -81,8 +82,7 @@ export function OptionFieldEditor({
                 {multiple ? (
                   <CheckboxMark checked={isSelected} />
                 ) : (
-                  <Check
-                    aria-hidden="true"
+                  <CheckIcon
                     className={cn(
                       "size-3.5 shrink-0",
                       !isSelected && "invisible",
@@ -102,7 +102,7 @@ export function OptionFieldEditor({
             onClick={onClear}
             className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-[13px] text-muted-foreground outline-none hover:bg-accent focus-visible:bg-accent"
           >
-            <X aria-hidden="true" className="size-3.5" />
+            <XIcon className="size-3.5" />
             {t("tasks:customFields.clear")}
           </button>
         </div>

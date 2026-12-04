@@ -37,8 +37,8 @@ export function FilterMenu({ subjects, activeCount }: FilterMenuProps) {
             <PopoverTrigger
               render={
                 <Button
-                  variant="ghost"
-                  size="icon-sm"
+                  variant="minimal"
+                  size="small"
                   aria-label={label}
                   className={cn(
                     "data-popup-open:bg-accent",

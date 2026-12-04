@@ -53,7 +53,7 @@ export function TaskDisplayOptions({
       )}
       <div className="flex justify-end px-2 py-1.5">
         <Button
-          variant="ghost"
+          variant="minimal"
           size="xs"
           onClick={() => {
             resetDisplayPreferences();

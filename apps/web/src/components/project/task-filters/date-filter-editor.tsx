@@ -84,7 +84,7 @@ export function DateFilterEditor({
       )}
       <Button
         type="button"
-        size="sm"
+        size="small"
         className="w-full"
         disabled={!parseDateCondition(value)}
         onClick={() => onApply(value)}

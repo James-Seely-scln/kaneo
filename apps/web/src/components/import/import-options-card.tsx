@@ -1,5 +1,5 @@
 import { useLinkProps } from "@tanstack/react-router";
-import { Users } from "lucide-react";
+import { UsersIcon } from "@blueprintjs/icons/next";
 import { useTranslation } from "react-i18next";
 import type { ImportSourceId } from "@/components/import/import-source-definitions";
 import { AnchorButton, Switch } from "@blueprintjs/core";
@@ -51,8 +51,7 @@ export function ImportOptionsCard({
       </div>
       <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <Users
-            aria-hidden="true"
+          <UsersIcon
             className="mt-px size-4 shrink-0 text-muted-foreground"
           />
           <p className="text-muted-foreground text-xs">

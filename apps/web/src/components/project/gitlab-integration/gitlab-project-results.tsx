@@ -52,7 +52,7 @@ export function GitlabProjectResults({
             : t("settings:gitlabIntegration.loadProjectsError")
         }
         action={
-          <Button type="button" variant="outline" size="sm" onClick={onRetry}>
+          <Button type="button" variant="outlined" size="small" onClick={onRetry}>
             {t("settings:codeHosting.retry")}
           </Button>
         }

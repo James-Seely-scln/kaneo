@@ -47,7 +47,7 @@ export function RepositoryPathInput({
       />
       <Button
         type="button"
-        variant="outline"
+        variant="outlined"
         className="w-24 shrink-0"
         disabled={browseDisabled}
         onClick={onBrowse}
